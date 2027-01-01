@@ -144,13 +144,15 @@ interface SliderProps extends Attributes {
   note?: (value: number) => ReactNode;
   /** What it means to go to the left and to the right, where there are too many steps to mark each. */
   ends?: readonly [left: string, right: string];
+  /** What it is used for, or why it cannot be changed now. */
+  hint?: ReactNode;
   disabled?: boolean;
 }
 
 const mostStops = 11;
 
 /** Chooses one of several steps, where more or less matters and not the exact number. It has its own label, so it needs no Field. */
-export function Slider({ label, value, onChange, onTry, min = 0, max, step = 1, says = String, mark, note, ends, disabled, ...rest }: SliderProps) {
+export function Slider({ label, value, onChange, onTry, min = 0, max, step = 1, says = String, mark, note, ends, hint, disabled, ...rest }: SliderProps) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [tried, setTried] = useState<number>();
@@ -203,6 +205,7 @@ export function Slider({ label, value, onChange, onTry, min = 0, max, step = 1, 
         value={shown}
         disabled={disabled}
         aria-valuetext={says(shown)}
+        aria-describedby={hint ? `${id}-about` : undefined}
         onPointerDown={hold}
         onChange={(event) => {
           latest.current++;
@@ -223,6 +226,11 @@ export function Slider({ label, value, onChange, onTry, min = 0, max, step = 1, 
           <span>{ends[0]}</span>
           <span>{ends[1]}</span>
         </div>
+      )}
+      {hint && (
+        <p id={`${id}-about`} className="he-field-about">
+          {hint}
+        </p>
       )}
     </div>
   );

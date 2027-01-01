@@ -165,6 +165,13 @@ test("a row that cannot be used now says why and does nothing", async () => {
   expect([onOpen.mock.calls.length, onChoose.mock.calls.length, screen.getByRole<HTMLInputElement>("checkbox").disabled]).toEqual([0, 0, true]);
 });
 
+test("a row leaves no room for what is not there", () => {
+  const isLive = false;
+  const { container } = render(<List label="Sessions"><Row name="Monday" sub={isLive && "now"} side={isLive && "Recording"} preview={isLive && "So"} /></List>);
+  expect(container.querySelectorAll(".he-row > *").length).toBe(1);
+  expect(container.querySelector(".he-row")!.hasAttribute("data-short")).toBe(true);
+});
+
 test("a view that cannot be opened leads nowhere", () => {
   render(<View to="#/listen" not="Stop the recording to listen">Listen</View>);
   const view = screen.getByRole("link", { name: "Listen" });

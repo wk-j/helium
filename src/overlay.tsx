@@ -53,9 +53,10 @@ export function Opened({ id, label, align = "end", width, choices, onOpen, child
           moveBetweenGroups(event, ".he-menu-group", ".he-menu-item");
         }
       }}
-      onBeforeToggle={(event) => event.newState === "open" && turn(true)}
+      // This comes at once, toggle only later. Opened again before that, it would still show what was done in it.
+      onBeforeToggle={(event) => turn(event.newState === "open")}
       onToggle={(event) => {
-        if (event.newState === "closed") return turn(false);
+        if (event.newState === "closed") return;
         const first = (selector: string) => menu.current?.querySelector<HTMLElement>(selector);
         const current = first('.he-menu-item:is([aria-current], [aria-selected="true"]), .he-day[aria-pressed="true"]');
         current?.scrollIntoView({ block: "nearest" });
@@ -303,6 +304,8 @@ export function Panel({ open, onClose, title, status, tools, foot, wide, childre
       onKeyDown={(event) => {
         // A menu or a field in it that the key was for has taken it already.
         if (event.key !== "Escape" || event.defaultPrevented || event.nativeEvent.isComposing) return;
+        // Or it is for a menu that was opened just now, and does not have the focus yet. The browser closes that.
+        if (event.currentTarget.querySelector(":popover-open")) return;
         event.preventDefault();
         onClose();
       }}

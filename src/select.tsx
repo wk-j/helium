@@ -132,7 +132,7 @@ function Choices<T extends string>({ label, value, onChange, options, filter = "
     const { value: own, face, hue, name, sub: _, full, side, tone, not, ...rest } = option;
     const sub = subOf(option);
     return (
-      <button key={own} {...rest} type="button" role="option" className="he-menu-item" aria-selected={own === value} aria-disabled={not ? true : undefined} data-first={option === first || undefined} onClick={not ? undefined : () => onChange(own)}>
+      <button key={own} {...rest} type="button" value={own} role="option" className="he-menu-item" aria-selected={own === value} aria-disabled={not ? true : undefined} data-first={option === first || undefined} onClick={not ? undefined : () => onChange(own)}>
         <Sign of={option} />
         <span className="he-option-text">
           <span className="he-row-name">

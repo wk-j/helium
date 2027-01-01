@@ -147,7 +147,7 @@ export function Segments<T extends string>({ label, value, onChange, choices, wi
     <div {...useContext(FieldContext)} {...rest} className="he-segments" role="radiogroup" aria-label={label} data-wide={wide || undefined}>
       {choices.map((choice) => (
         <label key={choice.value} data-none={choice.count === 0 || undefined}>
-          <input type="radio" name={name} checked={choice.value === value} disabled={choice.disabled} onChange={() => onChange(choice.value)} />
+          <input type="radio" name={name} value={choice.value} checked={choice.value === value} disabled={choice.disabled} onChange={() => onChange(choice.value)} />
           <span>
             {choice.label}
             {choice.count !== undefined && ` ${choice.count}`}

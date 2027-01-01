@@ -103,26 +103,29 @@ interface RowProps extends Attributes {
   not?: string | false;
 }
 
+/** Also what comes of `is && …` is nothing. */
+const isThere = (part: ReactNode) => part !== undefined && part !== false;
+
 /** What a row shows, whatever pressing it does. The id is that of its name. */
 const look = ({ title, face, name, sub, side, tone = "soft", preview, children, ...rest }: Omit<RowProps, "to" | "onClick" | "current" | "tools" | "chosen" | "onChoose" | "not">, id?: string) => ({
   ...rest,
   className: "he-row he-joined",
   title,
   "data-face": face !== undefined || undefined,
-  "data-short": sub === undefined || undefined,
+  "data-short": !isThere(sub) || undefined,
   children: (
     <>
       {face}
       <span id={id} className="he-row-name">
         {name}
       </span>
-      {sub !== undefined && <span className="he-row-sub">{sub}</span>}
-      {side !== undefined && (
+      {isThere(sub) && <span className="he-row-sub">{sub}</span>}
+      {isThere(side) && (
         <span className="he-row-side" data-tone={tone}>
           {side}
         </span>
       )}
-      {preview !== undefined && <span className="he-row-preview">{preview}</span>}
+      {isThere(preview) && <span className="he-row-preview">{preview}</span>}
       {children}
     </>
   ),

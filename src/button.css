@@ -68,7 +68,7 @@
   .he-segments > label { position: relative; flex: 0 0 auto; cursor: pointer; }
   .he-segments[data-wide] > label { flex: 1 1 0; }
   .he-segments input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
-  .he-segments span { display: block; padding: 4px 10px; border-radius: 14px; color: var(--color-text-secondary); font: 700 13px/20px var(--he-sans); text-align: center; white-space: nowrap; }
+  .he-segments > label > span { display: block; padding: 4px 10px; border-radius: 14px; color: var(--color-text-secondary); font: 700 13px/20px var(--he-sans); text-align: center; white-space: nowrap; }
   .he-segments input:enabled:hover + span { color: var(--color-text-primary); }
   .he-segments input:checked + span { background: var(--color-status-running-bg); color: var(--color-status-running-text); }
   .he-segments input:focus-visible + span { outline: 2px solid var(--he-accent); }
@@ -96,9 +96,9 @@
   .he-go[data-back] > .he-icon { rotate: 180deg; }
 
   @media (max-width: 800px) {
-    .he-button, .he-segments span { min-height: 36px; padding-block: 8px; }
+    .he-button, .he-segments > label > span { min-height: 36px; padding-block: 8px; }
     .he-segments { border-radius: 21px; }
-    .he-segments span, .he-button { border-radius: 18px; }
+    .he-segments > label > span, .he-button { border-radius: 18px; }
     .he-icon-button { padding: 12px; margin: -5px; }
   }
   @media (prefers-reduced-motion: reduce) {
