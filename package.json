@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": ["*.css"],
-  "files": ["dist"],
+  "files": ["dist", "docs"],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

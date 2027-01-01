@@ -1,0 +1,33 @@
+# In an app
+
+How to install helium and load its styles is in the [README](../README.md#use-it).
+
+## With React
+
+- **`link`** of `Helium` is the link of your router, when it has one: `<Helium link={RouterLink}>`. It gets `href`. For React Router: `({ href, ...rest }) => <Link to={href} {...rest} />`. Define it outside your components, so that it stays the same one.
+- **`look.js`** applies the chosen theme before the page is painted. Copy it from `@wk-j/helium/look.js` to where the app serves its files, and load it in `<head>`, without `async` or `defer`: `<script src="/look.js" data-key="my-app"></script>`. The key keeps the choice apart from that of other apps at the same address. `LookMenu` lets people choose.
+- **Your own styles win** over those of helium without `!important`, because all of helium lies in cascade layers.
+- **A strict Content-Security-Policy works** for the styles: nothing is inline, and nothing is a `data:` address. A few components set sizes with the `style` property, which React does by script, and that is allowed.
+- **`FileView`** shows files that others made, so a page (HTML) is shown without its scripts and apart from the app. A PDF cannot be shown that way: have the server send it as `application/pdf`, with `X-Content-Type-Options: nosniff`. The Content-Security-Policy has to allow where the files come from, in `img-src`, `media-src` and `frame-src`.
+
+## Without React
+
+`styles.css` and `fonts.css` are all a page needs. The classes begin with `he-`, and states are attributes:
+
+```html
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script src="look.js" data-key="my-app"></script>
+
+<span class="he-pill" data-tone="fail">failed</span>
+<button class="he-button" data-kind="main">Save</button>
+<svg class="he-face" data-coat="2" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
+  <use href="creatures.svg#he-owl-upset"/>
+</svg>
+```
+
+Take the rest of the markup from the [gallery](https://wk-j.github.io/helium/), with the inspector of the browser. `fonts.css` expects the folder `fonts` beside it.
+
+## Browsers
+
+Made for current Chrome, Edge and Safari, and looked at in Chrome 159 and Safari 27. Colours use `light-dark()`, and menus use popovers. Where a browser cannot anchor a menu to its button, the menu opens in the middle of the window.

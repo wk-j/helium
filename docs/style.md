@@ -1,0 +1,12 @@
+# The rules of the style
+
+| Rule | In the code |
+|---|---|
+| Three surfaces, each lighter than the one below. Nothing needs a border. | `Shell`, `ListAndPage`, `Card`. A surface sets `--he-ground`, and what lies on it takes that up. |
+| A chosen row runs into what it opened. | `Row current` in a `List` or `Sidebar`, and `Fold`, which opens in place |
+| A colour is an outcome: `pass`, `fail`, `blocked`, `quiet`, `running`, or `soft` for none yet. A word or an icon always says the same. | `tone`, in the page `data-tone` |
+| Lines mean something. How long one is says how long it took, and a dotted one says that nothing holds. | `Clock`, `Steps`, `Track`, `Change`, `Threads` |
+| What comes up again has a creature, so one is found without reading. Its face says how it is. | `Face`, and `Cast` around a page, so that no two look alike |
+| One large button is the main thing to do. What is open leads to it. | `Press`, `HandOver` |
+| A page begins with what was found, as a sentence. | `Lead` |
+| What failed is told in full, what passed is counted. | `Checks` |
