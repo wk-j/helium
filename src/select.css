@@ -9,7 +9,8 @@
   .he-select > .he-option-face { min-width: 22px; margin-block: -1px; }
   .he-select > .he-option-face > :is(.he-face, .he-avatar) { width: 22px; height: 22px; font-size: 10px; }
   .he-picker-label { margin-right: 4px; color: var(--color-text-secondary); font-weight: 400; }
-  .he-menu-button .he-option-face { display: inline-block; margin-right: 6px; vertical-align: -5px; }
+  .he-menu-button .he-option-face { display: inline-block; height: 20px; margin-right: 6px; overflow: hidden; vertical-align: -5px; } /* as high as the line. What hides its overflow stands on its lower edge, and not on a letter in it */
+  .he-menu-button .he-option-face > * { vertical-align: top; }
   .he-menu-button .he-option-face > :is(.he-face, .he-avatar) { width: 20px; height: 20px; font-size: 10px; }
   .he-menu-button .he-swatch { margin-right: 4px; }
 
