@@ -99,13 +99,15 @@ interface LiveStatusProps {
   children: ReactNode;
   onClick?: () => void;
   to?: string;
+  /** Where it leads is the open page. */
+  current?: boolean;
   title?: string;
 }
 
 /** Whether the page is told of what changes. It can be a button that stops the page, or lead to a page of what happens now. */
-export function LiveStatus({ state, children, onClick, to, title }: LiveStatusProps) {
+export function LiveStatus({ state, children, onClick, to, current, title }: LiveStatusProps) {
   const common = { className: "he-live", "data-state": state, title, children: <span role="status">{children}</span> };
-  if (to !== undefined) return <Link to={to} {...common} />;
+  if (to !== undefined) return <Link to={to} {...common} aria-current={current ? "page" : undefined} />;
   return onClick ? <button type="button" {...common} onClick={onClick} /> : <span {...common} />;
 }
 

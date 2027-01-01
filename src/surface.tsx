@@ -30,6 +30,8 @@ export const Cards = ({ small, label, children }: { small?: boolean; label?: str
 
 interface SummaryCardProps {
   to: string;
+  /** In full, what the card has no room for. */
+  title?: string;
   name: ReactNode;
   /** At the right of the name. */
   state?: ReactNode;
@@ -44,9 +46,9 @@ interface SummaryCardProps {
 }
 
 /** A card of Cards that sums something up in one look: how it is, its latest, and who is left. */
-export const SummaryCard = ({ to, name, state, tone = "soft", latest, sub, faces, note, noteTone = "soft" }: SummaryCardProps) => (
+export const SummaryCard = ({ to, title, name, state, tone = "soft", latest, sub, faces, note, noteTone = "soft" }: SummaryCardProps) => (
   <li>
-    <Link className="he-card he-summary" to={to}>
+    <Link className="he-card he-summary" to={to} title={title}>
       <span className="he-summary-name">{name}</span>
       {state && (
         <strong className="he-summary-state" data-tone={tone}>

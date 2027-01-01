@@ -4,9 +4,9 @@ import type { Tone } from "./tone.ts";
 
 export interface Check {
   /** What was looked at, as short as it can be said. */
-  name: string;
+  name: ReactNode;
   /** More of that, such as a filter. */
-  detail?: string;
+  detail?: ReactNode;
   passed: boolean;
   /** What it had to be. Only said of one that failed. */
   expected?: ReactNode;
@@ -95,7 +95,7 @@ export const Printed = ({ title, children }: { title?: string; children: ReactNo
 
 export interface DiffLine {
   op: " " | "-" | "+";
-  text: string;
+  text: ReactNode;
 }
 
 /** What differs between two texts, each on its side. */

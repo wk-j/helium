@@ -11,6 +11,8 @@ bun run gallery    # the gallery as files, in gallery/dist
 
 A push to `main` publishes the gallery.
 
+`scripts/fonts.py` makes the files in `src/fonts` from the fonts installed on this machine.
+
 ## Add a component
 
 1. Write it in the file in `src` it belongs to, with its styles in the `.css` of the same name, and export it from `src/index.ts`. A file with hooks begins with `"use client"`. Components never import CSS.

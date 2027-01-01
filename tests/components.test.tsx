@@ -3,7 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { type ReactNode, type SyntheticEvent, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ArrowLink, Block, Button, ButtonLink, Card, Checks, CopyButton, Crumbs, Dialog, Field, FileView, Fold, Folds, Helium, Highlight, Hit, Input, type LinkProps, List, Log, More, Outcome, Pager, Picker, ResultGroup, Row, RowGroup, SearchBox, SearchField, Segments, SummaryCard, SystemMap, TextArea, View } from "../src/index.ts";
+import { ArrowLink, Block, Button, ButtonLink, Card, Checks, CopyButton, Crumbs, Dialog, Field, FileView, Fold, Folds, Helium, Highlight, Hit, Input, type LinkProps, List, LiveStatus, Log, More, Outcome, Pager, Picker, ResultGroup, Row, RowGroup, SearchBox, SearchField, Segments, SummaryCard, SystemMap, TextArea, View } from "../src/index.ts";
 
 const text = (element: Element) => element.textContent!.replace(/\s+/g, " ").trim();
 
@@ -26,6 +26,14 @@ test("everything that leads somewhere goes through the link of the router", () =
     </Helium>,
   );
   expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"].map((path) => `/app/${path}`));
+});
+
+test("the status that leads to the open page says so", () => {
+  const status = (current: boolean) => <LiveStatus state="live" to="/live" current={current} children="Live" />;
+  const { rerender } = render(status(true));
+  expect(screen.getByRole("link").getAttribute("aria-current")).toBe("page");
+  rerender(status(false));
+  expect(screen.getByRole("link").hasAttribute("aria-current")).toBe(false);
 });
 
 test("a busy button keeps the focus, and its form is not sent twice", async () => {
