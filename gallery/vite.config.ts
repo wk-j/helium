@@ -4,6 +4,8 @@ import { defineConfig } from "vite";
 const at = (path: string) => new URL(path, import.meta.url).pathname;
 
 export default defineConfig({
+  // Relative, so that the built gallery works in any folder, as on GitHub Pages under /helium/.
+  base: "./",
   plugins: [react()],
   publicDir: at("../src/static"),
   resolve: { alias: { "@wk-j/helium": at("../src/index.ts") } },

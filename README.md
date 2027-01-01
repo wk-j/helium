@@ -6,12 +6,14 @@ It has the colours (six themes, each light and dark), the fonts, and 83 componen
 
 ## Look at it
 
+The gallery is at **https://wk-j.github.io/helium/**. It shows every component with its code, and an example app made only of them.
+
+To run it here, at the address it prints:
+
 ```sh
 bun install
 bun run dev
 ```
-
-This opens the gallery at the address it prints. It shows every component with its code, and an example app made only of them.
 
 ## Use it
 
@@ -84,6 +86,8 @@ bun test           # contrast of every theme, keyboard, creatures, the clock
 bun run build      # dist, as it is packed
 bun run gallery    # the gallery as files, in gallery/dist
 ```
+
+A push to `main` publishes the gallery.
 
 To add a component:
 
