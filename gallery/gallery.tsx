@@ -10,7 +10,7 @@ const sources = import.meta.glob<string>("./demos/*.tsx", { eager: true, query: 
 const demos = Object.entries(modules).map(([file, demo]) => ({ ...demo.about, Shown: demo.default, code: sources[file]!.replace(/export const about = .*\n\n?/, "").trim() }));
 
 const groups = [
-  { key: "start", name: "Start", sub: "what it is, and how to use it", lead: "An app that looks like argon and attest, from ready parts" },
+  { key: "start", name: "Start", sub: "what it is, and how to use it", lead: "An app that looks like Argon and attest, from ready parts" },
   { key: "colours", name: "Colours and themes", sub: "surfaces, outcomes, hues", lead: "Three surfaces, and one colour for each outcome" },
   { key: "actions", name: "Actions", sub: "buttons, links, icons", lead: "One main thing to do, and small things beside it" },
   { key: "words", name: "Words and numbers", sub: "what a page says first", lead: "A page says what it found, and each thing once" },

@@ -1,6 +1,6 @@
 # Helium
 
-React components in the style of argon and attest: pages that say what was found, what is still open, and since when.
+React components in the style of Argon and attest: pages that say what was found, what is still open, and since when.
 
 It has the colours (six themes, each light and dark), the fonts, and 112 components in TypeScript. The styles are one plain CSS file, so a page without React can use them too. It has no dependencies but React 19.
 

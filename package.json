@@ -2,7 +2,7 @@
   "name": "@wk-j/helium",
   "version": "0.1.0",
   "private": true,
-  "description": "React components in the style of argon and attest",
+  "description": "React components in the style of Argon and attest",
   "license": "MIT",
   "type": "module",
   "sideEffects": ["*.css"],
