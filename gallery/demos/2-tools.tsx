@@ -1,4 +1,4 @@
-import { Actions, Avatars, Button, type IconPath, List, Menu, MenuItem, moved, Row } from "@wk-j/helium";
+import { Actions, Avatars, Button, Checkbox, type IconPath, List, Menu, MenuItem, moved, Row } from "@wk-j/helium";
 import { useState } from "react";
 
 export const about = { group: "lists", title: "Row with tools", note: "What can be done with a row, besides opening it, is in a menu at its end. It is always there, so that one also finds it without a mouse. To do it with several, give each row a box: then pressing a row chooses it." };
@@ -24,7 +24,13 @@ export default function Demo() {
   return (
     <div>
       <div className="demo-head">
-        <strong>{chosen ? `${chosen.size} chosen` : "Sessions"}</strong>
+        {chosen ? (
+          <Checkbox checked={chosen.size === sessions.length} some={chosen.size > 0 && chosen.size < sessions.length} onChange={(event) => setChosen(new Set(event.target.checked ? sessions.map(({ name }) => name) : []))}>
+            {chosen.size ? `${chosen.size} of ${sessions.length} chosen` : "Choose all"}
+          </Checkbox>
+        ) : (
+          <strong>Sessions</strong>
+        )}
         {chosen ? (
           <Actions>
             <Button icon={bin} kind="danger" disabled={chosen.size === 0} onClick={() => without(chosen)}>

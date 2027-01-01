@@ -89,7 +89,7 @@ interface RowProps extends Attributes {
   /** At the right, in the colour of the tone. */
   side?: ReactNode;
   tone?: Tone;
-  /** In a Sidebar, in a line of its own below that: how it begins. */
+  /** In a line of its own below that, for a list with room for three: how it begins. */
   preview?: ReactNode;
   /** More in its last line, such as Faces or Avatars. */
   children?: ReactNode;
@@ -99,10 +99,12 @@ interface RowProps extends Attributes {
   onChoose?: (chosen: boolean) => void;
   /** It is one of those that were chosen. */
   chosen?: boolean;
+  /** It can be neither opened nor chosen now, and why, for a pointer resting on it. */
+  not?: string | false;
 }
 
 /** What a row shows, whatever pressing it does. The id is that of its name. */
-const look = ({ title, face, name, sub, side, tone = "soft", preview, children, ...rest }: Omit<RowProps, "to" | "onClick" | "current" | "tools" | "chosen" | "onChoose">, id?: string) => ({
+const look = ({ title, face, name, sub, side, tone = "soft", preview, children, ...rest }: Omit<RowProps, "to" | "onClick" | "current" | "tools" | "chosen" | "onChoose" | "not">, id?: string) => ({
   ...rest,
   className: "he-row he-joined",
   title,
@@ -127,10 +129,10 @@ const look = ({ title, face, name, sub, side, tone = "soft", preview, children, 
 });
 
 /** A row of a List. The chosen one has the colour of what it opened, and runs into it. Without sub it is one line high. */
-export function Row({ to, onClick, current, tools, chosen = false, onChoose, ...shown }: RowProps) {
+export function Row({ to, onClick, current, tools, chosen = false, onChoose, not, ...shown }: RowProps) {
   const id = useId();
   const isMovable = useContext(Movable);
-  const { children, ...common } = look(shown, isMovable ? id : undefined);
+  const { children, ...common } = look({ ...shown, title: not || shown.title }, isMovable ? id : undefined);
   const hasTools = tools !== undefined && !onChoose;
   return (
     <li data-movable={isMovable ? "" : undefined} data-tools={hasTools ? "" : undefined}>
@@ -138,10 +140,10 @@ export function Row({ to, onClick, current, tools, chosen = false, onChoose, ...
       {onChoose ? (
         <label {...common}>
           {children}
-          <input type="checkbox" checked={chosen} onChange={() => onChoose(!chosen)} />
+          <input type="checkbox" checked={chosen} disabled={Boolean(not)} onChange={() => onChoose(!chosen)} />
         </label>
-      ) : to === undefined ? (
-        <button type="button" {...common} onClick={onClick} aria-current={current || undefined}>
+      ) : to === undefined || not ? (
+        <button type="button" {...common} onClick={not ? undefined : onClick} aria-disabled={not ? true : undefined} aria-current={current || undefined}>
           {children}
         </button>
       ) : (

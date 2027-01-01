@@ -128,17 +128,32 @@ export const Views = ({ label, children, ...rest }: { label: string; children: R
   </nav>
 );
 
-/** One of Views. Its note is a count, or how things are there in a word. */
-export const View = ({ to, current, note, tone, children, ...rest }: { to: string; current?: boolean; note?: ReactNode; tone?: Tone; children: ReactNode } & Attributes) => (
-  <Link {...rest} to={to} aria-current={current ? "page" : undefined}>
-    {children}
-    {note !== undefined && (
-      <span className="he-view-note" data-tone={tone}>
-        {note}
-      </span>
-    )}
-  </Link>
-);
+interface ViewProps extends Attributes {
+  to: string;
+  current?: boolean;
+  /** A count, or how things are there in a word. */
+  note?: ReactNode;
+  tone?: Tone;
+  /** It cannot be opened now, and why, for a pointer resting on it. */
+  not?: string | false;
+  children: ReactNode;
+}
+
+/** One of Views. */
+export function View({ to, current, note, tone, not, children, ...rest }: ViewProps) {
+  const shown = (
+    <>
+      {children}
+      {note !== undefined && (
+        <span className="he-view-note" data-tone={tone}>
+          {note}
+        </span>
+      )}
+    </>
+  );
+  if (not) return <a {...rest} role="link" aria-disabled title={not}>{shown}</a>;
+  return <Link {...rest} to={to} aria-current={current ? "page" : undefined}>{shown}</Link>;
+}
 
 /** What the open page is one of, such as the runs of a project. Put Row in it; the chosen one runs into the sheet. */
 export function Sidebar({ label, title, to, children, ...rest }: { label: string; title?: ReactNode; to?: string; children: ReactNode } & Attributes) {

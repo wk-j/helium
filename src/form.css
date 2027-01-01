@@ -38,6 +38,8 @@
   :is(.he-checkbox, .he-row) > input { appearance: none; display: grid; flex: none; place-items: center; width: 20px; height: 20px; margin: 0; border: 1.7px solid var(--color-text-secondary); border-radius: 6px; background: var(--he-control); cursor: inherit; }
   :is(.he-checkbox, .he-row) > input:checked { border-color: var(--he-accent); background: var(--he-accent); }
   :is(.he-checkbox, .he-row) > input:checked::after { content: ""; width: 10px; height: 5px; margin-top: -3px; border: solid var(--he-opened); border-width: 0 0 2.4px 2.4px; rotate: -45deg; }
+  .he-checkbox > input:indeterminate { border-color: var(--he-accent); background: var(--he-accent); }
+  .he-checkbox > input:indeterminate::after { content: ""; width: 10px; height: 2.4px; border-radius: 1px; background: var(--he-opened); }
   .he-checkbox:has(:disabled) { opacity: 0.55; cursor: default; }
 
   /* Its text begins where that of its neighbours does; only its background goes further. */
@@ -88,6 +90,10 @@
   .he-slider-stops > span::before { content: ""; position: absolute; top: 0; left: calc(50% - 1px); width: 2px; height: 4px; border-radius: 1px; background: var(--color-text-secondary); }
   .he-slider-stops > [data-on] { color: var(--color-text-primary); font-weight: 700; }
 
+  .he-slider-ends { display: flex; justify-content: space-between; gap: 12px; color: var(--color-text-secondary); font-size: 12px; line-height: 16px; }
+
+  .he-search[data-closes] { padding-right: 2px; }
+  .he-search[data-closes] > input::-webkit-search-cancel-button { display: none; }
   .he-search { display: flex; align-items: center; gap: 8px; min-width: 0; height: 30px; padding: 0 12px; border-radius: 15px; background: var(--he-control); color: var(--color-text-secondary); cursor: text; }
   .he-search:hover { background: var(--he-hover); }
   .he-search:focus-within { outline: 2px solid var(--he-accent); }

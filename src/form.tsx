@@ -1,7 +1,8 @@
 "use client";
-import { type ComponentPropsWithRef, createContext, type CSSProperties, type ReactNode, useContext, useEffect, useId, useRef, useState } from "react";
+import { type ComponentPropsWithRef, createContext, type CSSProperties, type ReactNode, useContext, useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
 import type { Attributes } from "./attributes.ts";
 import { classes } from "./classes.ts";
+import { IconButton } from "./button.tsx";
 import { Icon } from "./icon.tsx";
 
 /** What a field tells the control in it. */
@@ -63,10 +64,17 @@ export function TextArea({ code, className, ...rest }: { code?: boolean } & Comp
   return <textarea rows={3} {...useContext(FieldContext)} {...rest} className={classes("he-input", className)} data-code={code || undefined} />;
 }
 
-export function Checkbox({ children, className, ...rest }: Omit<ComponentPropsWithRef<"input">, "type">) {
+/** One that stands for several, such as "Choose all", can say that only some of them are chosen. */
+export function Checkbox({ children, className, some = false, ref, ...rest }: { some?: boolean } & Omit<ComponentPropsWithRef<"input">, "type">) {
+  const input = useRef<HTMLInputElement>(null);
+  useImperativeHandle(ref, () => input.current!);
+  // Only script can set it, and the browser takes it away with each press.
+  useLayoutEffect(() => {
+    input.current!.indeterminate = some;
+  });
   return (
     <label className={classes("he-checkbox", className)}>
-      <input type="checkbox" {...rest} />
+      <input ref={input} type="checkbox" {...rest} />
       <span>{children}</span>
     </label>
   );
@@ -134,13 +142,15 @@ interface SliderProps extends Attributes {
   mark?: (value: number) => ReactNode;
   /** At the right, what comes of the value. */
   note?: (value: number) => ReactNode;
+  /** What it means to go to the left and to the right, where there are too many steps to mark each. */
+  ends?: readonly [left: string, right: string];
   disabled?: boolean;
 }
 
 const mostStops = 11;
 
 /** Chooses one of several steps, where more or less matters and not the exact number. It has its own label, so it needs no Field. */
-export function Slider({ label, value, onChange, onTry, min = 0, max, step = 1, says = String, mark, note, disabled, ...rest }: SliderProps) {
+export function Slider({ label, value, onChange, onTry, min = 0, max, step = 1, says = String, mark, note, ends, disabled, ...rest }: SliderProps) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [tried, setTried] = useState<number>();
@@ -208,6 +218,12 @@ export function Slider({ label, value, onChange, onTry, min = 0, max, step = 1, 
           ))}
         </div>
       )}
+      {ends && (
+        <div className="he-slider-ends">
+          <span>{ends[0]}</span>
+          <span>{ends[1]}</span>
+        </div>
+      )}
     </div>
   );
 }
@@ -219,11 +235,17 @@ interface SearchFieldProps extends Attributes {
   onChange: (value: string) => void;
   /** / goes to it from anywhere on the page. */
   slash?: boolean;
+  /** For one that is there only while one searches: it takes the focus when it appears, and Escape or its button call this. */
+  onClose?: () => void;
 }
 
 /** Narrows down a list as one types. */
-export function SearchField({ label, placeholder = label, value, onChange, slash, ...rest }: SearchFieldProps) {
+export function SearchField({ label, placeholder = label, value, onChange, slash, onClose, ...rest }: SearchFieldProps) {
   const input = useRef<HTMLInputElement>(null);
+  const closes = onClose !== undefined;
+  useEffect(() => {
+    if (closes) input.current?.focus();
+  }, [closes]);
   useEffect(() => {
     if (!slash) return;
     const onKey = (event: globalThis.KeyboardEvent) => {
@@ -236,9 +258,23 @@ export function SearchField({ label, placeholder = label, value, onChange, slash
     return () => removeEventListener("keydown", onKey);
   }, [slash]);
   return (
-    <label {...rest} className="he-search" title={slash ? "Press / to search" : undefined}>
+    <label {...rest} className="he-search" title={slash ? "Press / to search" : undefined} data-closes={closes || undefined}>
       <Icon name="search" />
-      <input ref={input} type="search" aria-label={label} placeholder={placeholder} autoComplete="off" value={value} onChange={(event) => onChange(event.target.value)} />
+      <input
+        ref={input}
+        type="search"
+        aria-label={label}
+        placeholder={placeholder}
+        autoComplete="off"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        onKeyDown={(event) => {
+          if (!onClose || event.key !== "Escape" || event.nativeEvent.isComposing) return;
+          event.preventDefault(); // what it is in stays
+          onClose();
+        }}
+      />
+      {onClose && <IconButton icon="fail" label="Stop searching" onClick={onClose} />}
     </label>
   );
 }

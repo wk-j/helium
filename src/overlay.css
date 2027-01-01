@@ -103,6 +103,7 @@
     background: var(--he-ground);
     box-shadow: 0 6px 28px var(--color-shadow-lift);
   }
+  .he-panel:focus { outline: 0; }
   .he-panel[data-wide] { position: sticky; z-index: 3; right: auto; bottom: 12px; width: auto; max-height: 60dvh; margin-top: auto; }
   .he-panel > * { flex: none; }
   .he-panel > header { display: flex; align-items: center; gap: 8px; padding: 12px 14px 6px 22px; }
@@ -125,8 +126,6 @@
     :root:has(.he-panel:not([data-wide])) .he-toast-place { inset: 16px 16px auto; }
   }
   @media (max-width: 800px) {
-    .he-menu { margin-inline: 12px; }
-    .he-menu-item { min-height: 44px; }
     .he-panel { right: 8px; bottom: 8px; width: calc(100vw - 16px); max-height: 75dvh; }
     .he-panel > header { padding-left: 18px; }
     .he-panel-body, .he-panel > footer { padding-inline: 18px; }

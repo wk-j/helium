@@ -41,6 +41,7 @@
   .he-views > a { padding: 6px 0 5px; border-bottom: 3px solid transparent; border-radius: 1px; color: var(--color-text-secondary); }
   .he-views > a:not(:first-child) { margin-left: 26px; }
   .he-views > a:hover { color: var(--color-text-primary); }
+  .he-views > a[aria-disabled] { color: var(--color-text-secondary); opacity: 0.55; cursor: default; }
   .he-views > a[aria-current] { border-color: var(--he-accent); color: var(--color-text-primary); font-weight: 700; scroll-initial-target: nearest; }
   .he-views > a:focus-visible { outline-offset: -2px; }
   .he-view-note { margin-left: 7px; color: var(--he-text, var(--color-text-secondary)); font-size: 13px; font-weight: 400; }
@@ -77,11 +78,7 @@
   .he-sidebar .he-row[data-short] > .he-row-name { flex: 1 1 0; font-size: 14.5px; }
   .he-sidebar .he-row-sub { flex: 1 1 0; min-width: 0; }
   .he-sidebar .he-faces { --he-rim: 2px; }
-  /* With how it begins it has three lines, and the people are in the last one. */
-  .he-sidebar .he-row:has(> .he-row-preview) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; padding-block: 9px; }
-  .he-sidebar .he-row:has(> .he-row-preview) > .he-row-name, .he-sidebar .he-row:has(> .he-row-preview):not(:has(> .he-row-side)) > .he-row-sub { grid-column: 1 / -1; }
-  .he-sidebar .he-row:has(> .he-row-preview) > .he-row-side { grid-row: 2; }
-  .he-sidebar .he-row:has(> .he-row-preview) > :is(.he-row-preview, .he-row-preview ~ :not(input)) { grid-row: 3; min-height: 22px; align-content: center; }
+  .he-sidebar .he-row:has(> .he-row-preview) { display: grid; gap: 1px 10px; padding-block: 9px; }
   .he-sidebar [data-tools] > .he-row { padding-right: 24px; }
   .he-sidebar [data-tools] > .he-row > .he-row-name { padding-right: 28px; }
   .he-sidebar .he-row-tools { inset-block: 5px auto; right: 17px; }

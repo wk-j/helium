@@ -44,9 +44,15 @@ export function DropZone({ label, onFiles, onText, page, children, ...rest }: Dr
       // A field takes text by itself, but would have the browser open a file.
       return types.includes("Files") || (onText !== undefined && types.includes("text/plain") && !isField(event.target));
     };
+    /** Behind a dialog a page takes no file, but the browser must not open it in place of the page either. */
+    const refuse = (event: DragEvent) => {
+      if (!page || event.defaultPrevented || own.current || !isBehind() || !event.dataTransfer?.types.includes("Files") || (event.target as Element).matches('input[type="file"]')) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "none";
+    };
     const listeners = {
       dragover(event: DragEvent) {
-        if (!takes(event)) return;
+        if (!takes(event)) return refuse(event);
         event.preventDefault();
         event.dataTransfer!.dropEffect = "copy";
         setOver(true);
@@ -54,7 +60,7 @@ export function DropZone({ label, onFiles, onText, page, children, ...rest }: Dr
         timer.current = window.setTimeout(() => setOver(false), goneAfter);
       },
       drop(event: DragEvent) {
-        if (!takes(event)) return;
+        if (!takes(event)) return refuse(event);
         event.preventDefault();
         clearTimeout(timer.current);
         setOver(false);

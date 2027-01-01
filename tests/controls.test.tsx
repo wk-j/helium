@@ -547,7 +547,8 @@ describe("DropZone", () => {
         x
       </Dialog>,
     );
-    expect(carry("drop", document.body, { files: [picture] })).toBe(true);
+    // It is not taken, and the browser does not open it in place of the page either.
+    expect(carry("drop", document.body, { files: [picture] })).toBe(false);
     unmount();
     expect(onFiles).toHaveBeenCalledTimes(0);
     expect(carry("drop", document.body, { files: [picture] })).toBe(false);

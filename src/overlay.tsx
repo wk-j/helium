@@ -30,7 +30,7 @@ export function Opened({ id, label, align = "end", width, choices, onOpen, child
     onOpen?.(next);
   };
   const onClick = (event: MouseEvent) => {
-    if ((event.target as Element).closest(".he-menu-item:not([aria-disabled])")) close();
+    if ((event.target as Element).closest(".he-menu-item:not([aria-disabled], [data-stays])")) close();
   };
   return (
     <div
@@ -151,26 +151,32 @@ interface MenuItemProps extends Attributes {
   /** For what cannot be undone. */
   danger?: boolean;
   icon?: IconName | IconPath;
+  /** At the left, in place of an icon: a Face, or an Avatar. */
+  face?: ReactNode;
   /** Below its name. */
   sub?: ReactNode;
   /** At the right. */
   side?: ReactNode;
   /** It cannot be chosen now: why, which is said in place of sub. Only true where the note of the menu says it. */
   not?: string | boolean;
+  /** The menu stays open, as it shows something else then. */
+  stays?: boolean;
   children: ReactNode;
 }
 
 /** Something to choose in a menu. Choosing it closes the menu. What cannot be chosen stays in its place, so that one finds it again. */
-export function MenuItem({ to, onClick, current, danger, icon, sub, side, not, children, ...rest }: MenuItemProps) {
+export function MenuItem({ to, onClick, current, danger, icon, face, sub, side, not, stays, children, ...rest }: MenuItemProps) {
   const noteId = useContext(Note);
   const below = typeof not === "string" && not ? not : sub;
   const common = {
     ...rest,
     className: "he-menu-item",
     "data-danger": danger || undefined,
+    "data-stays": stays || undefined,
     "aria-current": current || undefined,
     children: (
       <>
+        {face}
         {icon && <Icon name={icon} size={16} />}
         {below === undefined ? (
           children
@@ -287,6 +293,7 @@ export function Panel({ open, onClose, title, status, tools, foot, wide, childre
   return (
     <section
       {...rest}
+      tabIndex={-1} // so that Escape is for it also after its ground was pressed
       className="he-panel"
       data-wide={wide || undefined}
       aria-labelledby={id}

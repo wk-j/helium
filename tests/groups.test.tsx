@@ -2,7 +2,7 @@ import { expect, mock, test } from "bun:test";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { Avatars, List, Menu, MenuGroup, MenuItem, type OptionGroup, Row, Select, Switch } from "../src/index.ts";
+import { Avatars, Checkbox, List, Menu, MenuGroup, MenuItem, type OptionGroup, Row, SearchField, Select, Switch, View } from "../src/index.ts";
 
 const text = (element: Element) => element.textContent!.replace(/\s+/g, " ").trim();
 /** The browser opens it, which there is none of here. */
@@ -138,6 +138,67 @@ test("with boxes, pressing a row chooses it instead of opening it", async () => 
   expect([chosen(), onOpen.mock.calls.length, screen.queryByText("More")]).toEqual([[true, false, true], 0, null]);
   await user.click(screen.getByText("Monday"));
   expect(chosen()).toEqual([false, false, true]);
+});
+
+test("a menu stays open for an item that shows something else in it", async () => {
+  function Inside() {
+    const [moving, setMoving] = useState(false);
+    return moving ? <MenuItem>Shop</MenuItem> : <MenuItem stays onClick={() => setMoving(true)}>Move to…</MenuItem>;
+  }
+  const { container } = render(<Menu label="More"><Inside /></Menu>);
+  const { hide } = open(container);
+  await userEvent.click(screen.getByText("Move to…"));
+  expect(hide.mock.calls.length).toBe(0);
+  await userEvent.click(screen.getByText("Shop"));
+  expect(hide.mock.calls.length).toBe(1);
+});
+
+test("a row that cannot be used now says why and does nothing", async () => {
+  const [onOpen, onChoose] = [mock(), mock()];
+  const draw = (more: object) => <List label="Sessions"><Row name="Monday" to="#/monday" onClick={onOpen} not="It is being recorded" {...more} /></List>;
+  const { rerender } = render(draw({}));
+  const row = screen.getByRole("button", { name: /Monday/ });
+  await userEvent.click(row);
+  expect([row.title, row.getAttribute("aria-disabled")]).toEqual(["It is being recorded", "true"]);
+  rerender(draw({ onChoose }));
+  await userEvent.click(screen.getByText("Monday"));
+  expect([onOpen.mock.calls.length, onChoose.mock.calls.length, screen.getByRole<HTMLInputElement>("checkbox").disabled]).toEqual([0, 0, true]);
+});
+
+test("a view that cannot be opened leads nowhere", () => {
+  render(<View to="#/listen" not="Stop the recording to listen">Listen</View>);
+  const view = screen.getByRole("link", { name: "Listen" });
+  expect([view.hasAttribute("href"), view.getAttribute("aria-disabled"), view.title]).toEqual([false, "true", "Stop the recording to listen"]);
+});
+
+test("a box for several shows that only some of them are chosen", async () => {
+  function Example() {
+    const [chosen, setChosen] = useState(1);
+    return (
+      <>
+        <Checkbox checked={chosen === 3} some={chosen === 1} onChange={() => setChosen(3)}>Choose all</Checkbox>
+        <button type="button" onClick={() => setChosen(1)}>Only one</button>
+      </>
+    );
+  }
+  render(<Example />);
+  const shows = () => [screen.getByRole<HTMLInputElement>("checkbox").checked, screen.getByRole<HTMLInputElement>("checkbox").indeterminate];
+  const before = shows();
+  await userEvent.click(screen.getByText("Choose all"));
+  const all = shows();
+  await userEvent.click(screen.getByText("Only one"));
+  expect([before, all, shows()]).toEqual([[false, true], [true, false], [false, true]]);
+});
+
+test("a search that can be closed has the focus, and Escape closes only it", async () => {
+  const user = userEvent.setup();
+  const [onClose, onKey] = [mock(), mock((event: React.KeyboardEvent) => event.defaultPrevented)];
+  render(<div onKeyDown={onKey}><SearchField label="Find" value="sprint" onChange={() => {}} onClose={onClose} /></div>);
+  expect(document.activeElement).toBe(screen.getByRole("searchbox"));
+  await user.keyboard("{Escape}");
+  expect([onClose.mock.calls.length, onKey.mock.results.at(-1)!.value]).toEqual([1, true]);
+  await user.click(screen.getByRole("button", { name: "Stop searching" }));
+  expect(onClose.mock.calls.length).toBe(2);
 });
 
 test("people over each other are all named, also those there is no room for", () => {
