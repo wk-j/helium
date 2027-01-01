@@ -2,7 +2,7 @@
   /* A list that fades where it goes on. Whatever holds it gives it its height. */
   .he-list {
     min-height: 0;
-    padding-block: 6px 36px;
+    padding-block: var(--he-above, 6px) 36px;
     overflow-y: auto;
     scroll-padding-block: 26px 40px; /* a row brought into view is clear of the fades */
     scrollbar-width: none; /* a bar would part the chosen row from what it opened; the fades show there is more */
@@ -36,7 +36,8 @@
   /*
    * What can be chosen, and what it opens. The chosen one has the colour of what lies beside it, reaches it, and curves into
    * it above and below, so both are one shape. Where they are not side by side, it is a shape of its own. Whatever holds the
-   * list sets --he-into, the colour, and --he-join to "" where the two touch.
+   * list sets --he-into, the colour, and where the two touch --he-join to "" and --he-above to the height of the curve: the
+   * list cuts off what goes past its edge, and the first row can be the chosen one.
    */
   .he-joined { position: relative; isolation: isolate; border-radius: 14px; background: none; color: var(--color-text-primary); text-decoration: none; }
   .he-joined:focus-visible { outline-offset: -2px; }

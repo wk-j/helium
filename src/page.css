@@ -26,7 +26,8 @@
   .he-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px 16px; }
 
   @media (min-width: 1101px) {
-    .he-list-and-page { --he-join: ""; --he-corners: 14px 0 0 14px; }
+    .he-list-and-page { --he-join: ""; --he-corners: 14px 0 0 14px; --he-above: var(--he-curve); }
+    .he-list-tools { padding-bottom: 0; }
   }
   @media (max-width: 1100px) {
     /* Not side by side: the list, or in its place what was chosen. */
