@@ -1,3 +1,4 @@
+import type { Attributes } from "./attributes.ts";
 import { classes } from "./classes.ts";
 import type { Tone } from "./tone.ts";
 
@@ -25,17 +26,26 @@ const icons = {
   file: "M4 2.5h5l3 3v8H4zM9 2.5v3h3",
   download: "M8 2.5V10M4.700 6.900L8 10.200l3.300-3.300M3 13.500h10",
   external: "M9.500 3H13v3.500M13 3L7.500 8.500M7 4H3v9h9V9",
+  pen: "M3 13l.7-3L10.500 3.200l2.300 2.300L6 12.300zM9 4.700l2.300 2.300",
+  stop: "M4.200 4.200h7.600v7.600H4.200z",
+  hand: "M5 9V3.600a1.300 1.300 0 0 1 2.600 0V8M7.600 7V2.300a1.300 1.300 0 0 1 2.600 0V8M10.200 7.500V3.800a1.300 1.300 0 0 1 2.600 0v6.700c0 3-1.800 5-4.600 5-2.200 0-3.300-1-4.300-2.700L2 9.700a1.250 1.250 0 0 1 2.100-1.300L5 9.600",
+  grip: "M6 4h.01M10 4h.01M6 8h.01M10 8h.01M6 12h.01M10 12h.01",
 } satisfies Record<Tone, string> & Record<string, string>;
 
 export type IconName = keyof typeof icons;
 
+/** An icon of the app's own, as the path of one line on 16 by 16: "M3 8h10". */
+export type IconPath = `M${string}`;
+
 export const iconNames = Object.keys(icons) as IconName[];
 
+const isOwn = (name: IconName | IconPath): name is IconPath => !(name in icons);
+
 /** Each tone is also the name of an icon. An icon has the colour of the text around it. */
-export function Icon({ name, size = 14, className }: { name: IconName; size?: number; className?: string }) {
+export function Icon({ name, size = 14, className, ...rest }: { name: IconName | IconPath; size?: number; className?: string } & Attributes) {
   return (
-    <svg className={classes("he-icon", className)} data-icon={name} width={size} height={size} viewBox="0 0 16 16" aria-hidden="true">
-      <path d={icons[name]} />
+    <svg {...rest} className={classes("he-icon", className)} data-icon={isOwn(name) ? undefined : name} width={size} height={size} viewBox="0 0 16 16" aria-hidden="true">
+      <path d={isOwn(name) ? name : icons[name]} />
       {name === "theme" && <path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" />}
     </svg>
   );

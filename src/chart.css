@@ -36,6 +36,21 @@
   [data-unnamed] :is(.he-chart-link > strong, .he-chart-note) { visibility: hidden; }
   .he-chart-point > .he-faces { margin-top: 12px; }
 
+  /* Reversed, so that it starts at the last column. */
+  .he-columns { --he-high: 120px; display: flex; flex-direction: row-reverse; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--color-border-default) transparent; }
+  .he-columns > ol { display: flex; flex: 1 0 auto; gap: 8px; }
+  .he-columns > ol > li { position: relative; flex: 1 1 0; min-width: 46px; max-width: 84px; }
+  .he-column { display: block; border-radius: 10px; color: inherit; line-height: 17px; text-align: center; }
+  .he-column:focus-visible { outline-offset: -2px; }
+  .he-column-plot { display: flex; flex-direction: column; justify-content: flex-end; height: calc(var(--he-high) + 24px); margin-bottom: 6px; border-bottom: 2px solid var(--color-border-default); }
+  .he-column-plot > b { margin-bottom: 3px; font-size: 13px; }
+  .he-column-plot > .he-portion { flex: none; height: calc(var(--he-share) * var(--he-high)); }
+  .he-column-plot > b + .he-portion { border-radius: 6px 6px 0 0; }
+  .he-column-plot > .he-portion + .he-portion { border-top: 2px solid var(--he-ground); }
+  a.he-column:hover .he-portion { filter: brightness(1.1); }
+  a.he-column:hover > strong { text-decoration: underline; }
+  .he-column > strong { display: block; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+
   .he-sparkline { position: relative; display: block; min-width: 80px; height: 34px; margin-right: 6px; }
   .he-sparkline[data-flat] { height: 20px; }
   .he-sparkline > svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--he-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }

@@ -1,5 +1,6 @@
 "use client";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
+import type { Attributes } from "./attributes.ts";
 import type { Tone } from "./tone.ts";
 
 /*
@@ -184,7 +185,7 @@ export function Cast({ names, children }: { names: readonly string[]; children: 
   return <CastContext value={cast}>{children}</CastContext>;
 }
 
-export interface FaceProps {
+export interface FaceProps extends Attributes {
   name: string;
   /** How it is. */
   tone?: Tone;
@@ -196,13 +197,13 @@ export interface FaceProps {
 }
 
 /** The creature of a name. */
-export function Face({ name, tone = "pass", mood = moods[tone], size = 28, ringed }: FaceProps) {
+export function Face({ name, tone = "pass", mood = moods[tone], size = 28, ringed, ...rest }: FaceProps) {
   const kind = wish(name);
   const creature = useContext(CastContext).get(name) ?? { kind: kindNames[kind]!, coat: kind };
   // Clear of the face and its ring, up and to the right. There is less room beside a face than above it.
   const clear = (ringed ? 20 + 220 / size : 20) + 2.8;
   return (
-    <svg className="he-face" data-coat={creature.coat} data-tone={tone} data-ringed={ringed || undefined} width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+    <svg {...rest} className="he-face" data-coat={creature.coat} data-tone={tone} data-ringed={ringed || undefined} width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
       <title>{name}</title>
       <circle className="he-face-rim" cx="20" cy="20" r={ringed ? 20 + 170 / size : 20} />
       <use href={`#he-${creature.kind}-${mood}`} />
@@ -214,8 +215,8 @@ export function Face({ name, tone = "pass", mood = moods[tone], size = 28, ringe
 }
 
 /** Several of them, overlapping, and how many more there are. */
-export const Faces = ({ of, most = 4, size = 22 }: { of: readonly { name: string; tone?: Tone }[]; most?: number; size?: number }) => (
-  <span className="he-faces">
+export const Faces = ({ of, most = 4, size = 22, ...rest }: { of: readonly { name: string; tone?: Tone }[]; most?: number; size?: number } & Attributes) => (
+  <span {...rest} className="he-faces">
     {of.slice(0, most).map(({ name, tone }) => (
       <Face key={name} name={name} tone={tone} size={size} />
     ))}

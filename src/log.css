@@ -5,7 +5,9 @@
   .he-log-lines > p { color: var(--color-text-secondary); font: 13px/20px var(--he-sans); }
   .he-log-lines > div { display: flex; gap: 14px; min-height: 20px; }
   .he-log-lines > div > time { flex: none; color: var(--color-text-secondary); user-select: none; }
-  .he-log-lines > div > span { min-width: 0; color: var(--he-text, inherit); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .he-log-lines > div > div { flex: 1; min-width: 0; color: var(--he-text, inherit); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .he-log[data-prose] > .he-log-lines { display: grid; align-content: start; gap: 8px; font: 14px/20px var(--he-sans); }
+  .he-log[data-prose] time { font-size: 12px; }
   .he-log > .he-button { position: absolute; right: 16px; bottom: 12px; box-shadow: 0 3px 14px var(--color-shadow-lift); }
   .he-log > .he-button > .he-icon { rotate: 90deg; }
 }

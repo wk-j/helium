@@ -1,0 +1,26 @@
+@layer helium.components {
+  .he-swatch { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--he-hue, var(--he-line, var(--he-accent))); }
+
+  /* A part of an amount, in a Meter or a ColumnChart. */
+  .he-portion { --he-colour: var(--he-hue, var(--he-line, var(--he-accent))); display: block; background: var(--he-colour); }
+  .he-portion[data-open] { background: repeating-linear-gradient(135deg, var(--he-colour) 0 2px, transparent 2px 6px); }
+
+  .he-meter { position: relative; min-width: 0; }
+  .he-meter::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; border-radius: 4px; background: var(--color-border-default); }
+  .he-meter > ul { display: flex; }
+  .he-meter .he-portion { position: relative; height: 8px; border-radius: 4px; }
+  .he-meter li { min-width: 0; container-type: inline-size; }
+  /* Each but the last stands a little clear of the next. */
+  .he-meter li > .he-portion { border-radius: 0; box-shadow: inset -2px 0 var(--he-ground); }
+  .he-meter li:first-child > .he-portion { border-radius: 4px 0 0 4px; }
+  .he-meter li:last-child > .he-portion { border-radius: 0 4px 4px 0; box-shadow: none; }
+  .he-meter li:only-child > .he-portion { border-radius: 4px; }
+  .he-meter li > span { display: block; padding: 5px 8px 0 0; overflow: hidden; color: var(--color-text-secondary); font-size: 12px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+  .he-meter li strong { color: var(--color-text-primary); }
+  @container (max-width: 24px) {
+    .he-meter li > span { opacity: 0; }
+  }
+  .he-meter-mark, .he-meter-limit { position: absolute; top: -3px; width: 2px; height: 14px; border-radius: 1px; background: var(--color-text-secondary); translate: -50%; }
+  .he-meter-mark[data-current] { top: -5px; width: 4px; height: 18px; border-radius: 2px; background: var(--color-text-primary); box-shadow: 0 0 0 2px var(--he-ground); }
+  .he-meter-limit { background: var(--color-text-primary); box-shadow: 0 0 0 2px var(--he-ground); }
+}

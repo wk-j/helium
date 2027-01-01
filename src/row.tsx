@@ -1,9 +1,11 @@
 "use client";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useContext, useEffect, useId, useRef, useState } from "react";
 import { moveWithArrows } from "./arrows.ts";
+import type { Attributes } from "./attributes.ts";
 import { Button } from "./button.tsx";
 import { Icon } from "./icon.tsx";
 import { Link } from "./link.tsx";
+import { Grip, Movable, type OnMove, useMoves } from "./move.tsx";
 import type { Tone } from "./tone.ts";
 
 /** Keeps the chosen row of a list in view, without moving the page. */
@@ -20,19 +22,45 @@ export function useCurrentInView<E extends HTMLElement>() {
   return list;
 }
 
+interface ListProps extends Attributes {
+  label: string;
+  /** Lets one put its rows in another order: dragged by a grip, or with the arrow keys on that. It tells which row goes to which place, counted from 0; moved does it to an array. */
+  onMove?: OnMove;
+  children: ReactNode;
+}
+
 /** Rows that each open something. It scrolls by itself, fades where it goes on, and the arrow keys go through it. */
-export function List({ label, children }: { label: string; children: ReactNode }) {
-  const list = useCurrentInView<HTMLElement>();
+export function List({ label, onMove, children, ...rest }: ListProps) {
+  const nav = useCurrentInView<HTMLElement>();
+  const { line, said, list, moveWithKeys } = useMoves(onMove);
   return (
-    <nav ref={list} className="he-list" aria-label={label} onKeyDown={(event) => moveWithArrows(event, ".he-row")}>
-      <ul>{children}</ul>
+    <nav
+      {...rest}
+      {...list}
+      ref={nav}
+      className="he-list"
+      aria-label={label}
+      onKeyDown={(event) => {
+        moveWithKeys(event);
+        moveWithArrows(event, ".he-row");
+      }}
+    >
+      <ul>
+        <Movable value={onMove !== undefined}>{children}</Movable>
+      </ul>
+      {line !== undefined && <i className="he-move-line" style={{ top: line }} />}
+      {onMove && (
+        <span className="he-only-read" role="status">
+          {said}
+        </span>
+      )}
     </nav>
   );
 }
 
 /** Rows of a List that belong together. */
-export const RowGroup = ({ title, note, tone, children }: { title: ReactNode; note?: ReactNode; tone?: Tone; children: ReactNode }) => (
-  <li>
+export const RowGroup = ({ title, note, tone, children, ...rest }: { title: ReactNode; note?: ReactNode; tone?: Tone; children: ReactNode } & Attributes) => (
+  <li {...rest}>
     <h3 className="he-group" data-tone={tone}>
       {title}
       {note && <span>{note}</span>}
@@ -41,7 +69,7 @@ export const RowGroup = ({ title, note, tone, children }: { title: ReactNode; no
   </li>
 );
 
-interface RowProps {
+interface RowProps extends Attributes {
   to?: string;
   onClick?: () => void;
   /** It is the one that is open. */
@@ -60,8 +88,9 @@ interface RowProps {
   children?: ReactNode;
 }
 
-/** What a row shows, whatever pressing it does. */
-const look = ({ title, face, name, sub, side, tone = "soft", children }: Omit<RowProps, "to" | "onClick" | "current">) => ({
+/** What a row shows, whatever pressing it does. The id is that of its name. */
+const look = ({ title, face, name, sub, side, tone = "soft", children, ...rest }: Omit<RowProps, "to" | "onClick" | "current">, id?: string) => ({
+  ...rest,
   className: "he-row he-joined",
   title,
   "data-face": face !== undefined || undefined,
@@ -69,7 +98,9 @@ const look = ({ title, face, name, sub, side, tone = "soft", children }: Omit<Ro
   children: (
     <>
       {face}
-      <span className="he-row-name">{name}</span>
+      <span id={id} className="he-row-name">
+        {name}
+      </span>
       {sub !== undefined && <span className="he-row-sub">{sub}</span>}
       {side !== undefined && (
         <span className="he-row-side" data-tone={tone}>
@@ -83,11 +114,18 @@ const look = ({ title, face, name, sub, side, tone = "soft", children }: Omit<Ro
 
 /** A row of a List. The chosen one has the colour of what it opened, and runs into it. Without sub it is one line high. */
 export function Row({ to, onClick, current, ...shown }: RowProps) {
-  const common = { ...look(shown), onClick };
-  return <li>{to === undefined ? <button type="button" {...common} aria-current={current || undefined} /> : <Link {...common} to={to} aria-current={current ? "page" : undefined} />}</li>;
+  const id = useId();
+  const isMovable = useContext(Movable);
+  const common = { ...look(shown, isMovable ? id : undefined), onClick };
+  return (
+    <li data-movable={isMovable ? "" : undefined}>
+      {isMovable && <Grip of={id} />}
+      {to === undefined ? <button type="button" {...common} aria-current={current || undefined} /> : <Link {...common} to={to} aria-current={current ? "page" : undefined} />}
+    </li>
+  );
 }
 
-interface MoreProps {
+interface MoreProps extends Attributes {
   /** Brings more of the list. Without it, this is the end, and only says why it is not all. */
   onMore?: () => void;
   /** It also brings more by itself, shortly before it comes into view. Leave it out after an error, so that it is not tried without end. */
@@ -99,7 +137,7 @@ interface MoreProps {
 }
 
 /** The end of a list that goes on. In a List it goes into an li. */
-export function More({ onMore, auto, busy, children }: MoreProps) {
+export function More({ onMore, auto, busy, children, ...rest }: MoreProps) {
   const end = useRef<HTMLDivElement>(null);
   // Begins anew each time it is drawn: what came may have left room for more.
   useEffect(() => {
@@ -117,7 +155,7 @@ export function More({ onMore, auto, busy, children }: MoreProps) {
     return () => observer.disconnect();
   });
   return (
-    <div ref={end} className="he-more">
+    <div {...rest} ref={end} className="he-more">
       {onMore ? (
         <Button busy={busy} onClick={() => onMore()}>
           {children}
@@ -132,20 +170,34 @@ export function More({ onMore, auto, busy, children }: MoreProps) {
 const foldRows = ".he-fold > .he-row";
 
 /** Rows on a page that each open in place: put Fold in it. The arrow keys go from one to the next. */
-export const Folds = ({ label, children }: { label: string; children: ReactNode }) => (
-  <ul
-    className="he-folds"
-    aria-label={label}
-    onKeyDown={(event) => {
-      // What is open in a row keeps its keys: it may scroll, or be typed in.
-      if ((event.target as Element).matches(foldRows)) moveWithArrows(event, foldRows);
-    }}
-  >
-    {children}
-  </ul>
-);
+export function Folds({ label, onMove, children, ...rest }: ListProps) {
+  const { line, said, list, moveWithKeys } = useMoves(onMove);
+  return (
+    <>
+      <ul
+        {...rest}
+        {...list}
+        className="he-folds"
+        aria-label={label}
+        onKeyDown={(event) => {
+          moveWithKeys(event);
+          // What is open in a row keeps its keys: it may scroll, or be typed in.
+          if ((event.target as Element).matches(foldRows)) moveWithArrows(event, foldRows);
+        }}
+      >
+        <Movable value={onMove !== undefined}>{children}</Movable>
+        {line !== undefined && <li className="he-move-line" style={{ top: line }} aria-hidden="true" />}
+      </ul>
+      {onMove && (
+        <span className="he-only-read" role="status">
+          {said}
+        </span>
+      )}
+    </>
+  );
+}
 
-interface FoldProps extends Pick<RowProps, "title" | "face" | "name" | "sub" | "side" | "tone"> {
+interface FoldProps extends Attributes, Pick<RowProps, "title" | "face" | "name" | "sub" | "side" | "tone"> {
   /** It is open at first. With onToggle, it is open whenever this says so. */
   open?: boolean;
   onToggle?: (open: boolean) => void;
@@ -154,13 +206,20 @@ interface FoldProps extends Pick<RowProps, "title" | "face" | "name" | "sub" | "
 }
 
 /** A row that opens in place, in Folds. In a List or a Sidebar it holds the rows that belong to it. */
-export function Fold({ open = false, onToggle, children, ...row }: FoldProps) {
+export function Fold({ open = false, onToggle, title, face, name, sub, side, tone, children, ...rest }: FoldProps) {
+  const id = useId();
+  const isMovable = useContext(Movable);
   const [own, setOwn] = useState(open);
   const isOpen = onToggle ? open : own;
   return (
-    <li className="he-fold" data-open={isOpen || undefined}>
-      <button type="button" {...look({ ...row, children: <Icon name="chevron" /> })} aria-expanded={isOpen} onClick={() => (onToggle ?? setOwn)(!isOpen)} />
-      {isOpen && <div className="he-fold-in">{children}</div>}
+    <li {...rest} className="he-fold" data-open={isOpen || undefined} data-movable={isMovable ? "" : undefined}>
+      {isMovable && <Grip of={id} />}
+      <button type="button" {...look({ title, face, name, sub, side, tone, children: <Icon name="chevron" /> }, isMovable ? id : undefined)} aria-expanded={isOpen} onClick={() => (onToggle ?? setOwn)(!isOpen)} />
+      {isOpen && (
+        <div className="he-fold-in">
+          <Movable value={false}>{children}</Movable>
+        </div>
+      )}
     </li>
   );
 }

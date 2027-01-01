@@ -1,12 +1,13 @@
 "use client";
 import type { ReactNode } from "react";
 import { moveWithArrows } from "./arrows.ts";
+import type { Attributes } from "./attributes.ts";
 import { Icon } from "./icon.tsx";
 import { Link } from "./link.tsx";
 import { useCurrentInView } from "./row.tsx";
 import type { Tone } from "./tone.ts";
 
-interface ShellProps {
+interface ShellProps extends Attributes {
   brand: ReactNode;
   /** Beside the brand, such as LiveStatus. */
   status?: ReactNode;
@@ -32,8 +33,8 @@ interface ShellProps {
 }
 
 /** What stays while pages change: the bar at the top, the list at the side, and the sheet with the page. */
-export const Shell = ({ brand, status, title, long, up, search, tools, views, actions, sidebar, sidebarBelow, busy, children }: ShellProps) => (
-  <div className="he-app" data-sidebar={sidebar ? (sidebarBelow ? "below" : "beside") : undefined} data-views={views || actions ? "" : undefined} aria-busy={busy || undefined}>
+export const Shell = ({ brand, status, title, long, up, search, tools, views, actions, sidebar, sidebarBelow, busy, children, ...rest }: ShellProps) => (
+  <div {...rest} className="he-app" data-sidebar={sidebar ? (sidebarBelow ? "below" : "beside") : undefined} data-views={views || actions ? "" : undefined} aria-busy={busy || undefined}>
     <header className="he-top">
       <div className="he-places">
         {brand}
@@ -64,8 +65,8 @@ export const Shell = ({ brand, status, title, long, up, search, tools, views, ac
 );
 
 /** The name of the app, and its sign. */
-export const Brand = ({ to, name, icon }: { to: string; name: string; icon?: ReactNode }) => (
-  <Link to={to} className="he-brand">
+export const Brand = ({ to, name, icon, ...rest }: { to: string; name: string; icon?: ReactNode } & Attributes) => (
+  <Link {...rest} to={to} className="he-brand">
     {icon}
     {name}
   </Link>
@@ -78,8 +79,8 @@ export interface Crumb {
 }
 
 /** What the page lies in, from the outermost to itself. For an app without a Sidebar: beside the brand, as the status of Shell, or above a page. */
-export const Crumbs = ({ label = "Where this page is", of }: { label?: string; of: readonly Crumb[] }) => (
-  <nav className="he-crumbs" aria-label={label}>
+export const Crumbs = ({ label = "Where this page is", of, ...rest }: { label?: string; of: readonly Crumb[] } & Attributes) => (
+  <nav {...rest} className="he-crumbs" aria-label={label}>
     <ol>
       {of.map(({ name, to }, i) => {
         const current = i === of.length - 1 ? "page" : undefined;
@@ -94,7 +95,7 @@ export const Crumbs = ({ label = "Where this page is", of }: { label?: string; o
   </nav>
 );
 
-interface LiveStatusProps {
+interface LiveStatusProps extends Attributes {
   state: "live" | "paused" | "connecting" | "offline";
   children: ReactNode;
   onClick?: () => void;
@@ -105,22 +106,22 @@ interface LiveStatusProps {
 }
 
 /** Whether the page is told of what changes. It can be a button that stops the page, or lead to a page of what happens now. */
-export function LiveStatus({ state, children, onClick, to, current, title }: LiveStatusProps) {
-  const common = { className: "he-live", "data-state": state, title, children: <span role="status">{children}</span> };
+export function LiveStatus({ state, children, onClick, to, current, title, ...rest }: LiveStatusProps) {
+  const common = { ...rest, className: "he-live", "data-state": state, title, children: <span role="status">{children}</span> };
   if (to !== undefined) return <Link to={to} {...common} aria-current={current ? "page" : undefined} />;
   return onClick ? <button type="button" {...common} onClick={onClick} /> : <span {...common} />;
 }
 
 /** The ways to look at what is open. */
-export const Views = ({ label, children }: { label: string; children: ReactNode }) => (
-  <nav className="he-views" aria-label={label}>
+export const Views = ({ label, children, ...rest }: { label: string; children: ReactNode } & Attributes) => (
+  <nav {...rest} className="he-views" aria-label={label}>
     {children}
   </nav>
 );
 
 /** One of Views. Its note is a count, or how things are there in a word. */
-export const View = ({ to, current, note, tone, children }: { to: string; current?: boolean; note?: ReactNode; tone?: Tone; children: ReactNode }) => (
-  <Link to={to} aria-current={current ? "page" : undefined}>
+export const View = ({ to, current, note, tone, children, ...rest }: { to: string; current?: boolean; note?: ReactNode; tone?: Tone; children: ReactNode } & Attributes) => (
+  <Link {...rest} to={to} aria-current={current ? "page" : undefined}>
     {children}
     {note !== undefined && (
       <span className="he-view-note" data-tone={tone}>
@@ -131,11 +132,11 @@ export const View = ({ to, current, note, tone, children }: { to: string; curren
 );
 
 /** What the open page is one of, such as the runs of a project. Put Row in it; the chosen one runs into the sheet. */
-export function Sidebar({ label, title, to, children }: { label: string; title?: ReactNode; to?: string; children: ReactNode }) {
+export function Sidebar({ label, title, to, children, ...rest }: { label: string; title?: ReactNode; to?: string; children: ReactNode } & Attributes) {
   const list = useCurrentInView<HTMLElement>();
   const name = title && (to === undefined ? <h2>{title}</h2> : <h2><Link to={to}>{title}</Link></h2>);
   return (
-    <nav ref={list} className="he-sidebar" aria-label={label} onKeyDown={(event) => moveWithArrows(event, ".he-row")}>
+    <nav {...rest} ref={list} className="he-sidebar" aria-label={label} onKeyDown={(event) => moveWithArrows(event, ".he-row")}>
       {name}
       <ul>{children}</ul>
     </nav>

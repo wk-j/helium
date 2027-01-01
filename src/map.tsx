@@ -1,5 +1,6 @@
 "use client";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { Attributes } from "./attributes.ts";
 import { Icon } from "./icon.tsx";
 import { type MapCheck, type MapEdge, type MapNode, placeMap } from "./layout.ts";
 import { Link } from "./link.tsx";
@@ -19,7 +20,7 @@ const CheckLine = ({ check: { tone, name, note, title, to } }: { check: MapCheck
   );
 };
 
-interface SystemMapProps {
+interface SystemMapProps extends Attributes {
   label: string;
   nodes: readonly MapNode[];
   edges: readonly MapEdge[];
@@ -28,7 +29,7 @@ interface SystemMapProps {
 }
 
 /** A system with what came of it: its parts, what leads from one to the next, and what was checked where. Where it does not fit it scrolls. */
-export function SystemMap({ label, nodes, edges, down = false }: SystemMapProps) {
+export function SystemMap({ label, nodes, edges, down = false, ...rest }: SystemMapProps) {
   const box = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState(Infinity);
   useLayoutEffect(() => {
@@ -42,7 +43,7 @@ export function SystemMap({ label, nodes, edges, down = false }: SystemMapProps)
   const map = turned && turned.width < own.width ? turned : own;
   const names = new Map(nodes.map((node) => [node.key, node.name]));
   return (
-    <div ref={box} className="he-map" role="group" aria-label={label} tabIndex={map.width > room ? 0 : undefined}>
+    <div {...rest} ref={box} className="he-map" role="group" aria-label={label} tabIndex={map.width > room ? 0 : undefined}>
       <div style={{ width: map.width, height: map.height }}>
         <svg width={map.width} height={map.height} aria-hidden="true">
           {map.groups.map(({ name, ...at }) => (

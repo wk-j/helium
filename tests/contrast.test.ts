@@ -45,6 +45,10 @@ describe.each([...themes])("%s", (theme) => {
     const weak = pairs.map(([text, on]) => ({ text, on, contrast: contrast(at(text), at(on)) })).filter((p) => p.contrast < least);
     expect(weak).toEqual([]);
 
+    // A hue never colours words, so it has to be seen as a shape.
+    const faint = [1, 2, 3, 4, 5, 6].flatMap((hue) => surfaces.map((on) => ({ hue, on, contrast: contrast(at(`hue-${hue}`), at(on)) }))).filter((p) => p.contrast < (theme === "contrast" ? 4.5 : 3));
+    expect(faint).toEqual([]);
+
     const press = mode === "light" ? at("status-running-text") : mix(at("status-running-line"), linear("#14003a"), 0.6);
     expect(contrast(press, [1, 1, 1])).toBeGreaterThanOrEqual(4.5);
   });

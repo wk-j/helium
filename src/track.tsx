@@ -1,5 +1,6 @@
 "use client";
 import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
+import type { Attributes } from "./attributes.ts";
 
 /** The time each second, or the one at which it was stopped. */
 export function useNow(stoppedAt?: number) {
@@ -31,7 +32,7 @@ function useRun<E extends Element>(keyframes: Keyframe[], length: number, since:
   return ref;
 }
 
-interface TrackProps {
+interface TrackProps extends Attributes {
   /** When it began, in milliseconds since 1970. */
   since: number;
   /** When it ended. Without it, it is still under way. */
@@ -45,12 +46,12 @@ interface TrackProps {
 }
 
 /** The time that something may take, as a line that it walks. The line is amber from when it usually is done. */
-export function Track({ since, until, limit, usual, usualLabel, limitLabel }: TrackProps) {
+export function Track({ since, until, limit, usual, usualLabel, limitLabel, ...rest }: TrackProps) {
   const walked = useRun<HTMLSpanElement>([{ clipPath: "inset(-10px 100% -10px 0)" }, { clipPath: "inset(-10px 0 -10px 0)" }], limit, since, until);
   const walker = useRun<HTMLSpanElement>([{ left: "0%" }, { left: "100%" }], limit, since, until);
   const notch = usual === undefined ? 100 : Math.min(100, (usual / limit) * 100);
   return (
-    <span className="he-track" style={{ "--he-notch": `${notch}%` } as CSSProperties}>
+    <span {...rest} className="he-track" style={{ "--he-notch": `${notch}%` } as CSSProperties}>
       <span ref={walked} className="he-track-walked" />
       {usual !== undefined && <i />}
       <span ref={walker} className="he-track-walker" />

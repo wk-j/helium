@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
+import type { Attributes } from "./attributes.ts";
 import { Icon } from "./icon.tsx";
 import { Block } from "./surface.tsx";
 import { Facts } from "./text.tsx";
 
-interface AnyFile {
+interface AnyFile extends Attributes {
   name: string;
   /** What is known of it, such as its size. */
   facts?: ReactNode;
@@ -18,8 +19,8 @@ interface AnyFile {
 /** A page is HTML, and is shown without its scripts. Anything that cannot be shown is "other". */
 type Content =
   | { kind: "text"; text: string; /** Where the file is, to open and download it. */ src?: string }
-  | { kind: "image" | "video" | "page" | "pdf"; src: string }
-  | { kind: "other"; src?: string };
+  | { kind: "image" | "video" | "page" | "pdf"; src: string; text?: undefined }
+  | { kind: "other"; src?: string; text?: undefined };
 
 export type FileKind = Content["kind"];
 
@@ -74,23 +75,24 @@ function shownOf(name: string, file: Content) {
 
 /** A file: its name, what it holds, and the ways to open and download it. These links are not for the app's router, so they do not go through it. */
 export function FileView({ name, facts, actions, cut, children, ...file }: AnyFile & Content) {
+  const { kind, text, src, ...rest } = file;
   return (
-    <section className="he-file">
+    <section {...rest} className="he-file">
       <header className="he-file-head">
         <div>
           <h2>{name}</h2>
           {facts && <Facts>{facts}</Facts>}
         </div>
-        {(actions || file.src) && (
+        {(actions || src) && (
           <div className="he-actions">
             {actions}
-            {file.src && (
+            {src && (
               <>
-                <a className="he-button" href={file.src} target="_blank" rel="noopener noreferrer">
+                <a className="he-button" href={src} target="_blank" rel="noopener noreferrer">
                   <Icon name="external" />
                   Open
                 </a>
-                <a className="he-button" href={file.src} download={name}>
+                <a className="he-button" href={src} download={name}>
                   <Icon name="download" />
                   Download
                 </a>

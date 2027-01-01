@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import type { Attributes } from "./attributes.ts";
 import { Face } from "./face.tsx";
 import { Link } from "./link.tsx";
 import { type ClockBead, type ClockMark, type ClockSpan, type Moment, placeClock } from "./place.ts";
@@ -24,7 +25,7 @@ export interface ClockRow {
   open?: boolean;
 }
 
-interface ClockProps {
+interface ClockProps extends Attributes {
   label: string;
   rows: readonly ClockRow[];
   marks?: readonly ClockMark[];
@@ -44,10 +45,10 @@ interface ClockProps {
 const shown = ({ wide, narrow }: { wide: boolean; narrow: boolean }) => (wide && narrow ? undefined : wide ? "wide" : "narrow");
 
 /** Things on one scale of time: since when each holds, until when, and what is open. What is open leads to the button. */
-export function Clock({ label, rows, marks, now, from, to, locale, nowLabel = "now", dense, children, foot }: ClockProps) {
+export function Clock({ label, rows, marks, now, from, to, locale, nowLabel = "now", dense, children, foot, ...rest }: ClockProps) {
   const placed = placeClock({ rows, marks, now, from, to, locale });
   return (
-    <div className="he-clock">
+    <div {...rest} className="he-clock">
       <div className="he-clock-body" data-dense={dense || undefined} data-marks={placed.marks.length > 0 || undefined} data-foot={foot !== undefined || undefined}>
         <div className="he-clock-grid">
           <div className="he-clock-scale" aria-hidden="true">

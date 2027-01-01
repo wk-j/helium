@@ -1,5 +1,6 @@
 "use client";
 import { type ReactNode, useSyncExternalStore } from "react";
+import type { Attributes } from "./attributes.ts";
 import { Segments } from "./button.tsx";
 import { Menu } from "./overlay.tsx";
 
@@ -46,16 +47,16 @@ export function useLook() {
 }
 
 /** The choices themselves, for a menu or a page of settings. */
-export function LookChoices() {
+export function LookChoices(rest: Attributes) {
   const { theme, mode, setTheme, setMode } = useLook();
   return (
-    <div className="he-look">
+    <div {...rest} className="he-look">
       <Segments label="Light or dark" value={mode} onChange={setMode} choices={modes.map((value) => ({ value, label: value }))} wide />
       <div role="radiogroup" aria-label="Theme">
         {themes.map((value) => (
           <label key={value} className="he-look-theme">
             <input type="radio" name="he-theme" checked={value === theme} onChange={() => setTheme(value)} />
-            <span className="he-swatch" data-theme={value} />
+            <span className="he-look-swatch" data-theme={value} />
             {value}
           </label>
         ))}
@@ -65,8 +66,8 @@ export function LookChoices() {
 }
 
 /** The button for the theme, and for light or dark. What an app has besides goes below. */
-export const LookMenu = ({ children }: { children?: ReactNode }) => (
-  <Menu icon="theme" label="Theme" width={232}>
+export const LookMenu = ({ children, ...rest }: { children?: ReactNode } & Attributes) => (
+  <Menu {...rest} icon="theme" label="Theme" width={232}>
     <LookChoices />
     {children}
   </Menu>

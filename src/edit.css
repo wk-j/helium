@@ -1,0 +1,23 @@
+@layer helium.components {
+  /* The text stands at the same place whether it is shown or written. What shows that it can be pressed goes 8px past it at each side. */
+  .he-edit { min-width: 0; }
+  .he-edit-shown, .he-edit-empty, .he-edit > :is(input, textarea) { margin-inline: -8px; padding: 2px 8px; border: 0; border-radius: 10px; font: inherit; }
+  .he-edit-shown { display: flex; align-items: flex-start; gap: 4px; width: fit-content; max-width: calc(100% + 16px); cursor: text; }
+  .he-edit-shown:hover { background: var(--he-hover); }
+  .he-edit-shown > :first-child { min-width: 0; overflow-wrap: anywhere; }
+  .he-edit > span, .he-edit-shown > span { white-space: pre-wrap; }
+  .he-edit-shown > .he-icon-button { height: 1lh; margin: 0; padding: 0 5px; color: var(--color-text-secondary); line-height: inherit; font-size: inherit; }
+  .he-edit-empty { background: none; color: var(--color-text-secondary); cursor: pointer; }
+  .he-edit-empty:hover { background: var(--he-hover); color: var(--color-text-primary); }
+  .he-edit > :is(input, textarea) { display: block; background: var(--he-control); color: inherit; outline: 2px solid var(--he-accent); outline-offset: 0; field-sizing: content; }
+  .he-edit > textarea { width: calc(100% + 16px); resize: none; }
+  .he-edit > textarea[data-lines] { min-height: calc(3lh + 4px); max-height: 60vh; }
+  .he-edit > input { min-width: 84px; max-width: 100%; }
+  .he-edit > :user-invalid { outline-color: var(--color-status-fail-line); }
+  .he-edit > [aria-busy] { opacity: 0.6; }
+
+  @media (max-width: 800px) {
+    .he-edit-empty { min-height: 36px; }
+    .he-edit > :is(input, textarea) { font-size: max(16px, 1em); } /* smaller, and a phone would zoom in */
+  }
+}

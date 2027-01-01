@@ -1,7 +1,8 @@
 "use client";
 import { type ReactNode, useEffect, useState } from "react";
+import type { Attributes } from "./attributes.ts";
 import { Button, IconButton, Press, PressMark } from "./button.tsx";
-import type { IconName } from "./icon.tsx";
+import type { IconName, IconPath } from "./icon.tsx";
 import { Caption } from "./text.tsx";
 import type { Tone } from "./tone.ts";
 
@@ -27,34 +28,34 @@ export function useCopy(text: string) {
 const says = { "": undefined, copied: "Copied", failed: "Could not copy" };
 
 /** Copies text. Without words of its own it is an icon. */
-export function CopyButton({ text, label = "Copy", children }: { text: string; label?: string; children?: ReactNode }) {
+export function CopyButton({ text, label = "Copy", children, ...rest }: { text: string; label?: string; children?: ReactNode } & Attributes) {
   const [state, copy] = useCopy(text);
   if (children === undefined)
     return (
       <>
-        <IconButton icon={state === "copied" ? "pass" : state === "failed" ? "fail" : "copy"} label={says[state] ?? label} onClick={copy} />
+        <IconButton {...rest} icon={state === "copied" ? "pass" : state === "failed" ? "fail" : "copy"} label={says[state] ?? label} onClick={copy} />
         <span className="he-only-read" role="status">
           {says[state]}
         </span>
       </>
     );
   return (
-    <Button onClick={copy}>
+    <Button {...rest} onClick={copy}>
       <span aria-live="polite">{says[state] ?? children}</span>
     </Button>
   );
 }
 
 /** A command, and the button that copies it. */
-export const Command = ({ title, children }: { title?: string; children: string }) => (
-  <div className="he-well he-command">
+export const Command = ({ title, children, ...rest }: { title?: string; children: string } & Attributes) => (
+  <div {...rest} className="he-well he-command">
     {title && <h3>{title}</h3>}
     <pre>{children}</pre>
     <CopyButton text={children} label="Copy the command" />
   </div>
 );
 
-interface HandOverProps {
+interface HandOverProps extends Attributes {
   /** What is copied. */
   text: string;
   title?: string;
@@ -64,10 +65,10 @@ interface HandOverProps {
 }
 
 /** The main thing to do on a page whose work is done by an agent: copies what the agent needs to know. */
-export function HandOver({ text, title = "Hand to the agent", done = "Copied for the agent", note }: HandOverProps) {
+export function HandOver({ text, title = "Hand to the agent", done = "Copied for the agent", note, ...rest }: HandOverProps) {
   const [state, copy] = useCopy(text);
   return (
-    <div className="he-hand-over">
+    <div {...rest} className="he-hand-over">
       <Press icon={state === "copied" ? "pass" : "copy"} label={title} onClick={copy} />
       <Caption title={state === "copied" ? done : (says[state] ?? title)} note={note} live />
     </div>
@@ -75,8 +76,8 @@ export function HandOver({ text, title = "Hand to the agent", done = "Copied for
 }
 
 /** Stands where HandOver would, when there is nothing to hand over: all is well, or it is up to a person. */
-export const NothingToHandOver = ({ title = "Nothing is open", note, icon, tone }: { title?: string; note?: ReactNode; icon?: IconName; tone?: Tone }) => (
-  <div className="he-hand-over">
+export const NothingToHandOver = ({ title = "Nothing is open", note, icon, tone, ...rest }: { title?: string; note?: ReactNode; icon?: IconName | IconPath; tone?: Tone } & Attributes) => (
+  <div {...rest} className="he-hand-over">
     <PressMark icon={icon} tone={tone} />
     <Caption title={title} note={note} />
   </div>

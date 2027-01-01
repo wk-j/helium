@@ -6,6 +6,6 @@
   .he-look-theme:has(:checked) { background: var(--color-status-running-bg); color: var(--color-status-running-text); }
   .he-look-theme:has(:focus-visible) { outline: 2px solid var(--he-accent); }
   /* The desk, what was opened on it, and the colour of what is chosen. */
-  .he-swatch { display: grid; flex: none; place-items: center end; width: 40px; height: 24px; padding-right: 6px; border-radius: 8px; background: linear-gradient(90deg, var(--he-desk) 45%, var(--he-opened) 45%); box-shadow: 0 0 0 1px var(--color-border-default); }
-  .he-swatch::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--he-accent); }
+  .he-look-swatch { display: grid; flex: none; place-items: center end; width: 40px; height: 24px; padding-right: 6px; border-radius: 8px; background: linear-gradient(90deg, var(--he-desk) 45%, var(--he-opened) 45%); box-shadow: 0 0 0 1px var(--color-border-default); }
+  .he-look-swatch::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--he-accent); }
 }

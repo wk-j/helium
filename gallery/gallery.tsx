@@ -1,4 +1,4 @@
-import { ArrowLink, Brand, Cards, Command, CopyButton, Face, Lead, LookMenu, modes, Notice, Pill, Row, Shell, Sidebar, SummaryCard, themes, type Tone } from "@wk-j/helium";
+import { ArrowLink, Brand, Cards, Command, CopyButton, Face, hueOf, Lead, LookMenu, modes, Notice, Pill, Row, Shell, Sidebar, SummaryCard, Swatch, themes, type Tone } from "@wk-j/helium";
 import type { ComponentType, ReactNode } from "react";
 
 interface Demo {
@@ -11,12 +11,12 @@ const demos = Object.entries(modules).map(([file, demo]) => ({ ...demo.about, Sh
 
 const groups = [
   { key: "start", name: "Start", sub: "what it is, and how to use it", lead: "An app that looks like argon and attest, from ready parts" },
-  { key: "colours", name: "Colours and themes", sub: "surfaces, outcomes, six themes", lead: "Three surfaces, and one colour for each outcome" },
+  { key: "colours", name: "Colours and themes", sub: "surfaces, outcomes, hues", lead: "Three surfaces, and one colour for each outcome" },
   { key: "actions", name: "Actions", sub: "buttons, links, icons", lead: "One main thing to do, and small things beside it" },
   { key: "words", name: "Words and numbers", sub: "what a page says first", lead: "A page says what it found, and each thing once" },
   { key: "surfaces", name: "Surfaces", sub: "cards, wells, notices", lead: "No boxes: what belongs together lies on the same surface" },
-  { key: "forms", name: "Forms", sub: "fields and settings", lead: "A field is a hollow in the surface it is on" },
-  { key: "overlays", name: "Over the page", sub: "menus, dialogs, search", lead: "What opens over a page, and closes by itself" },
+  { key: "forms", name: "Forms", sub: "fields, sliders, files", lead: "A field is a hollow in the surface it is on" },
+  { key: "overlays", name: "Over the page", sub: "menus, dialogs, panels", lead: "What opens over a page, and closes by itself" },
   { key: "lists", name: "Lists", sub: "rows, and what they open", lead: "A row and what it opened are one shape" },
   { key: "creatures", name: "Creatures", sub: "who is who, and how they are", lead: "Found without reading, and then said in words" },
   { key: "lines", name: "Lines", sub: "steps, changes, threads", lead: "Every line and its length says something" },
@@ -121,7 +121,7 @@ createRoot(document.getElementById("root")!).render(
           <strong>A chosen row runs into what it opened.</strong> Both have one colour and one outline, so they are read as one.
         </li>
         <li>
-          <strong>A colour is an outcome.</strong> Nothing is coloured to be pretty, and a word or an icon always says the same.
+          <strong>A colour is an outcome.</strong> Nothing is coloured to be pretty, and a word or an icon always says the same. Six hues that look like no outcome tell things apart, such as projects.
         </li>
         <li>
           <strong>Lines mean something.</strong> How long one is says how long it took; where it is dotted, nothing held.
@@ -179,6 +179,16 @@ const Colours = () => (
           </li>
         ))}
       </ul>
+    </Say>
+    <Say title="Hues">
+      <p>These only tell things apart, such as projects. They stand before a name, or in a chart.</p>
+      <div className="hues">
+        {["Shop", "Mail", "Stock", "Search", "Reports", "Coupons"].map((name, i) => (
+          <span key={name}>
+            <Swatch hue={hueOf(i + 1)} /> {name} <code>{i + 1}</code>
+          </span>
+        ))}
+      </div>
     </Say>
     <section className="demo" data-wide>
       <header>

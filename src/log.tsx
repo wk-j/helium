@@ -1,11 +1,13 @@
 "use client";
 import { memo, type ReactNode, useLayoutEffect, useRef, useState } from "react";
+import type { Attributes } from "./attributes.ts";
 import { Button } from "./button.tsx";
 import type { Tone } from "./tone.ts";
 
 export interface LogLine {
   key: string | number;
-  text: string;
+  /** Mostly words. It can also hold a link, a face, or a button that undoes what it tells. */
+  text: ReactNode;
   /** When it came, as it is said: "9:12:04". */
   at?: string;
   tone?: Tone;
@@ -15,12 +17,14 @@ export interface LogLine {
 const Line = memo(({ line: { text, at, tone } }: { line: LogLine }) => (
   <div data-tone={tone}>
     {at !== undefined && <time>{at}</time>}
-    <span>{text}</span>
+    <div>{text}</div>
   </div>
 ));
 
-interface LogProps {
+interface LogProps extends Attributes {
   title?: string;
+  /** Said or done by somebody, rather than printed: in the font of text, with room between the lines. */
+  prose?: boolean;
   /** From first to last. Pass the same objects again for those that were there before. */
   lines: readonly LogLine[];
   /** More may come. */
@@ -32,7 +36,7 @@ interface LogProps {
 }
 
 /** What something prints while it runs. It stays at its end, until one scrolls up to read; then it says how much came since, and leads back. */
-export function Log({ title, lines, live, earlier, empty = "Nothing was printed yet." }: LogProps) {
+export function Log({ title, prose, lines, live, earlier, empty = prose ? "Nothing was said yet." : "Nothing was printed yet.", ...rest }: LogProps) {
   const box = useRef<HTMLDivElement>(null);
   /** The last line that was there when one scrolled up. Without it, the log is at its end. */
   const [seen, setSeen] = useState<LogLine["key"]>();
@@ -42,7 +46,7 @@ export function Log({ title, lines, live, earlier, empty = "Nothing was printed 
   }, [lines, follows]);
   const since = follows ? 0 : lines.length - 1 - lines.findLastIndex((line) => line.key === seen);
   return (
-    <div className="he-well he-log">
+    <div {...rest} className="he-well he-log" data-prose={prose || undefined}>
       {title && <h3>{title}</h3>}
       <div
         ref={box}

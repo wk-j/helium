@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Attributes } from "./attributes.ts";
 import { Icon } from "./icon.tsx";
 import type { Tone } from "./tone.ts";
 
@@ -41,7 +42,7 @@ const CheckRow = ({ check: { name, detail, passed, expected, got, title }, marke
   </li>
 );
 
-interface ChecksProps {
+interface ChecksProps extends Attributes {
   checks: readonly Check[];
   /** Shows those that passed, too, from the start. */
   open?: boolean;
@@ -50,11 +51,11 @@ interface ChecksProps {
 }
 
 /** What was checked: what failed in full, and the rest as a count that opens. It belongs in a Block. */
-export function Checks({ checks, open, passedLabel = (n, others) => `${n} ${others ? "other " : ""}${n === 1 ? "check" : "checks"} passed` }: ChecksProps) {
+export function Checks({ checks, open, passedLabel = (n, others) => `${n} ${others ? "other " : ""}${n === 1 ? "check" : "checks"} passed`, ...rest }: ChecksProps) {
   const failed = checks.filter((c) => !c.passed);
   const passed = checks.filter((c) => c.passed);
   return (
-    <div className="he-checks">
+    <div {...rest} className="he-checks">
       {failed.length > 0 && (
         <ul>
           {failed.map((check, i) => (
@@ -86,8 +87,8 @@ export function Checks({ checks, open, passedLabel = (n, others) => `${n} ${othe
 }
 
 /** What was printed. Put what matters in <Said>. */
-export const Printed = ({ title, children }: { title?: string; children: ReactNode }) => (
-  <div className="he-well">
+export const Printed = ({ title, children, ...rest }: { title?: string; children: ReactNode } & Attributes) => (
+  <div {...rest} className="he-well">
     {title && <h3>{title}</h3>}
     <pre>{children}</pre>
   </div>
@@ -99,7 +100,7 @@ export interface DiffLine {
 }
 
 /** What differs between two texts, each on its side. */
-export function Diff({ lines, before, after }: { lines: readonly DiffLine[]; before?: string; after?: string }) {
+export function Diff({ lines, before, after, ...rest }: { lines: readonly DiffLine[]; before?: string; after?: string } & Attributes) {
   const side = (op: "-" | "+", title?: string) => (
     <div className="he-diff">
       {title && <h3>{title}</h3>}
@@ -114,7 +115,7 @@ export function Diff({ lines, before, after }: { lines: readonly DiffLine[]; bef
     </div>
   );
   return (
-    <div className="he-pair">
+    <div {...rest} className="he-pair">
       {side("-", before)}
       {side("+", after)}
     </div>
@@ -134,9 +135,9 @@ export interface Column<Row> {
 }
 
 /** Rows to compare, such as metrics. The first column names the row. */
-export function Table<Row>({ label, columns, rows, keyOf }: { label: string; columns: readonly Column<Row>[]; rows: readonly Row[]; keyOf: (row: Row) => string }) {
+export function Table<Row>({ label, columns, rows, keyOf, ...rest }: { label: string; columns: readonly Column<Row>[]; rows: readonly Row[]; keyOf: (row: Row) => string } & Attributes) {
   return (
-    <div className="he-table">
+    <div {...rest} className="he-table">
       <table aria-label={label}>
         <thead>
           <tr>

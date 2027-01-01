@@ -1,0 +1,15 @@
+@layer helium.components {
+  .he-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .he-day { position: relative; display: grid; justify-items: center; align-content: center; min-width: 0; min-height: 54px; padding: 3px 0 10px; border: 0; border-radius: 14px; background: none; color: var(--color-text-primary); font: 12px/15px var(--he-sans); white-space: nowrap; cursor: pointer; }
+  .he-day > span { color: var(--color-text-secondary); }
+  .he-day > strong { font-size: 14px; line-height: 20px; }
+  .he-day[data-weekend] > strong { color: var(--color-text-secondary); font-weight: 400; }
+  .he-day:hover:enabled { background: var(--he-hover); }
+  .he-day:focus-visible { outline-offset: -2px; }
+  .he-day:disabled { opacity: 0.45; cursor: default; }
+  .he-day[aria-pressed="true"] { background: var(--color-status-running-bg); }
+  .he-day[aria-pressed="true"] > :is(span, strong) { color: var(--color-status-running-text); font-weight: 700; }
+  .he-day-marks { position: absolute; bottom: 6px; display: flex; gap: 2px; }
+  .he-day-marks > .he-swatch { width: 7px; height: 4px; border-radius: 1.5px; }
+  .he-days + .he-field { margin: 12px 0 8px; }
+}

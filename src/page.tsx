@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import type { Attributes } from "./attributes.ts";
 import { List } from "./row.tsx";
 
-interface ListAndPageProps {
+interface ListAndPageProps extends Attributes {
   /** What the list holds, for screen readers. */
   label: string;
   /** Row and RowGroup. */
@@ -18,8 +19,8 @@ interface ListAndPageProps {
 }
 
 /** A list, and beside it what the chosen row opened. It fills the sheet it is on. */
-export const ListAndPage = ({ label, list, tools, picked, back, foot, children }: ListAndPageProps) => (
-  <div className="he-list-and-page" data-picked={picked || undefined}>
+export const ListAndPage = ({ label, list, tools, picked, back, foot, children, ...rest }: ListAndPageProps) => (
+  <div {...rest} className="he-list-and-page" data-picked={picked || undefined}>
     <div className="he-list-side">
       {tools && <div className="he-list-tools">{tools}</div>}
       <List label={label}>{list}</List>
@@ -33,22 +34,24 @@ export const ListAndPage = ({ label, list, tools, picked, back, foot, children }
 );
 
 /** The foot of a page. It stays in view at the bottom, and what scrolls behind it fades. */
-export const Foot = ({ children }: { children: ReactNode }) => (
+export const Foot = ({ children, ...rest }: { children: ReactNode } & Attributes) => (
   <>
     <div className="he-room" />
-    <footer className="he-foot">{children}</footer>
+    <footer {...rest} className="he-foot">
+      {children}
+    </footer>
   </>
 );
 
 /** A part of a page with a small title. What is known of it besides is at the right. One that folds shows its title at first. */
-export const Part = ({ title, side, folds, children }: { title: ReactNode; side?: ReactNode; folds?: boolean; children: ReactNode }) =>
+export const Part = ({ title, side, folds, children, ...rest }: { title: ReactNode; side?: ReactNode; folds?: boolean; children: ReactNode } & Attributes) =>
   folds ? (
-    <details className="he-part">
+    <details {...rest} className="he-part">
       <summary>{title}</summary>
       {children}
     </details>
   ) : (
-    <section className="he-part">
+    <section {...rest} className="he-part">
       <h2>
         {title}
         {side && <span>{side}</span>}
@@ -58,4 +61,8 @@ export const Part = ({ title, side, folds, children }: { title: ReactNode; side?
   );
 
 /** Things beside each other, or below each other where there is no room. */
-export const Pair = ({ children }: { children: ReactNode }) => <div className="he-pair">{children}</div>;
+export const Pair = ({ children, ...rest }: { children: ReactNode } & Attributes) => (
+  <div {...rest} className="he-pair">
+    {children}
+  </div>
+);

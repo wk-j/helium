@@ -32,6 +32,7 @@
   .he-input:disabled { opacity: 0.55; }
   textarea.he-input { min-height: calc(3lh + 14px); max-height: 60vh; resize: none; field-sizing: content; }
   textarea.he-input[data-code] { font: 13.5px/20px var(--he-mono); }
+  textarea.he-input[rows="1"] { min-height: 36px; }
 
   .he-select { position: relative; display: block; }
   .he-select > select { appearance: none; padding-right: 36px; text-overflow: ellipsis; cursor: pointer; }
@@ -42,6 +43,30 @@
   .he-checkbox > input:checked { border-color: var(--he-accent); background: var(--he-accent); }
   .he-checkbox > input:checked::after { content: ""; width: 10px; height: 5px; margin-top: -3px; border: solid var(--he-opened); border-width: 0 0 2.4px 2.4px; rotate: -45deg; }
   .he-checkbox:has(:disabled) { opacity: 0.55; cursor: default; }
+
+  /* --he-at is where the value is between the ends, from 0 to 1. The thumb stays within the line, so its middle goes half of it less far at each end. */
+  .he-slider { --he-thumb: 20px; min-width: 0; }
+  .he-slider, .he-slider-stops > span { --he-x: calc(var(--he-thumb) / 2 + var(--he-at) * (100% - var(--he-thumb))); }
+  .he-slider-name { display: flex; align-items: baseline; gap: 8px; font-size: 13px; line-height: 20px; }
+  .he-slider-name > label { font-weight: 700; }
+  .he-slider-name > small { margin-left: auto; color: var(--color-text-secondary); font-size: 13px; }
+  .he-slider > input { appearance: none; display: block; width: 100%; height: 28px; margin: 0; background: none; cursor: grab; touch-action: pan-y; }
+  .he-slider > input:active { cursor: grabbing; }
+  .he-slider > input:focus-visible { outline: 0; }
+  .he-slider > input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--he-accent) var(--he-x), var(--color-border-default) var(--he-x)); }
+  .he-slider > input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--he-accent) var(--he-x), var(--color-border-default) var(--he-x)); }
+  .he-slider > input::-webkit-slider-thumb { appearance: none; box-sizing: border-box; width: var(--he-thumb); height: var(--he-thumb); margin-top: -7px; border: 5px solid var(--he-accent); border-radius: 50%; background: var(--he-ground); }
+  .he-slider > input::-moz-range-thumb { box-sizing: border-box; width: var(--he-thumb); height: var(--he-thumb); border: 5px solid var(--he-accent); border-radius: 50%; background: var(--he-ground); }
+  .he-slider > input:hover:enabled::-webkit-slider-thumb { box-shadow: 0 0 0 6px color-mix(in oklab, var(--he-accent) 18%, transparent); }
+  .he-slider > input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--he-accent); outline-offset: 2px; }
+  .he-slider > input:focus-visible::-moz-range-thumb { outline: 2px solid var(--he-accent); outline-offset: 2px; }
+  .he-slider:has(> :disabled) { opacity: 0.55; }
+  .he-slider > input:disabled { cursor: default; }
+  .he-slider-stops { position: relative; height: 4px; margin-top: -6px; }
+  .he-slider-stops[data-marked] { height: 22px; }
+  .he-slider-stops > span { position: absolute; left: var(--he-x); padding-top: 6px; color: var(--color-text-secondary); font-size: 12px; line-height: 16px; white-space: nowrap; translate: -50%; }
+  .he-slider-stops > span::before { content: ""; position: absolute; top: 0; left: calc(50% - 1px); width: 2px; height: 4px; border-radius: 1px; background: var(--color-text-secondary); }
+  .he-slider-stops > [data-on] { color: var(--color-text-primary); font-weight: 700; }
 
   .he-search { display: flex; align-items: center; gap: 8px; min-width: 0; height: 30px; padding: 0 12px; border-radius: 15px; background: var(--he-control); color: var(--color-text-secondary); cursor: text; }
   .he-search:hover { background: var(--he-hover); }

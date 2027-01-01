@@ -30,6 +30,13 @@
     --color-status-running-text: light-dark(#2a5aad, #6ea0ff);
     --color-text-primary: light-dark(#1c2330, #ebe6dc);
     --color-text-secondary: light-dark(#5d6676, #b5ad9f);
+    /* These only tell things apart, so they keep clear of the colours of outcomes. */
+    --color-hue-1: light-dark(#1f6fb8, #74b6f5);
+    --color-hue-2: light-dark(#b8408a, #f58fc4);
+    --color-hue-3: light-dark(#0a7d80, #4cc8c8);
+    --color-hue-4: light-dark(#6f4a9c, #bf9be8);
+    --color-hue-5: light-dark(#5f7082, #a7b6c6);
+    --color-hue-6: light-dark(#85604e, #cfa590);
   }
 
   :root:not([data-theme]),
@@ -129,6 +136,12 @@
     --color-status-running-text: light-dark(#083a9c, #a9c8ff);
     --color-text-primary: light-dark(#000000, #ffffff);
     --color-text-secondary: light-dark(#383838, #cfcfcf);
+    --color-hue-1: light-dark(#0f4f8c, #9ccdff);
+    --color-hue-2: light-dark(#8a1f62, #ffb0d8);
+    --color-hue-3: light-dark(#055a5c, #7be0e0);
+    --color-hue-4: light-dark(#4f2b80, #d6b8ff);
+    --color-hue-5: light-dark(#41505f, #c5d2df);
+    --color-hue-6: light-dark(#62412f, #e6c3b0);
   }
 
   /* Light or dark: as the system says, unless chosen. */

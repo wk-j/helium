@@ -1,36 +1,44 @@
 export { Helium } from "./helium.tsx";
+export type { Attributes } from "./attributes.ts";
 export { type Tone, worstOf } from "./tone.ts";
+export { type Hue, hueOf } from "./hue.ts";
 
 // Going somewhere, and doing something
 export { ArrowLink, Link, type LinkProps } from "./link.tsx";
 export { Actions, Button, ButtonLink, type ButtonProps, type Choice, IconButton, Pager, Press, PressMark, Segments, type Way } from "./button.tsx";
 export { Command, CopyButton, HandOver, NothingToHandOver, useCopy } from "./copy.tsx";
-export { Icon, type IconName, iconNames } from "./icon.tsx";
+export { Icon, type IconName, iconNames, type IconPath } from "./icon.tsx";
 
 // Words and numbers
 export { About, Caption, Facts, Lead, Outcome, PageHead, Pill, Prose, Said, Stat, Stats, Tag } from "./text.tsx";
+export { Meter, type MeterMark, type Portion, Swatch } from "./meter.tsx";
 
 // What they lie on
 export { Block, Card, Cards, Loading, Notice, Problem, SummaryCard, Well } from "./surface.tsx";
 
 // What can be filled in, and what opens over a page
-export { Checkbox, Field, Fields, Input, type InputProps, SearchField, Select, TextArea } from "./form.tsx";
-export { Dialog, Menu, MenuItem, type Option, Picker } from "./overlay.tsx";
+export { Checkbox, Field, Fields, Input, type InputProps, SearchField, Select, Slider, TextArea } from "./form.tsx";
+export { EditInPlace } from "./edit.tsx";
+export { type Attachment, Attachments, DropZone, FileButton } from "./drop.tsx";
+export { Dialog, Menu, MenuItem, type Option, Panel, Picker, Toast } from "./overlay.tsx";
+export { DatePicker, type DayMark } from "./date.tsx";
 export { Highlight, Hit, ResultGroup, SearchBox } from "./search.tsx";
 
 // Lists, and the parts of a page
 export { Fold, Folds, List, More, Row, RowGroup } from "./row.tsx";
+export { moved } from "./move.tsx";
 export { Foot, ListAndPage, Pair, Part } from "./page.tsx";
 export { Brand, type Crumb, Crumbs, LiveStatus, Shell, Sidebar, View, Views } from "./shell.tsx";
 
-// Creatures
+// Creatures, and people
+export { Avatar, AvatarChoices } from "./avatar.tsx";
 export { Cast, castOf, type Creature, Face, type FaceProps, Faces, type Kind, kindNames, type Mood as FaceMood } from "./face.tsx";
 
 // Lines, and time
 export { Beads, Change, Coil, History, type Past, type Side, Step, Steps, Thread, Threads, toRail, TrendBars } from "./line.tsx";
 export { Clock, type ClockRow } from "./clock.tsx";
 export type { ClockBead, ClockMark, ClockSpan, Moment } from "./place.ts";
-export { type ChartPoint, LineChart, Sparkline } from "./chart.tsx";
+export { type ChartColumn, type ChartPoint, ColumnChart, LineChart, Sparkline } from "./chart.tsx";
 export { Track, useNow } from "./track.tsx";
 export type { MapCheck, MapEdge, MapNode } from "./layout.ts";
 export { SystemMap } from "./map.tsx";

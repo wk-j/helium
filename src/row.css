@@ -60,9 +60,26 @@
   .he-folds > .he-fold > .he-fold-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 4px 14px 14px; }
   .he-folds > .he-fold > .he-row[data-face] + .he-fold-in { padding-left: 54px; }
 
+  /* Rows that can be put in another order. Each is taken by its grip, and a line shows where it would go. */
+  [data-moves], [data-movable] { position: relative; }
+  [data-movable] { --he-grip: 46px; }
+  [data-movable]:has(> [data-short]) { --he-grip: 32px; }
+  [data-movable] > .he-row { padding-left: 32px; }
+  .he-folds > [data-movable] > .he-row + .he-fold-in { padding-left: 32px; }
+  .he-folds > [data-movable] > .he-row[data-face] + .he-fold-in { padding-left: 72px; }
+  .he-grip { position: absolute; z-index: 2; top: 0; left: 4px; display: grid; place-items: center; width: 26px; height: var(--he-grip); border-radius: 13px; color: var(--color-text-secondary); cursor: grab; }
+  .he-grip:hover { color: var(--color-text-primary); }
+  .he-grip:active { cursor: grabbing; }
+  .he-grip:focus-visible { outline-offset: -2px; }
+  [data-moving] { opacity: 0.45; }
+  .he-move-line { position: absolute; z-index: 3; inset-inline: 8px; height: 4px; margin-top: -3px; border-radius: 2px; background: var(--he-accent); pointer-events: none; }
+
   @media (max-width: 800px) {
     .he-row { min-height: 52px; }
     .he-row[data-short] { min-height: 40px; }
+    [data-movable] { --he-grip: 52px; }
+    [data-movable]:has(> [data-short]) { --he-grip: 40px; }
     .he-folds > .he-fold > .he-row[data-face] + .he-fold-in { padding-left: 14px; }
+    .he-folds > [data-movable] > .he-row + .he-fold-in, .he-folds > [data-movable] > .he-row[data-face] + .he-fold-in { padding-left: 14px; }
   }
 }

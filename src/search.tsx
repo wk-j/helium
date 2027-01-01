@@ -1,11 +1,12 @@
 "use client";
 import { type ReactNode, useState } from "react";
 import { moveWithArrows } from "./arrows.ts";
+import type { Attributes } from "./attributes.ts";
 import { SearchField } from "./form.tsx";
 import { Link } from "./link.tsx";
 import type { Tone } from "./tone.ts";
 
-interface SearchBoxProps {
+interface SearchBoxProps extends Attributes {
   label?: string;
   value: string;
   onChange: (value: string) => void;
@@ -14,10 +15,11 @@ interface SearchBoxProps {
 }
 
 /** Searches everything. What it found lies over the page until one of it is chosen; on a phone it takes the place of the page. */
-export function SearchBox({ label = "Search", value, onChange, children }: SearchBoxProps) {
+export function SearchBox({ label = "Search", value, onChange, children, ...rest }: SearchBoxProps) {
   const [open, setOpen] = useState(false);
   return (
     <div
+      {...rest}
       className="he-search-box"
       role="search"
       onFocus={() => setOpen(true)}
@@ -55,8 +57,8 @@ export function SearchBox({ label = "Search", value, onChange, children }: Searc
 }
 
 /** What was found of one kind, and how many there are. */
-export const ResultGroup = ({ title, count, children }: { title: string; count: number; children: ReactNode }) => (
-  <section>
+export const ResultGroup = ({ title, count, children, ...rest }: { title: string; count: number; children: ReactNode } & Attributes) => (
+  <section {...rest}>
     <h2>
       {title} <span>{count}</span>
     </h2>
@@ -64,7 +66,7 @@ export const ResultGroup = ({ title, count, children }: { title: string; count: 
   </section>
 );
 
-interface HitProps {
+interface HitProps extends Attributes {
   to: string;
   face?: ReactNode;
   name: ReactNode;
@@ -74,8 +76,8 @@ interface HitProps {
 }
 
 /** One thing that was found. */
-export const Hit = ({ to, face, name, sub, side, tone = "soft" }: HitProps) => (
-  <Link to={to} className="he-hit" data-face={face !== undefined || undefined}>
+export const Hit = ({ to, face, name, sub, side, tone = "soft", ...rest }: HitProps) => (
+  <Link {...rest} to={to} className="he-hit" data-face={face !== undefined || undefined}>
     {face}
     <span className="he-row-name">{name}</span>
     {side && (

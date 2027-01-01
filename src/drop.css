@@ -1,0 +1,15 @@
+@layer helium.components {
+  .he-drop { position: relative; min-width: 0; }
+  /* It lies over what takes the files, and lets through what is dragged, so that this is still told of it. */
+  .he-drop-over { position: absolute; z-index: 4; inset: 0; display: grid; place-items: center; padding: 12px; border: 2px dashed var(--he-accent); border-radius: 20px; background: color-mix(in srgb, var(--color-status-running-bg) 88%, transparent); color: var(--color-status-running-text); text-align: center; pointer-events: none; }
+  .he-drop[data-page] > .he-drop-over { position: fixed; z-index: 9; inset: 10px; font-size: 20px; }
+
+  .he-attachments { display: flex; flex-wrap: wrap; gap: 8px; }
+  .he-attachments > li { display: flex; align-items: center; gap: 10px; max-width: 100%; min-height: 44px; padding: 4px 8px 4px 14px; border-radius: 14px; background: var(--he-control); }
+  .he-attachments > li:has(> img) { padding-left: 4px; }
+  .he-attachments img { flex: none; width: 48px; height: 36px; border-radius: 10px; object-fit: cover; }
+  .he-attachments > li > .he-icon { color: var(--color-text-secondary); }
+  .he-attachments > li > span { min-width: 0; max-width: 200px; line-height: 17px; }
+  .he-attachments :is(strong, small) { display: block; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+  .he-attachments small { color: var(--color-text-secondary); font-size: 12px; }
+}

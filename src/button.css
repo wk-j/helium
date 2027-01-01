@@ -2,6 +2,7 @@
   .he-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .he-icon:is([data-icon="next"], [data-icon="previous"]) { fill: currentColor; stroke-width: 1.5; }
   .he-icon[data-icon="soft"] { stroke-width: 3.5; }
+  .he-icon[data-icon="grip"] { stroke-width: 2.4; }
   .he-icon[data-icon="running"] { animation: he-spin 1.2s linear infinite; }
   @keyframes he-spin { to { transform: rotate(360deg); } }
 

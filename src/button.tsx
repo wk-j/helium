@@ -1,7 +1,8 @@
 "use client";
-import { type ButtonHTMLAttributes, type MouseEvent, type ReactNode, useId } from "react";
+import { type ComponentPropsWithRef, type MouseEvent, type ReactNode, useId } from "react";
+import type { Attributes } from "./attributes.ts";
 import { classes } from "./classes.ts";
-import { Icon, type IconName } from "./icon.tsx";
+import { Icon, type IconName, type IconPath } from "./icon.tsx";
 import { Link } from "./link.tsx";
 import type { Tone } from "./tone.ts";
 
@@ -10,7 +11,7 @@ interface ButtonLook {
   kind?: "plain" | "main" | "danger";
   /** Gives the words the colour of what the button records, such as Pass and Fail. */
   tone?: Tone;
-  icon?: IconName;
+  icon?: IconName | IconPath;
   large?: boolean;
   children?: ReactNode;
 }
@@ -26,7 +27,7 @@ export type ButtonProps = ButtonLook & {
   pressed?: boolean;
   /** What it began is still under way. Pressing it does nothing, and neither does the Enter key in its form, but it keeps the focus. */
   busy?: boolean;
-} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "aria-pressed" | "aria-busy">;
+} & Omit<ComponentPropsWithRef<"button">, "aria-pressed" | "aria-busy">;
 
 const ignore = (event: MouseEvent) => event.preventDefault();
 
@@ -41,19 +42,19 @@ export function Button({ kind, tone, icon, large, pressed, busy, className, chil
 }
 
 /** A link that looks like a button. */
-export function ButtonLink({ to, kind, tone, icon, large, children, title }: ButtonLook & { to: string; title?: string }) {
+export function ButtonLink({ to, kind, tone, icon, large, children, title, ...rest }: ButtonLook & { to: string; title?: string } & Attributes) {
   return (
-    <Link to={to} title={title} {...look({ kind, tone, large })}>
+    <Link {...rest} to={to} title={title} {...look({ kind, tone, large })}>
       {icon && <Icon name={icon} />}
       {children}
     </Link>
   );
 }
 
-type Rest = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "type">;
+type Rest = Omit<ComponentPropsWithRef<"button">, "children" | "type">;
 
 /** A button that shows only an icon. Its label is for screen readers and, unless there is another title, for a pointer resting on it. */
-export function IconButton({ icon, label, size = 14, className, ...rest }: { icon: IconName; label: string; size?: number } & Rest) {
+export function IconButton({ icon, label, size = 14, className, ...rest }: { icon: IconName | IconPath; label: string; size?: number } & Rest) {
   return (
     <button type="button" aria-label={label} title={label} {...rest} className={classes("he-icon-button", className)}>
       <Icon name={icon} size={size} />
@@ -62,7 +63,7 @@ export function IconButton({ icon, label, size = 14, className, ...rest }: { ico
 }
 
 /** The large round button: the main thing to do on a page. There is one of it, and the lines of the page lead there. */
-export function Press({ icon, label, ...rest }: { icon: IconName; label: string } & Rest) {
+export function Press({ icon, label, ...rest }: { icon: IconName | IconPath; label: string } & Rest) {
   return (
     <button type="button" aria-label={label} title={label} {...rest} className={classes("he-press", rest.className)}>
       <Icon name={icon} size={32} />
@@ -71,8 +72,8 @@ export function Press({ icon, label, ...rest }: { icon: IconName; label: string 
 }
 
 /** What stands in the place of the large button when there is nothing to press: all is well, or it waits for somebody. */
-export const PressMark = ({ icon = "pass", tone = "pass" }: { icon?: IconName; tone?: Tone }) => (
-  <span className="he-press" data-tone={tone}>
+export const PressMark = ({ icon = "pass", tone = "pass", ...rest }: { icon?: IconName | IconPath; tone?: Tone } & Attributes) => (
+  <span {...rest} className="he-press" data-tone={tone}>
     <Icon name={icon} size={36} />
   </span>
 );
@@ -95,7 +96,7 @@ const Turn = ({ way, label }: { way?: Way; label: string }) => {
   );
 };
 
-interface PagerProps {
+interface PagerProps extends Attributes {
   /** What it goes through, for screen readers. */
   label: string;
   /** Without it, or with a label alone, there is nothing before. */
@@ -106,8 +107,8 @@ interface PagerProps {
 }
 
 /** Goes through things one by one, such as failures, runs or weeks. */
-export const Pager = ({ label, previous, next, children }: PagerProps) => (
-  <div className="he-pager" role="group" aria-label={label}>
+export const Pager = ({ label, previous, next, children, ...rest }: PagerProps) => (
+  <div {...rest} className="he-pager" role="group" aria-label={label}>
     <Turn way={previous} label="Previous" />
     <strong aria-live="polite">{children}</strong>
     <Turn way={next} label="Next" />
@@ -115,7 +116,11 @@ export const Pager = ({ label, previous, next, children }: PagerProps) => (
 );
 
 /** Buttons beside each other. */
-export const Actions = ({ children }: { children: ReactNode }) => <div className="he-actions">{children}</div>;
+export const Actions = ({ children, ...rest }: { children: ReactNode } & Attributes) => (
+  <div {...rest} className="he-actions">
+    {children}
+  </div>
+);
 
 export interface Choice<T extends string> {
   value: T;
@@ -125,7 +130,7 @@ export interface Choice<T extends string> {
   disabled?: boolean;
 }
 
-interface SegmentsProps<T extends string> {
+interface SegmentsProps<T extends string> extends Attributes {
   label: string;
   value: T;
   onChange: (value: T) => void;
@@ -135,10 +140,10 @@ interface SegmentsProps<T extends string> {
 }
 
 /** A few choices beside each other, of which one applies. They are radio buttons, so the arrow keys go through them. */
-export function Segments<T extends string>({ label, value, onChange, choices, wide }: SegmentsProps<T>) {
+export function Segments<T extends string>({ label, value, onChange, choices, wide, ...rest }: SegmentsProps<T>) {
   const name = useId();
   return (
-    <div className="he-segments" role="radiogroup" aria-label={label} data-wide={wide || undefined}>
+    <div {...rest} className="he-segments" role="radiogroup" aria-label={label} data-wide={wide || undefined}>
       {choices.map((choice) => (
         <label key={choice.value} data-none={choice.count === 0 || undefined}>
           <input type="radio" name={name} checked={choice.value === value} disabled={choice.disabled} onChange={() => onChange(choice.value)} />

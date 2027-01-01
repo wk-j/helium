@@ -45,6 +45,15 @@
   [data-tone="running"] { --he-text: var(--color-status-running-text); --he-bg: var(--color-status-running-bg); --he-line: var(--color-status-running-line); }
   [data-tone="soft"] { --he-text: var(--color-text-secondary); --he-bg: var(--color-bg-neutral); --he-line: var(--color-text-secondary); }
 
+  /* A colour that only tells things apart. What has an outcome of its own shows that, also in something with a hue. */
+  [data-tone] { --he-hue: initial; }
+  [data-hue="1"] { --he-hue: var(--color-hue-1); }
+  [data-hue="2"] { --he-hue: var(--color-hue-2); }
+  [data-hue="3"] { --he-hue: var(--color-hue-3); }
+  [data-hue="4"] { --he-hue: var(--color-hue-4); }
+  [data-hue="5"] { --he-hue: var(--color-hue-5); }
+  [data-hue="6"] { --he-hue: var(--color-hue-6); }
+
   .he-only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (max-width: 800px) {
     :root { --he-press: 66px; }

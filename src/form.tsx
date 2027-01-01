@@ -1,5 +1,6 @@
 "use client";
-import { createContext, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes, useContext, useEffect, useId, useRef } from "react";
+import { type ComponentPropsWithRef, createContext, type CSSProperties, type ReactNode, useContext, useEffect, useId, useRef, useState } from "react";
+import type { Attributes } from "./attributes.ts";
 import { classes } from "./classes.ts";
 import { Icon } from "./icon.tsx";
 
@@ -11,7 +12,7 @@ interface InField {
 }
 const FieldContext = createContext<InField>({});
 
-interface FieldProps {
+interface FieldProps extends Attributes {
   label: ReactNode;
   /** What to type, or what it is used for. */
   hint?: ReactNode;
@@ -23,11 +24,11 @@ interface FieldProps {
 }
 
 /** A label with a control, and what is said about it. Input, TextArea and Select in it need no id. */
-export function Field({ label, hint, error, beside, children }: FieldProps) {
+export function Field({ label, hint, error, beside, children, ...rest }: FieldProps) {
   const id = useId();
   const about = hint || error ? `${id}-about` : undefined;
   return (
-    <div className="he-field" data-beside={beside || undefined}>
+    <div {...rest} className="he-field" data-beside={beside || undefined}>
       <div className="he-field-name">
         <label htmlFor={id}>{label}</label>
         {beside && hint && <small>{hint}</small>}
@@ -45,24 +46,24 @@ export function Field({ label, hint, error, beside, children }: FieldProps) {
 }
 
 /** Fields below each other, or in several columns where there is room. */
-export const Fields = ({ columns = 1, children }: { columns?: 1 | 2 | 3; children: ReactNode }) => (
-  <div className="he-fields" data-columns={columns}>
+export const Fields = ({ columns = 1, children, ...rest }: { columns?: 1 | 2 | 3; children: ReactNode } & Attributes) => (
+  <div {...rest} className="he-fields" data-columns={columns}>
     {children}
   </div>
 );
 
-export type InputProps = { large?: boolean } & InputHTMLAttributes<HTMLInputElement>;
+export type InputProps = { large?: boolean } & ComponentPropsWithRef<"input">;
 
 export function Input({ large, className, ...rest }: InputProps) {
   return <input {...useContext(FieldContext)} {...rest} className={classes("he-input", className)} data-large={large || undefined} />;
 }
 
 /** Grows with what is typed in it. One for code has the font of code. */
-export function TextArea({ code, className, ...rest }: { code?: boolean } & TextareaHTMLAttributes<HTMLTextAreaElement>) {
+export function TextArea({ code, className, ...rest }: { code?: boolean } & ComponentPropsWithRef<"textarea">) {
   return <textarea rows={3} {...useContext(FieldContext)} {...rest} className={classes("he-input", className)} data-code={code || undefined} />;
 }
 
-export function Select({ large, className, children, ...rest }: { large?: boolean } & SelectHTMLAttributes<HTMLSelectElement>) {
+export function Select({ large, className, children, ...rest }: { large?: boolean } & ComponentPropsWithRef<"select">) {
   return (
     <span className="he-select">
       <select {...useContext(FieldContext)} {...rest} className={classes("he-input", className)} data-large={large || undefined}>
@@ -73,7 +74,7 @@ export function Select({ large, className, children, ...rest }: { large?: boolea
   );
 }
 
-export function Checkbox({ children, className, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, "type">) {
+export function Checkbox({ children, className, ...rest }: Omit<ComponentPropsWithRef<"input">, "type">) {
   return (
     <label className={classes("he-checkbox", className)}>
       <input type="checkbox" {...rest} />
@@ -82,7 +83,101 @@ export function Checkbox({ children, className, ...rest }: Omit<InputHTMLAttribu
   );
 }
 
-interface SearchFieldProps {
+interface SliderProps extends Attributes {
+  label: string;
+  value: number;
+  /** Called when a choice is made: when it is let go, or with each press of an arrow key. What was chosen stays shown while a promise that this gives is pending. */
+  onChange: (value: number) => unknown;
+  /** Called with each value it is moved over, to show what would come of it, and with undefined when that is over. */
+  onTry?: (value: number | undefined) => void;
+  min?: number;
+  max: number;
+  step?: number;
+  /** What a value is called, such as "High" or "4 hours". */
+  says?: (value: number) => string;
+  /** Said below each stop, as short as can be. */
+  mark?: (value: number) => ReactNode;
+  /** At the right, what comes of the value. */
+  note?: (value: number) => ReactNode;
+  disabled?: boolean;
+}
+
+const mostStops = 11;
+
+/** Chooses one of several steps, where more or less matters and not the exact number. It has its own label, so it needs no Field. */
+export function Slider({ label, value, onChange, onTry, min = 0, max, step = 1, says = String, mark, note, disabled, ...rest }: SliderProps) {
+  const id = useId();
+  const input = useRef<HTMLInputElement>(null);
+  const [tried, setTried] = useState<number>();
+  /** Counts what was done with it, so that an answer to an older choice does not take back a newer one. */
+  const latest = useRef(0);
+  const shown = tried ?? value;
+  const attempt = (next: number | undefined) => {
+    setTried(next);
+    onTry?.(next);
+  };
+  // React's onChange is the input event of the browser. That a choice was made is told by its change event, which React does not offer.
+  useEffect(() => {
+    const element = input.current!;
+    const choose = async () => {
+      const mine = ++latest.current;
+      try {
+        await onChange(Number(element.value));
+      } finally {
+        if (mine === latest.current) attempt(undefined);
+      }
+    };
+    element.addEventListener("change", choose);
+    return () => element.removeEventListener("change", choose);
+  });
+  const hold = () => {
+    const over = new AbortController();
+    const release = () => {
+      over.abort();
+      // Back where it began nothing was chosen, and no change event comes.
+      if (Number(input.current?.value) === value) attempt(undefined);
+    };
+    for (const type of ["pointerup", "pointercancel"]) addEventListener(type, release, { signal: over.signal });
+  };
+  const at = (of: number) => ({ "--he-at": (of - min) / (max - min) }) as CSSProperties;
+  const stops = Math.floor((max - min) / step) + 1;
+  return (
+    <div {...rest} className="he-slider" style={at(shown)}>
+      <div className="he-slider-name">
+        <label htmlFor={id}>{label}</label>
+        <span>{says(shown)}</span>
+        {note && <small>{note(shown)}</small>}
+      </div>
+      <input
+        ref={input}
+        id={id}
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={shown}
+        disabled={disabled}
+        aria-valuetext={says(shown)}
+        onPointerDown={hold}
+        onChange={(event) => {
+          latest.current++;
+          attempt(Number(event.target.value));
+        }}
+      />
+      {stops <= mostStops && (
+        <div className="he-slider-stops" data-marked={mark !== undefined || undefined} aria-hidden="true">
+          {Array.from({ length: stops }, (_, i) => min + i * step).map((stop) => (
+            <span key={stop} style={at(stop)} data-on={stop === shown || undefined}>
+              {mark?.(stop)}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface SearchFieldProps extends Attributes {
   label: string;
   placeholder?: string;
   value: string;
@@ -92,7 +187,7 @@ interface SearchFieldProps {
 }
 
 /** Narrows down a list as one types. */
-export function SearchField({ label, placeholder = label, value, onChange, slash }: SearchFieldProps) {
+export function SearchField({ label, placeholder = label, value, onChange, slash, ...rest }: SearchFieldProps) {
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!slash) return;
@@ -106,7 +201,7 @@ export function SearchField({ label, placeholder = label, value, onChange, slash
     return () => removeEventListener("keydown", onKey);
   }, [slash]);
   return (
-    <label className="he-search" title={slash ? "Press / to search" : undefined}>
+    <label {...rest} className="he-search" title={slash ? "Press / to search" : undefined}>
       <Icon name="search" />
       <input ref={input} type="search" aria-label={label} placeholder={placeholder} autoComplete="off" value={value} onChange={(event) => onChange(event.target.value)} />
     </label>
