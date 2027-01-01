@@ -3,6 +3,7 @@
     --he-ground: var(--he-opened);
     --he-control: var(--he-well);
     --he-hover: var(--color-bg-neutral); /* its button may lie on the desk, which has another */
+    width: var(--he-wide, fit-content);
     max-width: calc(100vw - 32px);
     max-height: min(560px, 80vh);
     padding: 12px;
@@ -23,7 +24,8 @@
   }
   /* Where it fits neither below nor above its button, it gets lower and scrolls: on the first side that leaves enough of it. */
   @position-try --he-lower { min-height: min(160px, 33vh); max-height: calc(100% - 12px); }
-  .he-menu:has(> .he-menu-item) { padding: 8px; }
+  .he-menu:has(> :is(.he-menu-item, .he-menu-group)) { padding: 8px; }
+  .he-icon-button:has(+ .he-menu:popover-open) { background: var(--he-hover); }
   .he-menu-button > .he-icon { color: var(--color-text-secondary); rotate: 90deg; }
   .he-menu-button > span { overflow: hidden; max-width: 260px; text-overflow: ellipsis; }
   .he-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 6px 14px; border: 0; border-radius: 14px; background: none; color: inherit; font: 14px/20px var(--he-sans); text-align: left; cursor: pointer; }
@@ -32,6 +34,38 @@
   .he-menu-item:is([aria-current], [aria-selected="true"]) { background: var(--color-status-running-bg); color: var(--color-status-running-text); font-weight: 700; }
   .he-menu-item[data-danger] { color: var(--color-status-fail-text); }
   .he-menu-item[data-danger]:hover { background: var(--color-status-fail-bg); }
+  .he-menu-item > .he-icon { color: var(--color-text-secondary); }
+  .he-menu-item:is([aria-current], [data-danger]) > .he-icon { color: inherit; }
+  .he-menu-text { flex: 1; min-width: 0; }
+  .he-menu-text > small, .he-menu-title small, .he-menu-note { color: var(--color-text-secondary); font-size: 12px; font-weight: 400; line-height: 17px; }
+  .he-menu-text > small, .he-menu-title small { display: block; }
+  .he-menu-side { margin-left: auto; color: var(--color-text-secondary); font-size: 13px; font-weight: 400; white-space: nowrap; }
+  /* It is dimmed, but not why. */
+  .he-menu-item[aria-disabled] { background: none; cursor: default; }
+  .he-menu-item[aria-disabled], .he-menu-item[aria-disabled] > .he-icon { color: color-mix(in oklab, var(--color-text-secondary) 78%, var(--he-ground)); }
+
+  /* Groups beside each other. */
+  .he-menu-title { display: flex; gap: 10px; padding: 8px 14px 4px; font-size: 13px; line-height: 20px; }
+  .he-menu-title > .he-icon { margin-top: 2px; color: var(--color-text-secondary); }
+  .he-menu-note { padding: 8px 14px 4px; }
+  @media (min-width: 801px) { .he-menu:has(> .he-menu-group ~ .he-menu-group) { width: var(--he-wide, 520px); } }
+  .he-menu:has(> .he-menu-group ~ .he-menu-group):popover-open { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-content: start; gap: 6px 8px; }
+  .he-menu > :not(.he-menu-group) { grid-column: 1 / -1; }
+
+  /* The name of what was opened. Only a phone needs it, where the button is far away, and a panel with a field to type in. */
+  .he-menu-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 0 8px; }
+  .he-menu-head:not([data-many]) { display: none; }
+  .he-menu-head > h3 { font-size: 13px; line-height: 20px; }
+
+  @media (max-width: 800px) {
+    /* A sheet at the bottom of the window, where the thumb is. */
+    .he-menu, .he-menu[data-align] { position-area: none; position-try-fallbacks: none; inset: auto 0 0; width: 100%; max-width: none; max-height: 80dvh; margin: 0; padding: 14px 20px max(20px, env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; }
+    .he-menu:is(:has(> :is(.he-menu-item, .he-menu-group)), [data-choices]) { padding-inline: 12px; }
+    .he-menu::backdrop { background: color-mix(in srgb, var(--color-bg-canvas) 72%, transparent); }
+    .he-menu-head, .he-menu-head:not([data-many]) { display: flex; margin-bottom: 6px; }
+    .he-menu-head > h3 { font-size: 17px; line-height: 24px; }
+    .he-menu-item { min-height: 44px; }
+  }
 
   .he-dialog {
     --he-ground: var(--he-opened);

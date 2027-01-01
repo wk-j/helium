@@ -15,6 +15,7 @@
 .demo-wide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; }
 .demo-wide > * { margin: 0; flex-direction: row; text-align: left; }
 .demo-gap { width: 20px; }
+.demo-head { display: flex; align-items: center; justify-content: space-between; padding-left: 14px; }
 .demo-desk { padding: 8px 16px 0; overflow: hidden; border-radius: 20px; background: var(--he-desk); }
 .demo-desk > div { height: 64px; margin-inline: -4px; border-radius: 24px 24px 0 0; background: var(--he-sheet); }
 .demo-desk > nav { margin-left: 34px; }

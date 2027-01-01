@@ -1,13 +1,13 @@
 "use client";
-import { type ComponentPropsWithRef, type CSSProperties, type KeyboardEvent, type ReactNode, useContext, useId, useRef, useState } from "react";
+import { type ComponentPropsWithRef, type KeyboardEvent, type ReactNode, useContext, useId, useRef, useState } from "react";
 import type { Attributes } from "./attributes.ts";
 import { Button, IconButton } from "./button.tsx";
 import { classes } from "./classes.ts";
 import { FieldContext, SearchField } from "./form.tsx";
 import type { Hue } from "./hue.ts";
-import { Icon } from "./icon.tsx";
+import { Icon, type IconName, type IconPath } from "./icon.tsx";
 import { Swatch } from "./meter.tsx";
-import { Opened } from "./overlay.tsx";
+import { MenuGroup, Opened } from "./overlay.tsx";
 import { Highlight } from "./search.tsx";
 import type { Tone } from "./tone.ts";
 
@@ -25,14 +25,31 @@ export interface Option<T extends string = string> extends Attributes {
   /** At the right, in the colour of the tone. */
   side?: ReactNode;
   tone?: Tone;
+  /** It cannot be chosen now: why, which is said in place of sub. */
+  not?: string | false;
 }
+
+/** Options that have something in common which helps to decide, such as where they run. */
+export interface OptionGroup<T extends string = string> {
+  name: string;
+  note?: string;
+  icon?: IconName | IconPath;
+  options: readonly Option<T>[];
+}
+
+type Options<T extends string> = readonly Option<T>[] | readonly OptionGroup<T>[];
+
+const groupsOf = <T extends string>(options: Options<T>) => (options[0] && "options" in options[0] ? (options as readonly OptionGroup<T>[]) : undefined);
+const allOf = <T extends string>(options: Options<T>) => groupsOf(options)?.flatMap((group) => group.options) ?? (options as readonly Option<T>[]);
+const subOf = ({ not, sub }: Option) => not || sub;
 
 interface ChoicesProps<T extends string> {
   /** What is chosen with it. */
   label: string;
   value?: T;
   onChange: (value: T) => void;
-  options: readonly Option<T>[];
+  /** Or groups of them, which stand beside each other. */
+  options: Options<T>;
   /** What the field asks for that comes with many options. */
   filter?: string;
   /** Said when no option has what was typed. */
@@ -59,13 +76,25 @@ function Choices<T extends string>({ label, value, onChange, options, filter = "
   const list = useRef<HTMLDivElement>(null);
   const typed = useRef({ text: "", at: -pause });
   const [query, setQuery] = useState("");
-  const isMany = options.length >= many;
-  const isTall = options.some((option) => option.sub !== undefined);
+  const all = allOf(options);
+  const isMany = all.length >= many;
+  const isTall = all.some((option) => subOf(option) !== undefined);
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const found = options.filter(({ name, sub = "" }) => {
-    const text = `${name} ${sub}`.toLowerCase();
+  const fits = (option: Option<T>, group = "") => {
+    const text = `${option.name} ${subOf(option) ?? ""} ${group}`.toLowerCase();
     return words.every((word) => text.includes(word));
-  });
+  };
+  const groups = groupsOf(options)
+    ?.map((group) => ({ ...group, options: group.options.filter((option) => fits(option, group.name)) }))
+    .filter((group) => group.options.length > 0);
+  const found = groups ? allOf(groups) : all.filter((option) => fits(option));
+  /** Enter takes it. */
+  const first = words.length > 0 ? found.find((option) => !option.not) : undefined;
+  const search = (next: string) => {
+    // As high as with all of them, so that nothing moves while one types.
+    if (!query) list.current!.style.flexBasis = `${list.current!.offsetHeight}px`;
+    setQuery(next);
+  };
 
   const onKeyDown = (event: KeyboardEvent) => {
     const all = [...list.current!.querySelectorAll<HTMLElement>(".he-menu-item")];
@@ -79,7 +108,7 @@ function Choices<T extends string>({ label, value, onChange, options, filter = "
     if (key === "Home") return go(all[0]);
     if (key === "End") return go(all.at(-1));
     // Beside each other, the arrow keys go through them as they stand. Below each other, the menu does that.
-    const across = all.filter((item) => item.offsetTop === all[0]!.offsetTop).length;
+    const across = groups ? 1 : all.filter((item) => item.offsetTop === all[0]!.offsetTop).length;
     if (across > 1) {
       const isLastLine = at >= Math.floor((all.length - 1) / across) * across;
       if (key === "ArrowRight") return go(all[at + 1]);
@@ -99,54 +128,68 @@ function Choices<T extends string>({ label, value, onChange, options, filter = "
     go(all[order.find((i) => found[i]!.name.toLowerCase().startsWith(text)) ?? at]);
   };
 
+  const draw = (option: Option<T>) => {
+    const { value: own, face, hue, name, sub: _, full, side, tone, not, ...rest } = option;
+    const sub = subOf(option);
+    return (
+      <button key={own} {...rest} type="button" role="option" className="he-menu-item" aria-selected={own === value} aria-disabled={not ? true : undefined} data-first={option === first || undefined} onClick={not ? undefined : () => onChange(own)}>
+        <Sign of={option} />
+        <span className="he-option-text">
+          <span className="he-row-name">
+            <Highlight text={name} query={query} />
+          </span>
+          {sub && (
+            <span className="he-row-sub">
+              <Highlight text={sub} query={query} />
+            </span>
+          )}
+        </span>
+        {full !== undefined && (
+          <span className="he-option-full" data-tone={tone}>
+            <i style={{ width: `${Math.min(Math.max(full, 0), 1) * 100}%` }} />
+          </span>
+        )}
+        <Side of={option} />
+      </button>
+    );
+  };
+
   return (
     <>
-      <header ref={head} className="he-choices-head" data-many={isMany || undefined}>
+      <header ref={head} className="he-menu-head" data-many={isMany || undefined}>
         <h3>{label}</h3>
         {isMany ? (
           <div
             onKeyDown={(event) => {
               if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
               event.preventDefault(); // of the form it may be in
-              if (words.length) list.current!.querySelector<HTMLElement>(".he-menu-item")?.click();
+              if (!first) return;
+              onChange(first.value);
+              close();
             }}
           >
-            <SearchField label={filter} value={query} onChange={setQuery} />
+            <SearchField label={filter} value={query} onChange={search} />
           </div>
         ) : (
           <IconButton icon="fail" label="Close" onClick={close} />
         )}
       </header>
-      <div ref={list} className="he-choices" role="listbox" aria-label={label} style={{ "--he-count": options.length } as CSSProperties} data-tall={isTall || undefined} data-beside={!(isTall || options.some((option) => option.full !== undefined)) || undefined} data-found={words.length > 0 || undefined} onKeyDown={onKeyDown}>
-        {found.map((option) => {
-          const { value: own, face, hue, name, sub, full, side, tone, ...rest } = option;
-          return (
-            <button key={own} {...rest} type="button" role="option" className="he-menu-item" aria-selected={own === value} onClick={() => onChange(own)}>
-              <Sign of={option} />
-              <span className="he-option-text">
-                <span className="he-row-name">
-                  <Highlight text={name} query={query} />
-                </span>
-                {sub && (
-                  <span className="he-row-sub">
-                    <Highlight text={sub} query={query} />
-                  </span>
-                )}
-              </span>
-              {full !== undefined && (
-                <span className="he-option-full" data-tone={tone}>
-                  <i style={{ width: `${Math.min(Math.max(full, 0), 1) * 100}%` }} />
-                </span>
-              )}
-              <Side of={option} />
-            </button>
-          );
-        })}
+      <div ref={list} className="he-choices" role="listbox" aria-label={label} data-tall={isTall || undefined} data-groups={groups ? "" : undefined} data-beside={!(groups || isTall || all.some((option) => option.full !== undefined)) || undefined} onKeyDown={onKeyDown}>
+        {groups
+          ? groups.map((group) => (
+              <MenuGroup key={group.name} title={group.name} note={group.note} icon={group.icon}>
+                {group.options.map(draw)}
+              </MenuGroup>
+            ))
+          : found.map(draw)}
         {found.length === 0 && <p>{none}</p>}
       </div>
     </>
   );
 }
+
+/** Room for two groups beside each other. */
+const wide = 540;
 
 interface PlaceProps {
   /** Which edge of its button the panel keeps to. */
@@ -161,11 +204,11 @@ type SelectProps<T extends string> = ChoicesProps<T> & PlaceProps & { name?: str
  * Chooses one of several, in a form or on its own. Its panel shows what one decides by. In a Field its label is the same as there.
  * Up to four short choices need no panel: with Segments they are all in sight.
  */
-export function Select<T extends string>({ label, value, onChange, options, filter, none, align = "start", width, name, placeholder = "Choose", large, disabled, className, ...rest }: SelectProps<T>) {
+export function Select<T extends string>({ label, value, onChange, options, filter, none, align = "start", width = groupsOf(options) && wide, name, placeholder = "Choose", large, disabled, className, ...rest }: SelectProps<T>) {
   const id = useId();
   const field = useContext(FieldContext);
   const [isOpen, setIsOpen] = useState(false);
-  const chosen = options.find((option) => option.value === value);
+  const chosen = allOf(options).find((option) => option.value === value);
   return (
     <>
       <button
@@ -204,9 +247,9 @@ export function Select<T extends string>({ label, value, onChange, options, filt
 }
 
 /** Select as a small button in a line of others, such as a run to compare with. It has its label in front of what was chosen. */
-export function Picker<T extends string>({ label, value, onChange, options, filter, none, align = "start", width = 420, ...rest }: ChoicesProps<T> & PlaceProps & Attributes) {
+export function Picker<T extends string>({ label, value, onChange, options, filter, none, align = "start", width = groupsOf(options) ? wide : 420, ...rest }: ChoicesProps<T> & PlaceProps & Attributes) {
   const id = useId();
-  const chosen = options.find((option) => option.value === value);
+  const chosen = allOf(options).find((option) => option.value === value);
   return (
     <>
       <Button {...rest} className="he-menu-button" popoverTarget={id} title={label}>

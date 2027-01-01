@@ -2,7 +2,7 @@
 
 React components in the style of argon and attest: pages that say what was found, what is still open, and since when.
 
-It has the colours (six themes, each light and dark), the fonts, and 108 components in TypeScript. The styles are one plain CSS file, so a page without React can use them too. It has no dependencies but React 19.
+It has the colours (six themes, each light and dark), the fonts, and 111 components in TypeScript. The styles are one plain CSS file, so a page without React can use them too. It has no dependencies but React 19.
 
 The gallery is at **https://wk-j.github.io/helium/**. It shows every component with its code, and an example app made only of them.
 

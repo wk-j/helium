@@ -77,6 +77,15 @@
   .he-sidebar .he-row[data-short] > .he-row-name { flex: 1 1 0; font-size: 14.5px; }
   .he-sidebar .he-row-sub { flex: 1 1 0; min-width: 0; }
   .he-sidebar .he-faces { --he-rim: 2px; }
+  /* With how it begins it has three lines, and the people are in the last one. */
+  .he-sidebar .he-row:has(> .he-row-preview) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; padding-block: 9px; }
+  .he-sidebar .he-row:has(> .he-row-preview) > .he-row-name, .he-sidebar .he-row:has(> .he-row-preview):not(:has(> .he-row-side)) > .he-row-sub { grid-column: 1 / -1; }
+  .he-sidebar .he-row:has(> .he-row-preview) > .he-row-side { grid-row: 2; }
+  .he-sidebar .he-row:has(> .he-row-preview) > :is(.he-row-preview, .he-row-preview ~ :not(input)) { grid-row: 3; min-height: 22px; align-content: center; }
+  .he-sidebar [data-tools] > .he-row { padding-right: 24px; }
+  .he-sidebar [data-tools] > .he-row > .he-row-name { padding-right: 28px; }
+  .he-sidebar .he-row-tools { inset-block: 5px auto; right: 17px; }
+  .he-sidebar .he-row:has(> input) { --he-box-top: 10px; padding-left: 46px; }
 
   /* With tabs the bar lies on the desk. The row with the views is the top of the sheet, and is there also when it is empty. */
   .he-app[data-tabs] { --he-bar: 56px; --he-top: 76px; }

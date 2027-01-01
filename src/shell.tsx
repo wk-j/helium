@@ -1,10 +1,9 @@
 "use client";
 import type { ReactNode } from "react";
-import { moveWithArrows } from "./arrows.ts";
 import type { Attributes } from "./attributes.ts";
 import { Icon } from "./icon.tsx";
 import { Link } from "./link.tsx";
-import { useCurrentInView } from "./row.tsx";
+import { goThroughRows, useCurrentInView } from "./row.tsx";
 import type { Tone } from "./tone.ts";
 
 interface ShellProps extends Attributes {
@@ -146,7 +145,7 @@ export function Sidebar({ label, title, to, children, ...rest }: { label: string
   const list = useCurrentInView<HTMLElement>();
   const name = title && (to === undefined ? <h2>{title}</h2> : <h2><Link to={to}>{title}</Link></h2>);
   return (
-    <nav {...rest} ref={list} className="he-sidebar" aria-label={label} onKeyDown={(event) => moveWithArrows(event, ".he-row")}>
+    <nav {...rest} ref={list} className="he-sidebar" aria-label={label} onKeyDown={goThroughRows}>
       {name}
       <ul>{children}</ul>
     </nav>

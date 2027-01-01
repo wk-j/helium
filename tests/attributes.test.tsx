@@ -8,12 +8,14 @@ const nothing = () => {};
 
 /** Each component that draws an element, as small as it can be. */
 const components: Record<string, ReactElement> = {
+  Switch: <h.Switch label="x" on={false} onChange={nothing} />,
   About: <h.About facts={[]} />,
   Actions: <h.Actions>x</h.Actions>,
   ArrowLink: <h.ArrowLink to="#">x</h.ArrowLink>,
   Attachments: <h.Attachments of={[{ key: 1, name: "a.txt" }]} />,
   Avatar: <h.Avatar name="Ada" />,
   AvatarChoices: <h.AvatarChoices label="x" name="Ada" value="" onChange={nothing} choices={[]} />,
+  Avatars: <h.Avatars of={[]} />,
   Block: <h.Block>x</h.Block>,
   Brand: <h.Brand to="#" name="x" />,
   Button: <h.Button>x</h.Button>,
@@ -70,6 +72,7 @@ const components: Record<string, ReactElement> = {
   LookChoices: <h.LookChoices />,
   LookMenu: <h.LookMenu />,
   Menu: <h.Menu label="x">x</h.Menu>,
+  MenuGroup: <h.MenuGroup title="x">x</h.MenuGroup>,
   MenuItem: <h.MenuItem>x</h.MenuItem>,
   Meter: <h.Meter label="x" of={1} />,
   More: <h.More>x</h.More>,

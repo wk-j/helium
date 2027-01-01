@@ -2,6 +2,12 @@
   .he-avatar { display: inline-grid; flex: none; place-items: center; width: var(--he-size); height: var(--he-size); overflow: hidden; border-radius: 50%; background: color-mix(in oklab, var(--color-text-secondary) 20%, var(--he-ground)); color: var(--color-text-primary); font: 700 calc(var(--he-size) * 0.46) / 1 var(--he-sans); }
   .he-avatar > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
+  /* What they lie on is cut out around each. */
+  .he-avatars { display: inline-flex; flex: none; align-items: center; }
+  .he-avatars > .he-avatar { box-shadow: 0 0 0 2px var(--he-ground); }
+  .he-avatars > .he-avatar + .he-avatar { margin-left: -6px; }
+  .he-avatars > small { margin-left: 6px; color: var(--color-text-secondary); font-size: 12px; font-weight: 700; line-height: 17px; }
+
   .he-avatar-choices { display: flex; flex-wrap: wrap; gap: 8px; }
   .he-avatar-choices > label { position: relative; display: grid; border-radius: 50%; cursor: pointer; }
   .he-avatar-choices input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }

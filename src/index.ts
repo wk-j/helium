@@ -17,11 +17,11 @@ export { Meter, type MeterMark, type Portion, Swatch } from "./meter.tsx";
 export { Block, Card, Cards, Loading, Notice, Problem, SummaryCard, Well } from "./surface.tsx";
 
 // What can be filled in, and what opens over a page
-export { Checkbox, Field, Fields, Input, type InputProps, SearchField, Slider, TextArea } from "./form.tsx";
-export { type Option, Picker, Select } from "./select.tsx";
+export { Checkbox, Field, Fields, Input, type InputProps, SearchField, Slider, Switch, TextArea } from "./form.tsx";
+export { type Option, type OptionGroup, Picker, Select } from "./select.tsx";
 export { EditInPlace } from "./edit.tsx";
 export { type Attachment, Attachments, DropZone, FileButton } from "./drop.tsx";
-export { Dialog, Menu, MenuItem, Panel, Toast } from "./overlay.tsx";
+export { Dialog, Menu, MenuGroup, MenuItem, Panel, Toast } from "./overlay.tsx";
 export { DatePicker, type DayMark } from "./date.tsx";
 export { Highlight, Hit, ResultGroup, SearchBox } from "./search.tsx";
 
@@ -33,7 +33,7 @@ export { Brand, type Crumb, Crumbs, LiveStatus, Shell, Sidebar, View, Views } fr
 export { Tab, type TabProps, Tabs } from "./tabs.tsx";
 
 // Creatures, and people
-export { Avatar, type AvatarChoice, AvatarChoices } from "./avatar.tsx";
+export { Avatar, type AvatarChoice, AvatarChoices, Avatars } from "./avatar.tsx";
 export { Cast, castOf, type Creature, Face, type FaceProps, Faces, type Kind, kindNames, type Mood as FaceMood } from "./face.tsx";
 
 // Lines, and time

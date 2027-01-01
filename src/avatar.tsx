@@ -19,6 +19,19 @@ export const Avatar = ({ name, src, size = 28, ...rest }: AvatarProps) => (
   </span>
 );
 
+/** Several people, each a little over the one before, and how many more there are. */
+export function Avatars({ of, most = 4, size = 22, ...rest }: { of: readonly Pick<AvatarProps, "name" | "src">[]; most?: number; size?: number } & Attributes) {
+  const names = of.map(({ name }) => name).join(", ");
+  return (
+    <span {...rest} className="he-avatars" role="img" aria-label={names} title={names}>
+      {of.slice(0, most).map(({ name, src }, i) => (
+        <Avatar key={i} name={name} src={src} size={size} />
+      ))}
+      {of.length > most && <small>+{of.length - most}</small>}
+    </span>
+  );
+}
+
 export interface AvatarChoice extends Attributes {
   value: string;
   label: string;

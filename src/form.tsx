@@ -72,6 +72,52 @@ export function Checkbox({ children, className, ...rest }: Omit<ComponentPropsWi
   );
 }
 
+interface SwitchProps extends Attributes {
+  label: ReactNode;
+  /** What it does, below its label. */
+  hint?: ReactNode;
+  on: boolean;
+  onChange: (on: boolean) => unknown;
+  /** It cannot be changed now: why, which is said in place of the hint. */
+  not?: ReactNode;
+  /** It was changed, and nobody has confirmed it yet. Until then it does not change again. */
+  busy?: boolean;
+}
+
+/**
+ * Something that is on or off, and applies as soon as it is pressed. All of its line can be pressed. Use Checkbox for what is
+ * only sent with a form, and for choosing several of a list.
+ */
+export function Switch({ label, hint, on, onChange, not, busy, ...rest }: SwitchProps) {
+  const id = useId();
+  const about = not || hint;
+  return (
+    <label {...rest} className="he-switch">
+      <span>
+        <strong id={id}>{label}</strong>
+        {about && <small id={`${id}-about`}>{about}</small>}
+      </span>
+      <span className="he-switch-track">
+        <input
+          type="checkbox"
+          role="switch"
+          aria-labelledby={id}
+          aria-describedby={about ? `${id}-about` : undefined}
+          aria-busy={busy || undefined}
+          checked={on}
+          disabled={Boolean(not)}
+          onChange={() => {
+            if (!busy) onChange(!on);
+          }}
+        />
+        <i>
+          <Icon name={busy ? "running" : "pass"} size={12} />
+        </i>
+      </span>
+    </label>
+  );
+}
+
 interface SliderProps extends Attributes {
   label: string;
   value: number;

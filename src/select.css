@@ -20,43 +20,41 @@
     .he-menu[data-choices] { width: max(var(--he-wide, 0px), anchor-size(width)); max-height: var(--he-most); }
   }
 
-  .he-choices-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 0 8px; }
-  .he-choices-head:not([data-many]) { display: none; }
-  .he-choices-head > h3 { font-size: 13px; line-height: 20px; }
-  .he-choices-head > div { flex: 0 1 200px; min-width: 0; }
+  .he-menu-head > div { flex: 0 1 200px; min-width: 0; }
 
-  .he-choices { --he-option: 36px; --he-lines: var(--he-count); display: grid; flex: 0 1 auto; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-auto-rows: max-content; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--color-border-default) transparent; }
+  .he-choices { --he-option: 36px; display: grid; flex: 0 1 auto; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-auto-rows: max-content; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--color-border-default) transparent; }
   .he-choices[data-tall] { --he-option: 48px; }
-  /* As high as all of them, so that nothing moves while one types. */
-  .he-choices-head[data-many] + .he-choices { flex-basis: calc(var(--he-lines) * var(--he-option)); }
   .he-choices > p { grid-column: 1 / -1; padding: 8px 14px; color: var(--color-text-secondary); }
-  .he-choices > .he-menu-item { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0; min-height: var(--he-option); padding: 4px 12px; }
-  .he-choices > .he-menu-item > :is(.he-option-face, .he-swatch) { grid-column: 1; justify-self: center; margin-right: 10px; }
-  .he-choices[data-tall] > .he-menu-item:not(:has(.he-row-sub)) { min-height: 36px; }
+  .he-choices .he-menu-item { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0; min-height: var(--he-option); padding: 4px 12px; }
+  .he-choices .he-menu-item > :is(.he-option-face, .he-swatch) { grid-column: 1; justify-self: center; margin-right: 10px; }
+  .he-choices[data-tall] .he-menu-item:not(:has(.he-row-sub)) { min-height: 36px; }
   .he-option-text { display: grid; grid-column: 2; min-width: 0; }
   .he-choices .he-row-sub { grid-row: auto; font-weight: 400; }
   .he-choices .he-row-side { grid-row: auto; grid-column: 4; margin-left: 12px; font-size: 13px; }
-  .he-choices > [aria-selected="true"] > .he-row-side[data-tone="soft"] { color: inherit; }
+  .he-choices [aria-selected="true"] > .he-row-side[data-tone="soft"] { color: inherit; }
   .he-option-full { grid-column: 3; width: 104px; height: 6px; margin-left: 12px; overflow: hidden; border-radius: 3px; background: var(--color-border-default); }
   .he-option-full > i { display: block; height: 100%; border-radius: 3px; background: var(--he-line, var(--color-text-secondary)); }
   /* Enter takes the first of those that were found. */
-  .he-choices-head:has(input:focus) + .he-choices[data-found] > .he-menu-item:first-child:not([aria-selected="true"]) { background: var(--he-hover); }
+  .he-menu-head:has(input:focus) + .he-choices .he-menu-item[data-first]:not([aria-selected="true"]) { background: var(--he-hover); }
+
+  /* Groups stand beside each other, each with columns of its own. */
+  .he-choices[data-groups] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); align-content: start; gap: 6px 8px; }
+  .he-choices > .he-menu-group { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-content: start; }
+  .he-choices > .he-menu-group > .he-menu-title { grid-column: 1 / -1; padding-inline: 12px; }
 
   /* With no more than a name each, they stand beside each other, so that many are in sight. */
-  .he-choices[data-beside] { --he-columns: 1; --he-lines: round(up, var(--he-count) / var(--he-columns), 1); grid-template-columns: repeat(var(--he-columns), minmax(0, 1fr)); column-gap: 6px; }
+  .he-choices[data-beside] { --he-columns: 1; grid-template-columns: repeat(var(--he-columns), minmax(0, 1fr)); column-gap: 6px; }
   .he-choices[data-beside] > .he-menu-item { display: flex; grid-column: auto; }
   .he-choices[data-beside] > .he-menu-item > .he-option-text { flex: 1; }
   @container he-choices (min-width: 330px) { .he-choices[data-beside] { --he-columns: 2; } }
   @container he-choices (min-width: 520px) { .he-choices[data-beside] { --he-columns: 3; } }
 
   @media (max-width: 800px) {
-    /* A sheet at the bottom of the window, where the thumb is. */
-    .he-menu[data-choices] { position-area: none; position-try-fallbacks: none; inset: auto 0 0; width: 100%; max-width: none; max-height: 72dvh; margin: 0; padding: 14px 12px max(18px, env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; }
-    .he-choices-head, .he-choices-head:not([data-many]) { display: flex; }
-    .he-choices-head > h3 { font-size: 17px; line-height: 24px; }
+    .he-menu[data-choices] { width: 100%; max-height: 80dvh; }
+    .he-menu[data-choices] > .he-menu-head { margin: 0; }
     .he-choices { --he-option: 44px; }
     .he-choices[data-tall] { --he-option: 50px; }
-    .he-choices[data-tall] > .he-menu-item:not(:has(.he-row-sub)) { min-height: 44px; }
+    .he-choices[data-tall] .he-menu-item:not(:has(.he-row-sub)) { min-height: 44px; }
     .he-option-full { width: 64px; }
   }
 }

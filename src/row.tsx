@@ -1,5 +1,5 @@
 "use client";
-import { type ReactNode, useContext, useEffect, useId, useRef, useState } from "react";
+import { type KeyboardEvent, type ReactNode, useContext, useEffect, useId, useRef, useState } from "react";
 import { moveWithArrows } from "./arrows.ts";
 import type { Attributes } from "./attributes.ts";
 import { Button } from "./button.tsx";
@@ -22,6 +22,11 @@ export function useCurrentInView<E extends HTMLElement>() {
   return list;
 }
 
+/** Lets the up and down keys go through the rows of a list. What stands beside a row, such as a menu, keeps its keys. */
+export function goThroughRows(event: KeyboardEvent<HTMLElement>) {
+  if (!(event.target as Element).closest(".he-row-tools")) moveWithArrows(event, ".he-row:not(label), .he-row > input");
+}
+
 interface ListProps extends Attributes {
   label: string;
   /** Lets one put its rows in another order: dragged by a grip, or with the arrow keys on that. It tells which row goes to which place, counted from 0; moved does it to an array. */
@@ -42,7 +47,7 @@ export function List({ label, onMove, children, ...rest }: ListProps) {
       aria-label={label}
       onKeyDown={(event) => {
         moveWithKeys(event);
-        moveWithArrows(event, ".he-row");
+        goThroughRows(event);
       }}
     >
       <ul>
@@ -84,12 +89,20 @@ interface RowProps extends Attributes {
   /** At the right, in the colour of the tone. */
   side?: ReactNode;
   tone?: Tone;
-  /** More in the line of sub, such as Faces. */
+  /** In a Sidebar, in a line of its own below that: how it begins. */
+  preview?: ReactNode;
+  /** More in its last line, such as Faces or Avatars. */
   children?: ReactNode;
+  /** At its end, for what can be done with it besides opening it: a Menu, or an IconButton. They are always there, so that one also finds them without a mouse. */
+  tools?: ReactNode;
+  /** Gives the row a box. Then pressing it chooses it, and its tools are gone. */
+  onChoose?: (chosen: boolean) => void;
+  /** It is one of those that were chosen. */
+  chosen?: boolean;
 }
 
 /** What a row shows, whatever pressing it does. The id is that of its name. */
-const look = ({ title, face, name, sub, side, tone = "soft", children, ...rest }: Omit<RowProps, "to" | "onClick" | "current">, id?: string) => ({
+const look = ({ title, face, name, sub, side, tone = "soft", preview, children, ...rest }: Omit<RowProps, "to" | "onClick" | "current" | "tools" | "chosen" | "onChoose">, id?: string) => ({
   ...rest,
   className: "he-row he-joined",
   title,
@@ -107,20 +120,36 @@ const look = ({ title, face, name, sub, side, tone = "soft", children, ...rest }
           {side}
         </span>
       )}
+      {preview !== undefined && <span className="he-row-preview">{preview}</span>}
       {children}
     </>
   ),
 });
 
 /** A row of a List. The chosen one has the colour of what it opened, and runs into it. Without sub it is one line high. */
-export function Row({ to, onClick, current, ...shown }: RowProps) {
+export function Row({ to, onClick, current, tools, chosen = false, onChoose, ...shown }: RowProps) {
   const id = useId();
   const isMovable = useContext(Movable);
-  const common = { ...look(shown, isMovable ? id : undefined), onClick };
+  const { children, ...common } = look(shown, isMovable ? id : undefined);
+  const hasTools = tools !== undefined && !onChoose;
   return (
-    <li data-movable={isMovable ? "" : undefined}>
+    <li data-movable={isMovable ? "" : undefined} data-tools={hasTools ? "" : undefined}>
       {isMovable && <Grip of={id} />}
-      {to === undefined ? <button type="button" {...common} aria-current={current || undefined} /> : <Link {...common} to={to} aria-current={current ? "page" : undefined} />}
+      {onChoose ? (
+        <label {...common}>
+          {children}
+          <input type="checkbox" checked={chosen} onChange={() => onChoose(!chosen)} />
+        </label>
+      ) : to === undefined ? (
+        <button type="button" {...common} onClick={onClick} aria-current={current || undefined}>
+          {children}
+        </button>
+      ) : (
+        <Link {...common} to={to} onClick={onClick} aria-current={current ? "page" : undefined}>
+          {children}
+        </Link>
+      )}
+      {hasTools && <div className="he-row-tools">{tools}</div>}
     </li>
   );
 }

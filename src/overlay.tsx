@@ -1,6 +1,6 @@
 "use client";
-import { type CSSProperties, type Key, type MouseEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
-import { moveWithArrows } from "./arrows.ts";
+import { createContext, type CSSProperties, type Key, type MouseEvent, type ReactNode, useContext, useEffect, useId, useRef, useState } from "react";
+import { moveBetweenGroups, moveWithArrows } from "./arrows.ts";
 import type { Attributes } from "./attributes.ts";
 import { Button, IconButton } from "./button.tsx";
 import { Icon, type IconName, type IconPath } from "./icon.tsx";
@@ -13,14 +13,14 @@ interface OpenedProps {
   /** Which edge of the button it keeps to. */
   align?: "start" | "end";
   width?: number;
-  /** It is the panel of Select and Picker, which is at least as wide as its button, and on a phone a sheet at the bottom. */
+  /** It is the panel of Select and Picker, which is at least as wide as its button. */
   choices?: boolean;
   onOpen?: (open: boolean) => void;
   /** A MenuItem closes it by itself. For anything else that is a choice, this can be a function: it is given what closes it. */
   children: ReactNode | ((close: () => void) => ReactNode);
 }
 
-/** What a button opens below it. */
+/** What a button opens below it. On a phone it is a sheet at the bottom. */
 export function Opened({ id, label, align = "end", width, choices, onOpen, children }: OpenedProps) {
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
@@ -30,7 +30,7 @@ export function Opened({ id, label, align = "end", width, choices, onOpen, child
     onOpen?.(next);
   };
   const onClick = (event: MouseEvent) => {
-    if ((event.target as Element).closest(".he-menu-item")) close();
+    if ((event.target as Element).closest(".he-menu-item:not([aria-disabled])")) close();
   };
   return (
     <div
@@ -40,7 +40,7 @@ export function Opened({ id, label, align = "end", width, choices, onOpen, child
       className="he-menu"
       data-align={align}
       data-choices={choices || undefined}
-      style={choices ? ({ "--he-wide": width && `${width}px` } as CSSProperties) : { width }}
+      style={{ "--he-wide": width && `${width}px` } as CSSProperties}
       aria-label={label}
       onClick={onClick}
       onKeyDown={(event) => {
@@ -48,7 +48,10 @@ export function Opened({ id, label, align = "end", width, choices, onOpen, child
           // A search field would keep it to itself. And a dialog that the menu is in stays.
           event.preventDefault();
           close();
-        } else moveWithArrows(event, ".he-choices-head input, .he-menu-item");
+        } else {
+          moveWithArrows(event, ".he-menu-head input, .he-menu-item");
+          moveBetweenGroups(event, ".he-menu-group", ".he-menu-item");
+        }
       }}
       onBeforeToggle={(event) => event.newState === "open" && turn(true)}
       onToggle={(event) => {
@@ -57,7 +60,7 @@ export function Opened({ id, label, align = "end", width, choices, onOpen, child
         const current = first('.he-menu-item:is([aria-current], [aria-selected="true"]), .he-day[aria-pressed="true"]');
         current?.scrollIntoView({ block: "nearest" });
         // So that one can type, or go through the choices with the arrow keys, at once. On a phone the keyboard would cover them.
-        const field = matchMedia("(max-width: 800px)").matches ? undefined : first(".he-choices-head input");
+        const field = matchMedia("(max-width: 800px)").matches ? undefined : first(".he-menu-head input");
         (field ?? current ?? first(".he-menu-item, .he-day:enabled"))?.focus({ preventScroll: true });
       }}
     >
@@ -73,10 +76,18 @@ interface MenuProps extends Attributes, Pick<OpenedProps, "align" | "width" | "c
   icon?: IconName | IconPath;
   /** The words on the button. */
   button?: ReactNode;
+  /** At the foot, such as why some of it cannot be done now. */
+  note?: ReactNode;
 }
 
-/** A button, and what it opens below it: things to do, facts, or a few controls. What is in it is there only while it is open. To choose one of many, use Select or Picker. */
-export function Menu({ icon = "more", label, button, align, width, children, ...rest }: MenuProps) {
+/** The id of the note of the menu that something is in. */
+const Note = createContext<string | undefined>(undefined);
+
+/**
+ * A button, and what it opens below it: things to do, facts, or a few controls. What is in it is there only while it is open.
+ * On a phone it is a sheet at the bottom, with its label on it. To choose one of many, use Select or Picker.
+ */
+export function Menu({ icon = "more", label, button, align, width, note, children, ...rest }: MenuProps) {
   const id = useId();
   return (
     <>
@@ -89,9 +100,47 @@ export function Menu({ icon = "more", label, button, align, width, children, ...
         </Button>
       )}
       <Opened id={id} label={label} align={align} width={width}>
-        {children}
+        {(close) => (
+          <Note value={note ? `${id}-note` : undefined}>
+            <header className="he-menu-head">
+              <h3>{label}</h3>
+              <IconButton icon="fail" label="Close" onClick={close} />
+            </header>
+            {typeof children === "function" ? children(close) : children}
+            {note && (
+              <p id={`${id}-note`} className="he-menu-note">
+                {note}
+              </p>
+            )}
+          </Note>
+        )}
       </Opened>
     </>
+  );
+}
+
+interface MenuGroupProps extends Attributes {
+  title: string;
+  /** What they have in common, below the title. */
+  note?: ReactNode;
+  icon?: IconName | IconPath;
+  children: ReactNode;
+}
+
+/** Things in a menu that belong together: put MenuItem in it. Groups stand beside each other, so that all is in sight, and below each other where there is no room. */
+export function MenuGroup({ title, note, icon, children, ...rest }: MenuGroupProps) {
+  const id = useId();
+  return (
+    <div {...rest} className="he-menu-group" role="group" aria-labelledby={id}>
+      <div className="he-menu-title">
+        {icon && <Icon name={icon} size={16} />}
+        <span>
+          <strong id={id}>{title}</strong>
+          {note && <small>{note}</small>}
+        </span>
+      </div>
+      {children}
+    </div>
   );
 }
 
@@ -101,13 +150,42 @@ interface MenuItemProps extends Attributes {
   current?: boolean;
   /** For what cannot be undone. */
   danger?: boolean;
+  icon?: IconName | IconPath;
+  /** Below its name. */
+  sub?: ReactNode;
+  /** At the right. */
+  side?: ReactNode;
+  /** It cannot be chosen now: why, which is said in place of sub. Only true where the note of the menu says it. */
+  not?: string | boolean;
   children: ReactNode;
 }
 
-/** Something to choose in a menu. Choosing it closes the menu. */
-export function MenuItem({ to, onClick, current, danger, children, ...rest }: MenuItemProps) {
-  const common = { ...rest, className: "he-menu-item", "data-danger": danger || undefined, "aria-current": current || undefined, onClick, children };
-  return to === undefined ? <button type="button" {...common} /> : <Link to={to} {...common} />;
+/** Something to choose in a menu. Choosing it closes the menu. What cannot be chosen stays in its place, so that one finds it again. */
+export function MenuItem({ to, onClick, current, danger, icon, sub, side, not, children, ...rest }: MenuItemProps) {
+  const noteId = useContext(Note);
+  const below = typeof not === "string" && not ? not : sub;
+  const common = {
+    ...rest,
+    className: "he-menu-item",
+    "data-danger": danger || undefined,
+    "aria-current": current || undefined,
+    children: (
+      <>
+        {icon && <Icon name={icon} size={16} />}
+        {below === undefined ? (
+          children
+        ) : (
+          <span className="he-menu-text">
+            {children}
+            <small>{below}</small>
+          </span>
+        )}
+        {side !== undefined && <span className="he-menu-side">{side}</span>}
+      </>
+    ),
+  };
+  if (not) return <button type="button" {...common} aria-disabled aria-describedby={not === true ? noteId : undefined} />;
+  return to === undefined ? <button type="button" {...common} onClick={onClick} /> : <Link to={to} {...common} onClick={onClick} />;
 }
 
 interface DialogProps extends Attributes {
