@@ -1,0 +1,44 @@
+{
+  "name": "@wk-j/helium",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React components in the style of argon and attest",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./look.js": "./dist/static/look.js",
+    "./creatures.svg": "./dist/creatures.svg"
+  },
+  "scripts": {
+    "dev": "vite gallery",
+    "gallery": "vite build gallery",
+    "build": "bun scripts/build.tsx",
+    "prepack": "bun run build",
+    "check": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "^21.0.4",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/bun": "^1.5.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

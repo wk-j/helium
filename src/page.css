@@ -1,0 +1,54 @@
+@layer helium.components {
+  .he-list-and-page { --he-into: var(--he-opened); display: grid; flex: 1; grid-template-columns: minmax(280px, 438px) minmax(0, 1fr); align-items: start; }
+  /* On a sheet it reaches the edges. */
+  .he-sheet > .he-list-and-page { margin: calc(24px - var(--he-pad-top)) calc(-1 * var(--he-pad-right)) calc(-1 * var(--he-pad-bottom)) calc(-1 * var(--he-pad-left)); }
+  .he-sheet > .he-list-and-page > .he-opened { border-radius: 20px 0 24px 20px; }
+  .he-list-side { position: sticky; top: calc(var(--he-top) + 4px); display: flex; flex-direction: column; min-width: 0; max-height: calc(100vh - var(--he-top) - 28px); padding: 6px 0 0 14px; }
+  .he-list-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 20px 4px 14px; }
+  .he-list-tools > .he-search { flex: 0 1 164px; }
+  .he-list-tools > .he-search:only-child { flex: 1; }
+  .he-opened { display: flex; flex-direction: column; align-self: stretch; min-width: 0; min-height: 200px; padding: 22px 24px 14px 26px; border-radius: 20px; background: var(--he-ground); }
+  .he-opened-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .he-opened-page > header > :is(h1, h2) { font-size: 20px; line-height: 27px; }
+  .he-opened-page > header > .he-facts { align-items: center; margin-top: 6px; }
+  .he-opened-back { display: none; margin-bottom: 8px; }
+
+  .he-room { flex: 1; min-height: 24px; }
+  .he-foot { position: sticky; bottom: 0; z-index: 2; margin: 0 -24px -14px -26px; padding: 22px 24px 14px; border-radius: 0 0 24px 20px; background: linear-gradient(transparent, var(--he-ground) 26px); pointer-events: none; }
+  .he-foot > * { pointer-events: auto; }
+  .he-sheet > .he-foot { margin: 0 calc(-1 * var(--he-pad-right)) calc(-1 * var(--he-pad-bottom)) calc(-1 * var(--he-pad-left)); padding-left: var(--he-pad-left); border-radius: 0 0 24px 24px; }
+
+  .he-part > h2, .he-part > summary { margin-bottom: 8px; color: var(--color-text-secondary); font-size: 12px; font-weight: 700; }
+  .he-part > h2 { display: flex; justify-content: space-between; gap: 12px; }
+  .he-part > h2 > span { font-weight: 400; }
+  .he-part > summary { width: fit-content; cursor: pointer; }
+  .he-part:not([open]) > summary { margin: 0; }
+  .he-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px 16px; }
+
+  @media (min-width: 1101px) {
+    .he-list-and-page { --he-join: ""; --he-corners: 14px 0 0 14px; }
+  }
+  @media (max-width: 1100px) {
+    /* Not side by side: the list, or in its place what was chosen. */
+    .he-list-and-page { grid-template-columns: minmax(0, 1fr); }
+    .he-list-and-page[data-picked] > .he-list-side, .he-list-and-page:not([data-picked]) > .he-opened > :is(.he-opened-page, .he-room) { display: none; }
+    .he-list-side { position: static; max-height: none; padding-right: 14px; }
+    .he-list-side > .he-list { overflow: visible; mask-image: none; }
+    .he-list-side .he-joined[aria-current] { background: none; }
+    .he-list-side .he-joined[aria-current] > .he-row-name { font-weight: 400; }
+    .he-list-and-page:not([data-picked]) > .he-opened { --he-ground: var(--he-sheet); min-height: 0; padding-block: 0; background: none; }
+    .he-list-and-page:not([data-picked]) .he-foot { margin-bottom: 0; }
+    .he-opened, .he-sheet > .he-list-and-page > .he-opened { border-radius: 24px; }
+    .he-list-and-page[data-picked] .he-opened-back { display: block; }
+  }
+  @media (max-width: 800px) {
+    .he-list-side { padding-inline: 4px; }
+    .he-list-tools { padding-inline: 10px; }
+    .he-list-tools > .he-segments { flex: none; }
+    /* Beside other tools it is only its sign, until one presses it or has typed something. */
+    .he-list-tools > .he-search:not(:only-child, :focus-within):has(:placeholder-shown) { flex: none; width: 40px; padding-inline: 13px; }
+    .he-opened { padding: 14px 16px; }
+    .he-foot { margin-inline: -16px; padding-inline: 16px; }
+    .he-list-side .he-row:not([data-short]) > .he-row-name { display: -webkit-box; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  }
+}

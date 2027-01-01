@@ -1,0 +1,94 @@
+@layer helium.components {
+  .he-clock { display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
+  .he-sheet > .he-clock { flex: 1; }
+  .he-lead + .he-clock { margin-top: 12px; }
+  .he-clock-body { --he-head: 42px; --he-row: 92px; --he-names: 240px; --he-clear: 17px; --he-rails: 0px; position: relative; display: flex; flex: 1; flex-direction: column; }
+  .he-clock-body[data-foot] { --he-rails: 70px; } /* the room at the right, where lines go down to the button */
+  .he-clock-body[data-dense] { --he-row: 54px; }
+  .he-clock-body[data-dense][data-marks] { --he-head: 64px; }
+
+  .he-clock-grid { display: grid; grid-template-columns: var(--he-names) minmax(0, 1fr) auto auto; margin-right: var(--he-rails); }
+  .he-clock-scale { position: relative; grid-row: 1; grid-column: 2; margin-inline: var(--he-clear); }
+  .he-clock-scale > div { position: absolute; inset: 0; }
+  .he-clock-rows { display: grid; grid-row: 1; grid-column: 1 / -1; grid-template-columns: subgrid; padding-top: var(--he-head); }
+  .he-clock-row { position: relative; display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; height: var(--he-row); }
+  .he-clock-row > .he-face { position: absolute; left: 5px; }
+  .he-clock-name { grid-column: 1; min-width: 0; padding-left: 64px; }
+  [data-dense] .he-clock-name { padding-left: 54px; }
+  [data-faceless] > .he-clock-name { padding-left: 0; }
+  .he-clock-name > * { display: block; overflow: hidden; color: inherit; text-overflow: ellipsis; white-space: nowrap; }
+  .he-clock-name strong { font-size: 16.5px; line-height: 22px; }
+  .he-clock-name > span { color: var(--color-text-secondary); font-size: 13.5px; line-height: 20px; }
+  .he-clock-name > a:hover { text-decoration: underline; }
+
+  .he-tick { position: absolute; top: 7px; bottom: 0; translate: -50%; color: var(--color-text-secondary); font-size: 13px; line-height: 20px; white-space: nowrap; }
+  .he-tick::after { content: ""; position: absolute; inset: 27px auto 6px calc(50% - 1px); width: 2px; background: repeating-linear-gradient(var(--color-border-default) 0 3px, transparent 3px 9px); opacity: 0.8; }
+  .he-tick[data-now] { color: var(--color-text-primary); font-weight: 700; }
+  .he-tick[data-now]::after { background: var(--color-border-default); opacity: 1; }
+  .he-mark { position: absolute; top: 34px; bottom: 6px; width: 2.5px; translate: -50%; border-radius: 2px; background: var(--color-text-primary); }
+  .he-mark > span { position: absolute; top: 0; left: 50%; padding: 0 10px; translate: -50%; border-radius: 13px; background: var(--color-text-primary); color: var(--he-ground); font-size: 13px; font-weight: 700; line-height: 26px; white-space: nowrap; }
+
+  .he-clock-track { grid-column: 2; min-width: 0; height: 100%; margin-inline: var(--he-clear); }
+  .he-clock-track > div { position: relative; height: 100%; }
+  .he-span { position: absolute; top: calc(50% - 3px); height: 6px; border-radius: 3px; background: var(--he-line); }
+  .he-span[data-ahead] { opacity: 0.35; border-radius: 0 3px 3px 0; }
+  .he-span[data-open] { top: calc(50% - 1.5px); height: 3px; border-inline: 12px solid transparent; border-right-width: 4px; border-radius: 0; background: radial-gradient(circle at 1.5px 1.5px, var(--he-line) 1.4px, transparent 1.8px) 0 0 / 8.5px 3px repeat-x padding-box; }
+  [data-dense] .he-span { top: calc(50% - 2px); height: 4px; }
+  .he-clock-bead { position: absolute; top: 50%; display: grid; place-items: center; min-width: 12px; height: 12px; translate: -50% -50%; border-radius: 12px; background: var(--he-line); box-shadow: 0 0 0 4px var(--he-ground); color: var(--he-ground); font: 700 11.5px/1 var(--he-sans); }
+  .he-clock-bead[data-labelled] { min-width: 19px; height: 19px; padding: 0 3px; box-shadow: 0 0 0 2.5px var(--he-ground); }
+  a.he-clock-bead::after { content: ""; position: absolute; inset: -12px -2px; }
+  a.he-clock-bead:hover { z-index: 1; scale: 1.25; }
+  /* Starts below its line, or further to the left when it would go past the end. */
+  .he-under { position: absolute; top: calc(50% + 11px); right: -4px; left: 0; display: flex; pointer-events: none; }
+  .he-under::before { content: ""; flex: 0 1 var(--he-at); }
+  .he-under > span { flex: none; padding-right: 4px; background: var(--he-ground); color: var(--he-text); font-size: 13px; line-height: 19px; white-space: nowrap; }
+  .he-under > span:not([data-tone="soft"]) { font-weight: 700; }
+  .he-under > [data-by-mark] { margin-left: 12px; padding-left: 3px; }
+  [data-dense] .he-under { display: none; }
+
+  .he-clock-beside { grid-column: 3; }
+  .he-clock-beside:has(*) { padding-right: 12px; }
+  .he-clock-end { display: flex; grid-column: 4; align-items: center; gap: 12px; white-space: nowrap; }
+  .he-clock-end > p { min-width: 72px; }
+  .he-clock-end > p > * { display: block; }
+  .he-clock-end > p > strong { color: var(--he-text); font-size: 15px; line-height: 20px; }
+  .he-clock-end > p > span { color: var(--color-text-secondary); font-size: 13px; line-height: 19px; }
+  .he-clock-end > i { flex: 1 0 12px; height: 4px; margin-right: -5px; border-radius: 2px 0 0 2px; background: var(--he-line); }
+  /* From each open row to the middle of the large button. Those further down lie on those from above. */
+  .he-rail { position: absolute; top: calc(var(--he-head) + (var(--he-i) + 0.5) * var(--he-row) - 2px); right: calc(var(--he-press) / 2 - 2px); bottom: 40px; width: 28px; border: solid var(--he-line); border-width: 4px 4px 0 0; border-top-right-radius: 14px; pointer-events: none; }
+
+  .he-clock-more { margin: 26px var(--he-rails) 0 0; }
+  .he-clock-foot { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; pointer-events: none; }
+  .he-clock-foot > * { pointer-events: auto; }
+  .he-sheet > .he-clock .he-clock-foot { margin: 0 calc(-1 * var(--he-pad-right)) calc(-1 * var(--he-pad-bottom)) calc(-1 * var(--he-pad-left)); padding: 14px var(--he-pad-right) 14px var(--he-pad-left); }
+  /* What scrolls below the foot fades, but the lines go on to the button. */
+  .he-clock-foot::before, .he-clock-foot::after { content: ""; position: absolute; z-index: -1; }
+  .he-clock-foot::before { inset: 0 84px 0 0; border-radius: 0 0 0 24px; background: linear-gradient(transparent, var(--he-ground) 26px); }
+  .he-clock-foot::after { inset: 50% 0 0 auto; width: 84px; border-radius: 0 0 24px; background: var(--he-ground); }
+
+  @container (min-width: 861px) {
+    [data-on="narrow"] { display: none; }
+  }
+  @container (max-width: 860px) {
+    [data-on="wide"] { display: none; }
+    /* No room for the names beside the lines: each stands on its line, and how it is at the right of it. */
+    .he-clock-body { --he-row: 74px; --he-names: 38px; --he-rails: 0px !important; }
+    .he-clock-body[data-dense] { --he-row: 66px; }
+    .he-clock-body:has([data-faceless]) { --he-names: 0px; }
+    .he-clock-body[data-marks] { --he-head: 62px; }
+    .he-clock-body { --he-clear: 10px; }
+    .he-clock-grid { grid-template-columns: var(--he-names) minmax(0, 1fr); }
+    .he-clock-row > .he-face { width: 32px; height: 32px; left: 3px; }
+    .he-clock-name, [data-dense] .he-clock-name { position: absolute; z-index: 1; top: 0; left: calc(var(--he-names) + 10px); display: flex; align-items: baseline; gap: 6px; max-width: 62%; padding: 0 4px; background: var(--he-ground); }
+    .he-clock-name > :first-child { flex: none; max-width: 100%; }
+    .he-clock-name strong { font-size: 14px; line-height: 19px; }
+    .he-clock-name > span { font-size: 12.5px; }
+    .he-clock-end { position: absolute; z-index: 1; top: 0; right: 0; padding-left: 6px; background: var(--he-ground); }
+    .he-clock-beside, .he-clock-end > :not(p), .he-clock-end > p > span, .he-rail { display: none; }
+    .he-clock-end > p { min-width: 0; }
+    .he-clock-end > p > strong { font-size: 13px; line-height: 19px; }
+    .he-clock-more { margin-top: 16px; }
+    .he-clock-foot::after { display: none; }
+    .he-clock-foot::before { right: 0; border-radius: 0 0 24px 24px; }
+  }
+}

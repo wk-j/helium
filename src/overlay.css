@@ -1,0 +1,57 @@
+@layer helium.components {
+  .he-menu {
+    --he-ground: var(--he-opened);
+    --he-control: var(--he-well);
+    max-width: calc(100vw - 32px);
+    max-height: min(560px, 80vh);
+    padding: 12px;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 20px;
+    background: var(--he-ground);
+    color: var(--color-text-primary);
+    font-weight: 400;
+    text-align: left;
+    white-space: normal;
+    box-shadow: 0 6px 28px var(--color-shadow-lift);
+  }
+  /* The button that opens it is its anchor. Where a browser knows no anchors, it stays in the middle of the window. */
+  @supports (position-area: bottom) {
+    .he-menu { inset: 0 0 0 12px; margin: 6px 0; position-area: bottom span-left; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
+    .he-menu[data-align="start"] { inset: 0 12px 0 0; position-area: bottom span-right; }
+  }
+  .he-menu:has(> .he-menu-item) { padding: 8px; }
+  .he-menu-button > .he-icon { color: var(--color-text-secondary); rotate: 90deg; }
+  .he-menu-button > span { overflow: hidden; max-width: 260px; text-overflow: ellipsis; }
+  .he-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 6px 14px; border: 0; border-radius: 14px; background: none; color: inherit; font: 14px/20px var(--he-sans); text-align: left; cursor: pointer; }
+  .he-menu-item:hover { background: var(--he-hover); }
+  .he-menu-item:focus-visible { outline-offset: -2px; }
+  .he-menu-item[aria-current] { background: var(--color-status-running-bg); color: var(--color-status-running-text); font-weight: 700; }
+  .he-menu-item[data-danger] { color: var(--color-status-fail-text); }
+  .he-menu-item[data-danger]:hover { background: var(--color-status-fail-bg); }
+
+  .he-dialog {
+    --he-ground: var(--he-opened);
+    --he-control: var(--he-well);
+    width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: 24px;
+    background: var(--he-ground);
+    color: var(--color-text-primary);
+    box-shadow: 0 6px 28px var(--color-shadow-lift);
+  }
+  .he-dialog::backdrop { background: color-mix(in srgb, var(--color-bg-canvas) 72%, transparent); }
+  .he-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 16px 4px 22px; }
+  .he-dialog header > h2 { font-size: 17px; line-height: 24px; }
+  .he-dialog-body { padding: 10px 22px 14px; }
+  .he-dialog footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 6px 22px 20px; }
+  .he-dialog footer > p { margin-right: auto; color: var(--color-text-secondary); font-size: 13px; }
+
+  @media (max-width: 800px) {
+    .he-menu { margin-inline: 12px; }
+    .he-menu-item { min-height: 44px; }
+  }
+}

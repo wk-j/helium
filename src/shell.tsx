@@ -1,0 +1,117 @@
+"use client";
+import type { ReactNode } from "react";
+import { moveWithArrows } from "./arrows.ts";
+import { Link } from "./link.tsx";
+import { useCurrentInView } from "./row.tsx";
+import type { Tone } from "./tone.ts";
+
+interface ShellProps {
+  brand: ReactNode;
+  /** Beside the brand, such as LiveStatus. */
+  status?: ReactNode;
+  /** The name of what is open. A page without one says its name on the sheet, with PageHead. */
+  title?: ReactNode;
+  /** The title is a sentence, so it may take two lines. */
+  long?: boolean;
+  /** Above the title on a phone, where the sidebar is not there: leads to what the page belongs to. */
+  up?: ReactNode;
+  search?: ReactNode;
+  /** At the right end of the bar, such as LookMenu. */
+  tools?: ReactNode;
+  views?: ReactNode;
+  /** What can be done with what is open, at the right of the views. */
+  actions?: ReactNode;
+  /** A Sidebar. */
+  sidebar?: ReactNode;
+  /** On a phone the sidebar is below the page instead of gone. For a page about all that is in it. */
+  sidebarBelow?: boolean;
+  /** The next page takes long to load. */
+  busy?: boolean;
+  children: ReactNode;
+}
+
+/** What stays while pages change: the bar at the top, the list at the side, and the sheet with the page. */
+export const Shell = ({ brand, status, title, long, up, search, tools, views, actions, sidebar, sidebarBelow, busy, children }: ShellProps) => (
+  <div className="he-app" data-sidebar={sidebar ? (sidebarBelow ? "below" : "beside") : undefined} data-views={views || actions ? "" : undefined} aria-busy={busy || undefined}>
+    <header className="he-top">
+      <div className="he-places">
+        {brand}
+        {status}
+      </div>
+      <div className="he-bar">
+        {up && <div className="he-up">{up}</div>}
+        {title && (
+          <h1 className="he-title" data-long={long || undefined} title={typeof title === "string" ? title : undefined}>
+            {title}
+          </h1>
+        )}
+        {search}
+        {tools && <div className="he-tools">{tools}</div>}
+      </div>
+      {(views || actions) && (
+        <div className="he-view-row">
+          {views}
+          {actions && <div className="he-view-actions">{actions}</div>}
+        </div>
+      )}
+    </header>
+    <div className="he-layout">
+      {sidebar}
+      <main className="he-sheet">{children}</main>
+    </div>
+  </div>
+);
+
+/** The name of the app, and its sign. */
+export const Brand = ({ to, name, icon }: { to: string; name: string; icon?: ReactNode }) => (
+  <Link to={to} className="he-brand">
+    {icon}
+    {name}
+  </Link>
+);
+
+interface LiveStatusProps {
+  state: "live" | "paused" | "connecting" | "offline";
+  children: ReactNode;
+  onClick?: () => void;
+  to?: string;
+  title?: string;
+}
+
+/** Whether the page is told of what changes. It can be a button that stops the page, or lead to a page of what happens now. */
+export function LiveStatus({ state, children, onClick, to, title }: LiveStatusProps) {
+  const common = { className: "he-live", "data-state": state, title, children: <span role="status">{children}</span> };
+  if (to !== undefined) return <Link to={to} {...common} />;
+  return onClick ? <button type="button" {...common} onClick={onClick} /> : <span {...common} />;
+}
+
+/** The ways to look at what is open. */
+export const Views = ({ label, children }: { label: string; children: ReactNode }) => (
+  <nav className="he-views" aria-label={label}>
+    {children}
+  </nav>
+);
+
+/** One of Views. Its note is a count, or how things are there in a word. */
+export const View = ({ to, current, note, tone, children }: { to: string; current?: boolean; note?: ReactNode; tone?: Tone; children: ReactNode }) => (
+  <Link to={to} aria-current={current ? "page" : undefined}>
+    {children}
+    {note !== undefined && (
+      <span className="he-view-note" data-tone={tone}>
+        {note}
+      </span>
+    )}
+  </Link>
+);
+
+/** What the open page is one of, such as the runs of a project. Put Row in it; the chosen one runs into the sheet. */
+export function Sidebar({ label, title, to, children }: { label: string; title?: ReactNode; to?: string; children: ReactNode }) {
+  const list = useCurrentInView<HTMLElement>();
+  const name = title && (to === undefined ? <h2>{title}</h2> : <h2><Link to={to}>{title}</Link></h2>);
+  return (
+    <nav ref={list} className="he-sidebar" aria-label={label} onKeyDown={(event) => moveWithArrows(event, ".he-row")}>
+      {name}
+      <ul>{children}</ul>
+    </nav>
+  );
+}

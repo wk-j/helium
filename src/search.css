@@ -1,0 +1,16 @@
+@layer helium.components {
+  .he-search-box { position: relative; min-width: 120px; }
+  .he-search-results { --he-ground: var(--he-opened); position: absolute; z-index: 1; top: calc(100% + 8px); right: 0; width: min(580px, calc(100vw - 48px)); max-height: calc(100vh - 80px); padding: 4px 10px 14px; overflow-y: auto; border-radius: 20px; outline: 0; background: var(--he-ground); box-shadow: 0 6px 28px var(--color-shadow-lift); }
+  .he-search-results h2 { display: flex; justify-content: space-between; padding: 14px 12px 4px; font-size: 13.5px; }
+  .he-search-results h2 > span { color: var(--color-text-secondary); font-weight: 400; }
+  .he-search-results p { padding: 14px 12px 4px; color: var(--color-text-secondary); }
+  .he-hit { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 14px; padding: 7px 12px; border-radius: 14px; color: inherit; font-size: 14.5px; }
+  .he-hit[data-face] { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .he-hit > .he-face { grid-row: span 2; }
+  .he-hit:is(:hover, :focus-visible) { --he-ground: var(--he-hover); background: var(--he-ground); }
+  .he-hit:focus-visible { outline-offset: -2px; }
+  .he-hit > .he-row-side { grid-row: 1; }
+  .he-hit > .he-row-sub { grid-row: 2; font-size: 13px; }
+  .he-hit[data-face] > .he-row-sub { grid-column: 2; }
+  .he-marked { background: none; color: var(--color-status-running-text); font-weight: 700; }
+}

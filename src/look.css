@@ -1,0 +1,11 @@
+@layer helium.components {
+  .he-look { display: grid; gap: 10px; text-transform: capitalize; }
+  .he-look-theme { position: relative; display: flex; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .he-look-theme > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+  .he-look-theme:hover { background: var(--he-hover); }
+  .he-look-theme:has(:checked) { background: var(--color-status-running-bg); color: var(--color-status-running-text); }
+  .he-look-theme:has(:focus-visible) { outline: 2px solid var(--he-accent); }
+  /* The desk, what was opened on it, and the colour of what is chosen. */
+  .he-swatch { display: grid; flex: none; place-items: center end; width: 40px; height: 24px; padding-right: 6px; border-radius: 8px; background: linear-gradient(90deg, var(--he-desk) 45%, var(--he-opened) 45%); box-shadow: 0 0 0 1px var(--color-border-default); }
+  .he-swatch::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--he-accent); }
+}

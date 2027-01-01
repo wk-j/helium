@@ -1,0 +1,56 @@
+@layer helium.components {
+  .he-field { min-width: 0; }
+  .he-field-name > label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; line-height: 20px; }
+  .he-field-about { margin-top: 5px; color: var(--color-text-secondary); font-size: 13px; line-height: 18px; }
+  .he-field-about[data-error] { color: var(--color-status-fail-text); }
+  .he-field[data-beside] { display: grid; grid-template-columns: minmax(140px, 256px) minmax(0, 660px); }
+  .he-field[data-beside] > .he-field-name { padding: 8px 16px 0 0; }
+  .he-field[data-beside] > .he-field-name > label { margin: 0; font-size: 16px; line-height: 24px; }
+  .he-field[data-beside] > .he-field-name > small { display: block; color: var(--color-text-secondary); font-size: 13.5px; line-height: 18px; }
+  .he-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--he-least, 100%)), 1fr)); gap: 16px 14px; }
+  .he-fields[data-columns="2"] { --he-least: max(220px, calc(50% - 7px)); }
+  .he-fields[data-columns="3"] { --he-least: max(150px, calc(33.3% - 10px)); }
+  .he-fields:has(> [data-beside]) { gap: 26px; }
+
+  .he-input {
+    display: block;
+    width: 100%;
+    min-height: 36px;
+    padding: 7px 14px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--he-control);
+    color: var(--color-text-primary);
+    font: 14px/22px var(--he-sans);
+  }
+  .he-input[data-large] { min-height: 42px; padding: 10px 18px; font-size: 15px; }
+  .he-input:hover:enabled { background: var(--he-hover); }
+  .he-input:focus { outline: 2px solid var(--he-accent); outline-offset: 0; }
+  .he-input::placeholder, .he-search > input::placeholder { color: var(--color-text-secondary); opacity: 1; }
+  .he-input[aria-invalid="true"] { outline: 2px solid var(--color-status-fail-line); outline-offset: 0; }
+  .he-input:disabled { opacity: 0.55; }
+  textarea.he-input { min-height: calc(3lh + 14px); max-height: 60vh; resize: none; field-sizing: content; }
+  textarea.he-input[data-code] { font: 13.5px/20px var(--he-mono); }
+
+  .he-select { position: relative; display: block; }
+  .he-select > select { appearance: none; padding-right: 36px; text-overflow: ellipsis; cursor: pointer; }
+  .he-select > .he-icon { position: absolute; top: calc(50% - 7px); right: 13px; color: var(--color-text-secondary); rotate: 90deg; pointer-events: none; }
+
+  .he-checkbox { display: flex; align-items: flex-start; gap: 10px; width: fit-content; line-height: 20px; cursor: pointer; }
+  .he-checkbox > input { appearance: none; display: grid; flex: none; place-items: center; width: 20px; height: 20px; margin: 0; border: 1.7px solid var(--color-text-secondary); border-radius: 6px; background: var(--he-control); cursor: inherit; }
+  .he-checkbox > input:checked { border-color: var(--he-accent); background: var(--he-accent); }
+  .he-checkbox > input:checked::after { content: ""; width: 10px; height: 5px; margin-top: -3px; border: solid var(--he-opened); border-width: 0 0 2.4px 2.4px; rotate: -45deg; }
+  .he-checkbox:has(:disabled) { opacity: 0.55; cursor: default; }
+
+  .he-search { display: flex; align-items: center; gap: 8px; min-width: 0; height: 30px; padding: 0 12px; border-radius: 15px; background: var(--he-control); color: var(--color-text-secondary); cursor: text; }
+  .he-search:hover { background: var(--he-hover); }
+  .he-search:focus-within { outline: 2px solid var(--he-accent); }
+  .he-search > input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--color-text-primary); font: 14px var(--he-sans); }
+
+  @media (max-width: 800px) {
+    .he-field[data-beside] { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .he-field[data-beside] > .he-field-name { padding-top: 0; }
+    .he-input, .he-search > input { font-size: 16px; } /* smaller, and a phone would zoom in */
+    .he-search { height: 40px; border-radius: 20px; }
+  }
+}

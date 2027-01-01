@@ -1,0 +1,138 @@
+/*
+ * The themes. Each colour has a value for light and one for dark. Argon applies when none was chosen; Paper is what the
+ * others do not set themselves. Text has a contrast of at least 4.5:1 on everything it lies on, 7:1 in Contrast; the tests
+ * measure it. data-theme and data-mode may stand on any element, and apply to what is in it.
+ */
+@layer helium.base {
+  :root,
+  [data-theme] {
+    --color-bg-canvas: light-dark(#e8e3d9, #191816);
+    --color-bg-neutral: light-dark(#eceef2, #33302b);
+    --color-bg-surface: light-dark(#fffdf9, #292723);
+    --color-bg-surface-low: light-dark(#f5f1e9, #23211e);
+    --color-bg-well: light-dark(#f1ede4, #1c1a17);
+    --color-border-default: light-dark(#d2cabb, #3a3630);
+    --color-shadow-lift: light-dark(rgba(70,52,28,.18), rgba(0,0,0,.5));
+    --color-status-blocked-bg: light-dark(#fbf3d5, #352c10);
+    --color-status-blocked-line: light-dark(#94700c, #e3bd4a);
+    --color-status-blocked-text: light-dark(#725a16, #e3bd4a);
+    --color-status-fail-bg: light-dark(#fde8ea, #3a161b);
+    --color-status-fail-line: light-dark(#c62f3b, #ff6b78);
+    --color-status-fail-text: light-dark(#962c38, #ff6b78);
+    --color-status-pass-bg: light-dark(#e3f5eb, #12301f);
+    --color-status-pass-line: light-dark(#1a7f4b, #4cc38a);
+    --color-status-pass-text: light-dark(#1b6543, #4cc38a);
+    --color-status-quiet-bg: light-dark(#fdeedd, #3a2312);
+    --color-status-quiet-line: light-dark(#b4541a, #ff9d5c);
+    --color-status-quiet-text: light-dark(#894620, #ff9d5c);
+    --color-status-running-bg: light-dark(#e8f0fd, #1e2838);
+    --color-status-running-line: light-dark(#2f6fde, #6ea0ff);
+    --color-status-running-text: light-dark(#2a5aad, #6ea0ff);
+    --color-text-primary: light-dark(#1c2330, #ebe6dc);
+    --color-text-secondary: light-dark(#5d6676, #b5ad9f);
+  }
+
+  :root:not([data-theme]),
+  [data-theme="argon"] {
+    --color-bg-canvas: light-dark(#e5e1f0, #0d0b14);
+    --color-bg-neutral: light-dark(#e8e3f5, #2d2740);
+    --color-bg-surface: light-dark(#ffffff, #211c2e);
+    --color-bg-surface-low: light-dark(#f5f3fb, #16131f);
+    --color-bg-well: light-dark(#eeeaf8, #100d18);
+    --color-border-default: light-dark(#d0c9e2, #3a334b);
+    --color-shadow-lift: light-dark(rgba(44,30,92,.17), rgba(0,0,0,.55));
+    --color-status-blocked-bg: light-dark(#faf1d4, #332a12);
+    --color-status-blocked-line: light-dark(#8f6c0b, #e6c35a);
+    --color-status-blocked-text: light-dark(#6f5712, #e6c35a);
+    --color-status-fail-bg: light-dark(#fde4e8, #3a1a26);
+    --color-status-fail-line: light-dark(#cf3450, #ff7d7d);
+    --color-status-fail-text: light-dark(#a62640, #ff8f8f);
+    --color-status-pass-bg: light-dark(#dcf4ea, #14302a);
+    --color-status-pass-line: light-dark(#12875f, #5fd3a8);
+    --color-status-pass-text: light-dark(#0f6a4b, #5fd3a8);
+    --color-status-quiet-bg: light-dark(#fdeed8, #382815);
+    --color-status-quiet-line: light-dark(#c4720c, #ffb861);
+    --color-status-quiet-text: light-dark(#8a5007, #ffb861);
+    --color-status-running-bg: light-dark(#e6e0fd, #2b2349);
+    --color-status-running-line: light-dark(#6a50e0, #a996ff);
+    --color-status-running-text: light-dark(#5a40d2, #b7a7ff);
+    --color-text-primary: light-dark(#1b1628, #f1edf9);
+    --color-text-secondary: light-dark(#5d5571, #aea6c2);
+  }
+
+  [data-theme="slate"] {
+    --color-bg-canvas: light-dark(#dee4ec, #14191e);
+    --color-bg-neutral: light-dark(#e2e8f0, #2e3339);
+    --color-bg-surface: light-dark(#fdfdfe, #23282e);
+    --color-bg-surface-low: light-dark(#ecf2fa, #1d2228);
+    --color-bg-well: light-dark(#e8eef6, #161b20);
+    --color-border-default: light-dark(#c5ccd4, #32373d);
+    --color-shadow-lift: light-dark(rgba(32,47,66,.18), rgba(0,0,0,.5));
+    --color-status-running-line: light-dark(#2870de, #67a2fe);
+    --color-status-running-text: light-dark(#255bad, #67a2fe);
+    --color-text-primary: light-dark(#1c242d, #e0e7f0);
+    --color-text-secondary: light-dark(#5e6672, #a5afbb);
+  }
+
+  [data-theme="moss"] {
+    --color-bg-canvas: light-dark(#dee6dc, #141a13);
+    --color-bg-neutral: light-dark(#e2eae0, #2e352d);
+    --color-bg-surface: light-dark(#fafff9, #232922);
+    --color-bg-surface-low: light-dark(#ecf4ea, #1d231c);
+    --color-bg-well: light-dark(#e8f0e6, #161c15);
+    --color-border-default: light-dark(#c6cec4, #323931);
+    --color-shadow-lift: light-dark(rgba(35,51,31,.18), rgba(0,0,0,.5));
+    --color-status-running-bg: light-dark(#e5f2f6, #192b2f);
+    --color-status-running-line: light-dark(#058399, #36b4ce);
+    --color-status-running-text: light-dark(#006a7c, #36b4ce);
+    --color-text-primary: light-dark(#1c261a, #e1e9df);
+    --color-text-secondary: light-dark(#5e695c, #a7b2a5);
+  }
+
+  [data-theme="plum"] {
+    --color-bg-canvas: light-dark(#e9e0ea, #1c161c);
+    --color-bg-neutral: light-dark(#ede4ed, #373037);
+    --color-bg-surface: light-dark(#fffcff, #2b252c);
+    --color-bg-surface-low: light-dark(#f7eef8, #251f26);
+    --color-bg-well: light-dark(#f3eaf3, #1e181e);
+    --color-border-default: light-dark(#d1c8d1, #3b343b);
+    --color-shadow-lift: light-dark(rgba(56,39,57,.18), rgba(0,0,0,.5));
+    --color-status-running-bg: light-dark(#f1edfb, #2a2436);
+    --color-status-running-line: light-dark(#8854ce, #b18bf1);
+    --color-status-running-text: light-dark(#6b46a1, #b18bf1);
+    --color-text-primary: light-dark(#291f2a, #ece3ed);
+    --color-text-secondary: light-dark(#6d616e, #b5aab6);
+  }
+
+  [data-theme="contrast"] {
+    --color-bg-canvas: light-dark(#e2e2e2, #000000);
+    --color-bg-neutral: light-dark(#e0e4ec, #282828);
+    --color-bg-surface: light-dark(#ffffff, #1d1d1d);
+    --color-bg-surface-low: light-dark(#f3f3f3, #101010);
+    --color-bg-well: light-dark(#ececec, #060606);
+    --color-border-default: light-dark(#8a8a8a, #7a7a7a);
+    --color-shadow-lift: light-dark(rgba(0,0,0,.3), rgba(0,0,0,.8));
+    --color-status-blocked-bg: light-dark(#fbf3d5, #332903);
+    --color-status-blocked-line: light-dark(#7a5b06, #f5d469);
+    --color-status-blocked-text: light-dark(#54400a, #f5d469);
+    --color-status-fail-bg: light-dark(#fde8ea, #43090f);
+    --color-status-fail-line: light-dark(#b3142a, #ff7a86);
+    --color-status-fail-text: light-dark(#84101f, #ff9aa3);
+    --color-status-pass-bg: light-dark(#e3f5eb, #06301b);
+    --color-status-pass-line: light-dark(#0f6b3c, #6ee7ab);
+    --color-status-pass-text: light-dark(#0a4a2a, #6ee7ab);
+    --color-status-quiet-bg: light-dark(#fdeedd, #3a1d08);
+    --color-status-quiet-line: light-dark(#9a4210, #ffb98a);
+    --color-status-quiet-text: light-dark(#6a2f0c, #ffb98a);
+    --color-status-running-bg: light-dark(#dbe7ff, #12264d);
+    --color-status-running-line: light-dark(#0b4fd0, #8fb8ff);
+    --color-status-running-text: light-dark(#083a9c, #a9c8ff);
+    --color-text-primary: light-dark(#000000, #ffffff);
+    --color-text-secondary: light-dark(#383838, #cfcfcf);
+  }
+
+  /* Light or dark: as the system says, unless chosen. */
+  :root { color-scheme: light dark; }
+  [data-mode="light"] { color-scheme: light; }
+  [data-mode="dark"] { color-scheme: dark; }
+}

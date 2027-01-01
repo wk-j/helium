@@ -1,0 +1,5 @@
+/* Bai Jamjuree Taper and M PLUS Code Taper, with figures of equal width. Their licence is in fonts/LICENSE.txt. */
+@font-face { font-family: "Bai Jamjuree Taper"; src: url("./fonts/BaiJamjureeTaper-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Bai Jamjuree Taper"; src: url("./fonts/BaiJamjureeTaper-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "M PLUS Code Taper"; src: url("./fonts/MPLUSCodeTaper-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "M PLUS Code Taper"; src: url("./fonts/MPLUSCodeTaper-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }

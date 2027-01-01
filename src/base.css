@@ -1,0 +1,52 @@
+@layer helium.base {
+  :root, [data-theme] {
+    /* Three surfaces, each lighter than the one it lies on: the desk, a sheet, and what was opened on the sheet. A well is set into any of them. */
+    --he-desk: var(--color-bg-canvas);
+    --he-sheet: var(--color-bg-surface-low);
+    --he-opened: var(--color-bg-surface);
+    --he-well: var(--color-bg-well);
+    --he-hover: var(--color-bg-neutral);
+    --he-accent: var(--color-status-running-line);
+    --he-press-bg: light-dark(var(--color-status-running-text), color-mix(in oklab, var(--color-status-running-line) 60%, #14003a));
+    --he-press-hover: light-dark(var(--color-status-running-line), color-mix(in oklab, var(--color-status-running-line) 74%, #14003a));
+    /* Each surface sets these two: its own colour, which is cut out around what lies on it, and that of what can be pressed or typed in on it. */
+    --he-ground: var(--he-desk);
+    --he-control: var(--he-sheet);
+  }
+  :root {
+    --he-sans: "Bai Jamjuree Taper", system-ui, "Noto Sans Thai", sans-serif;
+    --he-mono: "M PLUS Code Taper", ui-monospace, Menlo, Consolas, "Noto Sans Thai", monospace;
+    --he-curve: 14px;
+    --he-press: 82px; /* the main button of a page */
+    --he-top: 0px; /* how much of the window stays covered when a page scrolls; Shell sets it */
+  }
+  * { box-sizing: border-box; }
+  html { scrollbar-gutter: stable; }
+  body {
+    margin: 0;
+    background: var(--he-desk);
+    color: var(--color-text-primary);
+    font: 14px/1.5 var(--he-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, pre, figure { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  code, pre { font-family: var(--he-mono); font-size: 13.5px; }
+  a { color: var(--color-status-running-text); text-decoration: none; text-underline-offset: 2px; }
+  a:not([class]):hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--he-accent); outline-offset: 2px; }
+
+  /* What became of something. Whatever is in it can use the colours, too. */
+  [data-tone="pass"] { --he-text: var(--color-status-pass-text); --he-bg: var(--color-status-pass-bg); --he-line: var(--color-status-pass-line); }
+  [data-tone="fail"] { --he-text: var(--color-status-fail-text); --he-bg: var(--color-status-fail-bg); --he-line: var(--color-status-fail-line); }
+  [data-tone="blocked"] { --he-text: var(--color-status-blocked-text); --he-bg: var(--color-status-blocked-bg); --he-line: var(--color-status-blocked-line); }
+  [data-tone="quiet"] { --he-text: var(--color-status-quiet-text); --he-bg: var(--color-status-quiet-bg); --he-line: var(--color-status-quiet-line); }
+  [data-tone="running"] { --he-text: var(--color-status-running-text); --he-bg: var(--color-status-running-bg); --he-line: var(--color-status-running-line); }
+  [data-tone="soft"] { --he-text: var(--color-text-secondary); --he-bg: var(--color-bg-neutral); --he-line: var(--color-text-secondary); }
+
+  .he-only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 800px) {
+    :root { --he-press: 66px; }
+  }
+}

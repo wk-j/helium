@@ -1,0 +1,123 @@
+@layer helium.shell {
+  .he-app { --he-bar: 60px; --he-top: var(--he-bar); min-height: 100vh; }
+  .he-app[data-views] { --he-top: 118px; }
+  /*
+   * The top is the top of the page's sheet, and stays when the rest scrolls. .he-sheet is the rest of it. Each goes 24px
+   * behind the other, so that the shadow at their sides has no gap where they meet.
+   */
+  .he-top { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; height: var(--he-top); padding: 8px 44px 0 40px; background: var(--he-desk); }
+  .he-app[data-views] .he-top { grid-template-rows: calc(var(--he-bar) - 8px) auto; }
+  .he-top::before { content: ""; position: absolute; z-index: -1; inset: 8px 20px -24px 16px; border-radius: 24px 24px 0 0; background: var(--he-sheet); box-shadow: 0 3px 14px var(--color-shadow-lift); clip-path: inset(-16px -16px 24px); }
+  .he-places { --he-ground: var(--he-sheet); display: flex; align-items: center; justify-self: start; gap: 10px; }
+  .he-brand { display: flex; align-items: center; gap: 8px; color: var(--color-text-primary); font-weight: 700; }
+  .he-live { display: flex; align-items: center; gap: 7px; padding: 5px 11px; border: 0; border-radius: 14px; background: none; color: var(--color-text-primary); font: 700 13px/18px var(--he-sans); white-space: nowrap; }
+  .he-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-status-pass-line); }
+  :is(a, button).he-live { cursor: pointer; }
+  :is(a, button).he-live:hover { background: var(--he-hover); }
+  .he-live[data-state="connecting"]::before { background: var(--color-border-default); }
+  .he-live:is([data-state="paused"], [data-state="offline"]) { color: var(--color-status-quiet-text); }
+  .he-live:is([data-state="paused"], [data-state="offline"])::before { background: var(--color-status-quiet-line); }
+  .he-live[aria-current] { background: var(--color-status-running-bg); color: var(--color-status-running-text); }
+
+  .he-bar, .he-view-row { --he-ground: var(--he-sheet); --he-control: var(--he-opened); }
+  .he-bar { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; }
+  .he-up { display: none; }
+  .he-title { flex: 1 1 0; min-width: 0; padding-left: 32px; overflow: hidden; font-size: 28px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+  .he-title[data-long] { display: -webkit-box; position: relative; top: 4px; padding-top: 4px; clip-path: inset(0 0 2px); font-size: 20px; line-height: 26px; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .he-bar > :is(.he-search, .he-search-box) { flex: 0 1 300px; margin-left: auto; }
+  .he-tools { display: flex; flex: none; align-items: center; gap: 4px; margin-right: -7px; }
+  .he-view-row { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; }
+  .he-view-actions { display: flex; flex: none; align-items: center; gap: 8px; margin-left: auto; }
+  .he-views { display: flex; align-items: baseline; min-width: 0; overflow-x: auto; scrollbar-width: none; font-size: 14.5px; white-space: nowrap; }
+  .he-views > a { padding: 6px 0 5px; border-bottom: 3px solid transparent; border-radius: 1px; color: var(--color-text-secondary); }
+  .he-views > a:not(:first-child) { margin-left: 26px; }
+  .he-views > a:hover { color: var(--color-text-primary); }
+  .he-views > a[aria-current] { border-color: var(--he-accent); color: var(--color-text-primary); font-weight: 700; scroll-initial-target: nearest; }
+  .he-views > a:focus-visible { outline-offset: -2px; }
+  .he-view-note { margin-left: 7px; color: var(--he-text, var(--color-text-secondary)); font-size: 13px; font-weight: 400; }
+  .he-view-note[data-tone]:not([data-tone="soft"]) { font-weight: 700; }
+
+  .he-layout { padding: 0 20px 24px 16px; }
+  .he-sheet {
+    --he-pad-top: 40px;
+    --he-pad-right: 24px;
+    --he-pad-bottom: 24px;
+    --he-pad-left: 24px;
+    --he-ground: var(--he-sheet);
+    --he-control: var(--he-opened);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: calc(100vh - var(--he-top));
+    margin-top: -24px;
+    padding: var(--he-pad-top) var(--he-pad-right) var(--he-pad-bottom) var(--he-pad-left);
+    border-radius: 24px;
+    background: var(--he-ground);
+    box-shadow: 0 3px 14px var(--color-shadow-lift);
+  }
+  .he-app[aria-busy] .he-sheet { opacity: 0.6; transition: opacity 0.2s 0.3s; }
+
+  .he-sidebar { --he-into: var(--he-sheet); --he-ground: var(--he-desk); min-width: 0; padding-block: 18px 32px; }
+  .he-sidebar > h2 { padding: 6px 20px 12px 16px; overflow: hidden; font-size: 21px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+  .he-sidebar > h2 > a { color: inherit; }
+  /* Two lines that divide their width each in its own way. */
+  .he-sidebar .he-row { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px; min-height: 68px; padding: 10px 24px 10px 16px; }
+  .he-sidebar .he-row[data-short] { min-height: 40px; padding-block: 7px; }
+  .he-sidebar .he-row-name { flex: 1 0 100%; font-size: 15px; }
+  .he-sidebar .he-row[data-short] > .he-row-name { flex: 1 1 0; font-size: 14.5px; }
+  .he-sidebar .he-row-sub { flex: 1 1 0; min-width: 0; }
+  .he-sidebar .he-faces { --he-rim: 2px; }
+
+  @media (min-width: 801px) {
+    /* The list lies on the desk beside the sheet, so that the chosen row can run into it. The brand is above it. */
+    .he-app[data-sidebar] .he-top { grid-template-columns: 240px minmax(0, 1fr); padding-left: 32px; }
+    .he-app[data-sidebar] .he-top::before { left: 272px; }
+    .he-app[data-sidebar] .he-places { --he-ground: var(--he-desk); }
+    .he-app[data-sidebar] .he-view-row { grid-column: 2; padding-left: 32px; }
+    .he-app[data-sidebar] .he-layout { display: grid; grid-template-columns: 256px minmax(0, 1fr); align-items: start; }
+    .he-app[data-sidebar] .he-sheet { --he-pad-left: 32px; }
+    .he-sidebar {
+      --he-join: "";
+      --he-corners: 14px 0 0 14px;
+      position: sticky;
+      top: var(--he-bar);
+      z-index: 6;
+      max-height: calc(100vh - var(--he-bar) - 24px);
+      margin: calc(var(--he-bar) - var(--he-top)) -1px 0 0;
+      overflow-y: auto;
+      scrollbar-width: none; /* a bar would part the open row from its sheet; the fade shows there is more */
+      mask-image: linear-gradient(transparent, #000 12px calc(100% - 32px), transparent);
+    }
+  }
+  @media (max-width: 1100px) {
+    .he-title { font-size: 24px; }
+    .he-title[data-long] { font-size: 18px; line-height: 27px; }
+  }
+  @media (max-width: 800px) {
+    .he-app, .he-app[data-views] { --he-top: 0px; }
+    .he-top, .he-app[data-views] .he-top { position: relative; display: flex; flex-wrap: wrap; gap: 8px 12px; height: auto; padding: 16px 28px 4px; }
+    .he-top::before { inset-inline: 12px; }
+    .he-bar, .he-view-row { display: contents; }
+    .he-places { margin-right: auto; }
+    /* Ends the first line, however short the title is. */
+    .he-top::after { content: ""; order: 3; flex: 1 0 100%; margin-top: -8px; }
+    .he-bar > :is(.he-search, .he-search-box) { order: 3; flex: 1 0 100%; }
+    .he-up { display: block; order: 4; flex: 1 0 100%; margin-bottom: -8px; }
+    /* The title and what one can do share a line, the views have one of their own. */
+    .he-title { order: 4; flex: 1 1 60%; padding: 0; }
+    .he-view-actions { order: 4; }
+    .he-views { order: 5; flex: 1 0 100%; margin-inline: -4px; padding-inline: 4px; }
+    .he-views > a { padding-block: 9px 7px; }
+    .he-layout { display: flex; flex-direction: column; padding: 0 12px 16px; }
+    .he-sheet { --he-pad-top: 34px; --he-pad-right: 16px; --he-pad-bottom: 20px; --he-pad-left: 16px; min-height: 0; }
+    .he-sidebar { order: 2; }
+    .he-app[data-sidebar="beside"] .he-sidebar { display: none; }
+    .he-sidebar > h2 { padding-top: 12px; }
+    /* What a search found takes the place of the page. */
+    .he-search-results { position: static; width: auto; max-height: none; margin: 4px -12px 0; padding-inline: 0; background: none; box-shadow: none; }
+    .he-app:has(.he-search-results) :is(.he-title, .he-up, .he-views, .he-view-actions, .he-layout) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .he-app[aria-busy] .he-sheet { transition: none; }
+  }
+}

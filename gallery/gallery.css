@@ -1,0 +1,60 @@
+/* Only what places the demos. What they look like is all in ../src. */
+.demos { display: grid; gap: 44px; margin-top: 26px; }
+.demo { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 14px 32px; }
+.demo[data-wide] { grid-template-columns: minmax(0, 1fr); }
+.demo > header { max-width: 640px; }
+.demo > header > h3 { font-size: 16px; line-height: 24px; }
+.demo > header > p { margin-top: 3px; color: var(--color-text-secondary); font-size: 13.5px; }
+.demo-shown { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+.demo-shown > .he-search, .demo-shown > .he-search-box { max-width: 300px; }
+.demo-shown > .he-search-box > .he-search-results { right: auto; left: 0; }
+.demo-shown > .he-button { width: fit-content; }
+.demo-shown > .he-list-and-page { border-radius: 24px; }
+.demo-code { margin-top: 12px; }
+.demo-stack { display: grid; gap: 14px; }
+.demo-wide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; }
+.demo-wide > * { margin: 0; flex-direction: row; text-align: left; }
+.demo-gap { width: 20px; }
+.demo-row { display: flex; align-items: center; gap: 32px; }
+.demo-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 14px; }
+.demo-icons > li { display: flex; align-items: center; gap: 10px; }
+.demo-icons code { color: var(--color-text-secondary); font-size: 12.5px; }
+.demo-faces { display: flex; flex-wrap: wrap; gap: 20px 26px; }
+.demo-faces figure { display: grid; justify-items: center; gap: 9px; }
+.demo-faces figcaption { color: var(--color-text-secondary); font-size: 12.5px; }
+.demo-changes { display: grid; justify-content: start; gap: 8px; }
+.demo-threads { position: relative; display: grid; align-items: end; justify-content: end; width: 320px; max-width: 100%; height: 250px; }
+
+.rules { display: grid; gap: 12px; max-width: 640px; color: var(--color-text-secondary); }
+.rules strong { color: var(--color-text-primary); }
+.levels, .levels div { padding: 10px 16px 16px; border-radius: 22px; color: var(--color-text-secondary); font-size: 12.5px; }
+.levels { max-width: 560px; background: var(--he-desk); box-shadow: inset 0 0 0 1px var(--color-border-default); }
+.levels > div { margin-top: 8px; background: var(--he-sheet); }
+.levels > div > div { margin-top: 8px; background: var(--he-opened); }
+.levels > div > div > div { margin-top: 8px; border-radius: 14px; background: var(--he-well); }
+.outcomes { display: grid; gap: 10px; }
+.outcomes > li { display: grid; grid-template-columns: 96px 60px 70px minmax(0, 1fr); align-items: center; gap: 14px; }
+.outcomes i { height: 4px; border-radius: 2px; background: var(--he-line); }
+.outcomes span:last-child { color: var(--color-text-secondary); }
+.outcomes .he-pill { justify-self: start; }
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.theme { padding: 10px 14px 14px; border-radius: 20px; background: var(--he-desk); color: var(--color-text-secondary); font-size: 12.5px; text-transform: capitalize; }
+.theme > div { --he-ground: var(--he-sheet); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; margin-top: 8px; padding: 14px; border-radius: 16px; background: var(--he-sheet); text-transform: none; }
+.theme strong { color: var(--color-status-fail-text); }
+.theme > div > div { display: flex; grid-column: 1 / -1; justify-content: space-between; padding: 8px 12px; border-radius: 12px; background: var(--he-opened); color: var(--color-text-primary); }
+
+/* The example app */
+.example-none { padding: 20px 14px; color: var(--color-text-secondary); }
+.proofs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.proofs h2 { font-size: 16px; line-height: 24px; }
+.proofs ul { display: grid; gap: 4px; margin-top: 10px; }
+.proofs li { display: flex; align-items: center; gap: 9px; }
+.proofs .he-said, .proofs svg { display: block; }
+.proofs .he-well { margin-top: 12px; }
+.trends { display: grid; gap: 26px; margin-top: 18px; }
+
+@media (max-width: 800px) {
+  .demo { grid-template-columns: minmax(0, 1fr); }
+  .outcomes > li { grid-template-columns: 96px 40px 1fr; }
+  .outcomes span:last-child { grid-column: 1 / -1; margin-top: -8px; }
+}

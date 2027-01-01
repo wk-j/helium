@@ -1,0 +1,24 @@
+@layer helium.components {
+  .he-creatures { position: absolute; }
+  .he-face { display: block; flex: none; overflow: visible; }
+  .he-face[data-coat="0"] { --ground: #4a5fe0; --hi: #7f90ff; --lo: #2f3fb0; }
+  .he-face[data-coat="1"] { --ground: #8b45d6; --hi: #c08bff; --lo: #6328a8; }
+  .he-face[data-coat="2"] { --ground: #1f7fd6; --hi: #6cb8ff; --lo: #115a9f; }
+  .he-face[data-coat="3"] { --ground: #0f8f8a; --hi: #4fd0c6; --lo: #0a6864; }
+  .he-face[data-coat="4"] { --ground: #c94b92; --hi: #ff9ccb; --lo: #962f6a; }
+  .he-face[data-coat="5"] { --ground: #5a7396; --hi: #a3b9d6; --lo: #3f546f; }
+  .he-face[data-coat="6"] { --ground: #4b5f8c; --hi: #a9bbe8; --lo: #1d2946; }
+  .he-face[data-coat="7"] { --ground: #6d4a7e; --hi: #b58fc9; --lo: #472c55; }
+  /* What a face lies on is cut out around it where --he-rim says how wide. Neither this nor the ring is a shadow with a round border: Safari would cut off what is above a face that sleeps. */
+  .he-face-rim { fill: none; stroke: var(--he-ground); stroke-width: var(--he-rim, 0); vector-effect: non-scaling-stroke; }
+  .he-face[data-ringed] > .he-face-rim { fill: var(--he-ground); stroke: var(--he-line); stroke-width: 2.5px; }
+  .he-face[data-ringed][data-tone="running"] > .he-face-rim { animation: he-waiting 1.6s ease-in-out infinite; }
+  @keyframes he-waiting { 50% { stroke: var(--he-bg); stroke-width: 7px; } }
+  .he-face-zzz { fill: none; stroke: var(--color-status-quiet-line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .he-faces { --he-rim: 4px; display: inline-flex; flex: none; align-items: center; }
+  .he-faces > .he-face + .he-face { margin-left: -5px; }
+  .he-faces > small { margin-left: 8px; color: var(--color-text-secondary); font-size: 12.5px; }
+  @media (prefers-reduced-motion: reduce) {
+    .he-face[data-ringed][data-tone="running"] > .he-face-rim { animation: none; }
+  }
+}

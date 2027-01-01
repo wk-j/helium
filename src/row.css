@@ -1,0 +1,46 @@
+@layer helium.components {
+  /* A list that fades where it goes on. Whatever holds it gives it its height. */
+  .he-list {
+    min-height: 0;
+    padding-block: 6px 36px;
+    overflow-y: auto;
+    scroll-padding-block: 26px 40px; /* a row brought into view is clear of the fades */
+    scrollbar-width: none; /* a bar would part the chosen row from what it opened; the fades show there is more */
+    mask-image: linear-gradient(transparent, #000 6px calc(100% - 30px), transparent);
+  }
+  .he-group { display: flex; align-items: center; gap: 6px; padding: 16px 20px 6px 14px; color: var(--he-text, var(--color-text-secondary)); font-size: 12px; font-weight: 700; line-height: 18px; }
+  .he-group > span { margin-left: auto; overflow: hidden; color: var(--color-text-secondary); font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+
+  .he-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 0 12px; width: 100%; min-height: 46px; padding: 5px 20px 5px 14px; border: 0; font: 14px/20px var(--he-sans); text-align: left; cursor: pointer; }
+  .he-row[data-face] { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .he-row[data-short] { min-height: 32px; }
+  .he-row[data-face] > :first-child { grid-row: 1 / span 2; justify-self: center; }
+  .he-row-name, .he-row-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .he-row-name > .he-icon { margin-right: 4px; vertical-align: -2px; }
+  .he-row-sub { grid-row: 2; color: var(--color-text-secondary); font-size: 12px; line-height: 17px; }
+  .he-row[data-face] > .he-row-sub { grid-column: 2; }
+  .he-row-sub > code { font-size: inherit; }
+  .he-row-side { grid-row: 1 / span 2; grid-column: -2; color: var(--he-text); font-size: 12px; font-weight: 700; text-align: right; white-space: nowrap; }
+  .he-row-side[data-tone="soft"] { font-weight: 400; }
+  .he-row[data-short] > * { grid-row: 1 !important; }
+
+  /*
+   * What can be chosen, and what it opens. The chosen one has the colour of what lies beside it, reaches it, and curves into
+   * it above and below, so both are one shape. Where they are not side by side, it is a shape of its own. Whatever holds the
+   * list sets --he-into, the colour, and --he-join to "" where the two touch.
+   */
+  .he-joined { position: relative; isolation: isolate; border-radius: 14px; background: none; color: var(--color-text-primary); text-decoration: none; }
+  .he-joined:focus-visible { outline-offset: -2px; }
+  .he-joined:not([aria-current]):hover { --he-ground: var(--he-hover); }
+  .he-joined:not([aria-current]):hover::before { content: ""; position: absolute; z-index: -1; inset: 1px 12px 1px 0; border-radius: inherit; background: var(--he-hover); }
+  .he-joined[aria-current] { --he-ground: var(--he-into, var(--color-status-running-bg)); z-index: 1; border-radius: var(--he-corners, 14px); background: var(--he-ground); }
+  .he-joined[aria-current] > .he-row-name { font-weight: 700; }
+  .he-joined[aria-current]::before, .he-joined[aria-current]::after { content: var(--he-join, none); position: absolute; right: 0; width: var(--he-curve); height: var(--he-curve); }
+  .he-joined[aria-current]::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--he-curve) - 0.5px), var(--he-into) var(--he-curve)); }
+  .he-joined[aria-current]::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent calc(var(--he-curve) - 0.5px), var(--he-into) var(--he-curve)); }
+
+  @media (max-width: 800px) {
+    .he-row { min-height: 52px; }
+    .he-row[data-short] { min-height: 40px; }
+  }
+}

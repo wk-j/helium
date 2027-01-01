@@ -1,0 +1,45 @@
+@layer helium.components {
+  .he-card, .he-opened { --he-ground: var(--he-opened); --he-control: var(--he-well); }
+  .he-card { display: block; min-width: 0; padding: 16px 20px; border-radius: 20px; background: var(--he-ground); color: inherit; }
+  a.he-card:hover { --he-ground: var(--he-hover); }
+  .he-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  .he-cards[data-small] { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+  .he-cards > li { min-width: 0; }
+
+  .he-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto minmax(0, 1fr); gap: 0 14px; height: 100%; }
+  .he-summary > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .he-summary-name { font-size: 18px; font-weight: 700; line-height: 26px; }
+  .he-summary-state { align-self: center; color: var(--he-text); }
+  .he-summary-state[data-tone="soft"] { color: var(--color-text-primary); }
+  .he-summary-latest, .he-summary-sub, .he-summary-foot { grid-column: 1 / -1; }
+  .he-summary-latest { font-size: 13.5px; line-height: 21px; }
+  .he-summary-sub { color: var(--color-text-secondary); font-size: 13px; line-height: 20px; }
+  .he-summary-foot { display: flex; align-items: center; align-self: end; gap: 8px; min-height: 34px; margin-top: 18px; padding: 2px; overflow: visible; font-size: 13px; }
+  .he-cards[data-small] .he-summary-foot { min-height: 0; margin-top: 6px; }
+  .he-summary-note { margin-left: auto; overflow: hidden; color: var(--he-text); font-weight: 700; text-overflow: ellipsis; }
+  .he-summary-note[data-tone="soft"] { font-weight: 400; }
+
+  .he-well { --he-ground: var(--he-well); --he-control: var(--he-opened); position: relative; min-width: 0; padding: 12px 18px; border-radius: 16px; background: var(--he-ground); }
+  .he-well > h3 { margin-bottom: 4px; color: var(--color-text-secondary); font-size: 12px; font-weight: 400; }
+  .he-well pre { max-height: var(--he-tallest, 60vh); overflow: auto; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .he-well[data-tone]::before { content: ""; position: absolute; inset: 14px auto 14px -1.5px; width: 3px; border-radius: 2px; background: var(--he-line); }
+  .he-command { padding-right: 52px; }
+  .he-command > .he-icon-button { position: absolute; top: 9px; right: 12px; }
+
+  .he-block { --he-ground: var(--he-well); --he-control: var(--he-opened); min-width: 0; overflow: hidden; border-radius: 16px; background: var(--he-ground); }
+  .he-block > :is(.he-problem, .he-well) { border-radius: 0; }
+  .he-problem { padding: 8px 18px; border-radius: 14px; background: var(--he-bg); color: var(--color-text-primary); overflow-wrap: anywhere; }
+
+  .he-notice { display: grid; justify-items: start; gap: 12px; max-width: 640px; padding: 28px 24px; }
+  .he-notice > h2 { font-size: 20px; line-height: 1.35; }
+  .he-notice > p { color: var(--color-text-secondary); }
+  .he-loading { padding: 20px 24px; color: var(--color-text-secondary); animation: he-appear 0s 0.3s both; }
+  @keyframes he-appear { from { visibility: hidden; } }
+
+  .he-hand-over { display: flex; flex-direction: row-reverse; align-items: center; gap: 18px; width: fit-content; margin-left: auto; text-align: right; white-space: nowrap; }
+  @media (max-width: 800px) {
+    .he-summary-foot { margin-top: 6px; }
+    .he-hand-over { gap: 12px; }
+    .he-command > .he-icon-button { top: 5px; right: 9px; margin: 0; }
+  }
+}

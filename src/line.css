@@ -1,0 +1,53 @@
+@layer helium.components {
+  .he-threads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .he-thread { fill: none; stroke: var(--he-line); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .he-thread[data-dotted] { stroke-width: 3; stroke-dasharray: 0.1 8.5; }
+  .he-halo { fill: none; stroke: var(--he-ground); stroke-width: 10; }
+  .he-bead { fill: var(--he-line); stroke: var(--he-ground); stroke-width: 2.4; }
+  .he-coil { display: block; flex: none; }
+  .he-coil rect { fill: color-mix(in oklab, var(--he-accent) 24%, var(--he-ground)); }
+  .he-coil path { fill: none; stroke: var(--he-accent); stroke-width: 1.8; stroke-linecap: round; }
+
+  .he-steps > li { position: relative; min-width: 0; padding: 0 0 26px 30px; }
+  .he-steps > li::before { content: ""; position: absolute; top: 5px; left: 1.5px; width: 13px; height: 13px; border-radius: 50%; background: var(--he-line); }
+  .he-steps > li:not(:last-child)::after { content: ""; position: absolute; inset: 22px auto -1px 6px; width: 4px; border-radius: 2px; background: var(--he-line); }
+  .he-steps > li:last-child { padding-bottom: 0; }
+  .he-steps > li > :not(.he-step-line) { margin-top: 9px; }
+  .he-step-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; color: var(--color-text-secondary); font-size: 13.5px; }
+  .he-step-line > strong { color: var(--he-text); font-size: 15px; }
+  [data-tone="soft"] > .he-step-line > strong { color: var(--color-text-primary); }
+
+  /* The words of both sides have the same room, so that in a list the lines stand below each other. */
+  .he-change { display: inline-grid; grid-template-columns: 62px 58px 62px; align-items: center; gap: 7px; font-size: 13px; line-height: 16px; }
+  .he-change > strong { color: var(--he-text); white-space: nowrap; }
+  .he-change > strong:first-child { text-align: right; }
+  .he-change-line { display: flex; grid-column: 2; align-items: center; justify-content: space-between; height: 10px; background: linear-gradient(var(--he-line) 0 0) center / calc(100% - 8px) 4px no-repeat; }
+  .he-change-line > i { width: 10px; height: 10px; border-radius: 50%; background: var(--he-line); }
+  .he-change-line[data-part] { background: radial-gradient(circle, var(--he-line) 1.5px, transparent 2px) 0 50% / 8.5px 4px repeat-x content-box; }
+  .he-change-line[data-part="new"] { justify-content: flex-end; padding-right: 14px; }
+  .he-change-line[data-part="new"] > i { margin-right: -14px; }
+  .he-change-line[data-part="gone"] { padding-left: 14px; }
+  .he-change-line[data-part="gone"] > i { margin-left: -14px; }
+
+  .he-history { position: relative; display: inline-flex; width: fit-content; align-items: center; gap: 22px; }
+  .he-history::before { content: ""; position: absolute; inset: calc(50% - 1.5px) 4px auto; height: 3px; border-radius: 2px; background: var(--color-border-default); }
+  .he-history > li { position: relative; }
+  .he-history > li > :first-child { position: relative; display: block; width: 11px; height: 11px; border-radius: 50%; background: var(--he-line); box-shadow: 0 0 0 4px var(--he-ground); }
+  .he-history > li:last-child > :first-child { width: 15px; height: 15px; }
+  .he-history a::after { content: ""; position: absolute; inset: -9px; }
+  .he-history a:hover { scale: 1.35; }
+
+  .he-trend-bars { display: block; flex: none; }
+  .he-trend-bars > rect { fill: var(--he-line); }
+  .he-trend-bars > [data-tone="soft"] { fill: var(--color-border-default); }
+
+  .he-track { position: relative; display: block; height: 34px; margin-inline: 7px; }
+  .he-track::before, .he-track-walked { content: ""; position: absolute; top: 5px; width: 100%; height: 4px; border-radius: 2px; background: var(--color-border-default); }
+  .he-track-walked { background: linear-gradient(90deg, var(--he-accent) var(--he-notch), var(--color-status-quiet-line) var(--he-notch)); }
+  .he-track > i { position: absolute; top: 0; left: var(--he-notch); width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px; background: var(--he-accent); }
+  .he-track-walker { position: absolute; top: 0; width: 14px; height: 14px; margin-left: -7px; border: 2px solid var(--he-ground); border-radius: 50%; background: var(--he-accent); }
+  .he-track > small { position: absolute; top: 15px; color: var(--color-text-secondary); font-size: 13px; white-space: nowrap; }
+  .he-track > small[data-at="before"] { right: calc(100% - var(--he-notch) + 8px); }
+  .he-track > small[data-at="after"] { left: max(0px, calc(var(--he-notch) - 34px)); }
+  .he-track > small[data-at="end"] { right: 0; }
+}

@@ -1,0 +1,99 @@
+@layer helium.components {
+  .he-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .he-icon:is([data-icon="next"], [data-icon="previous"]) { fill: currentColor; stroke-width: 1.5; }
+  .he-icon[data-icon="soft"] { stroke-width: 3.5; }
+  .he-icon[data-icon="running"] { animation: he-spin 1.2s linear infinite; }
+  @keyframes he-spin { to { transform: rotate(360deg); } }
+
+  .he-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 28px;
+    padding: 4px 13px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--he-control);
+    color: var(--he-text, var(--color-text-primary));
+    font: 700 13px/20px var(--he-sans);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .he-button:hover { background: var(--he-hover); }
+  .he-button:not([data-tone]) { --he-text: var(--color-text-primary); }
+  .he-button[data-large] { min-height: 40px; padding: 8px 26px; border-radius: 20px; font-size: 15px; }
+  .he-button[data-kind="main"] { background: var(--he-press-bg); color: #fff; }
+  .he-button[data-kind="main"]:hover { background: var(--he-press-hover); }
+  .he-button[data-kind="danger"] { background: var(--color-status-fail-bg); color: var(--color-status-fail-text); }
+  .he-button[data-kind="danger"]:hover { background: color-mix(in oklab, var(--color-status-fail-line) 16%, var(--color-status-fail-bg)); }
+  .he-button:is([aria-pressed="true"], [aria-expanded="true"]) { background: var(--color-status-running-bg); color: var(--color-status-running-text); }
+  .he-button:disabled { opacity: 0.55; cursor: default; }
+
+  .he-icon-button { display: inline-grid; flex: none; place-items: center; padding: 7px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+  .he-icon-button:hover { background: var(--he-hover); }
+  .he-icon-button:disabled { opacity: 0.45; cursor: default; }
+
+  .he-press {
+    position: relative; /* above the lines that lead to it */
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--he-press);
+    height: var(--he-press);
+    padding: 0;
+    border: 4px solid var(--he-line, var(--color-text-primary));
+    border-radius: 50%;
+    background: var(--he-bg, var(--he-press-bg));
+    color: var(--he-text, #fff);
+  }
+  button.he-press { --he-line: var(--color-text-primary); --he-bg: var(--he-press-bg); --he-text: #fff; cursor: pointer; }
+  button.he-press:hover:not(:disabled) { --he-bg: var(--he-press-hover); }
+  button.he-press:active:not(:disabled) { scale: 0.96; }
+  button.he-press:disabled { opacity: 0.55; cursor: default; }
+
+  .he-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+  .he-segments { display: flex; flex-wrap: wrap; gap: 2px; width: fit-content; padding: 3px; border-radius: 17px; background: var(--he-well); }
+  .he-segments[data-wide] { width: 100%; }
+  .he-segments > label { position: relative; flex: 0 0 auto; cursor: pointer; }
+  .he-segments[data-wide] > label { flex: 1 1 0; }
+  .he-segments input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+  .he-segments span { display: block; padding: 4px 10px; border-radius: 14px; color: var(--color-text-secondary); font: 700 13px/20px var(--he-sans); text-align: center; white-space: nowrap; }
+  .he-segments input:enabled:hover + span { color: var(--color-text-primary); }
+  .he-segments input:checked + span { background: var(--color-status-running-bg); color: var(--color-status-running-text); }
+  .he-segments input:focus-visible + span { outline: 2px solid var(--he-accent); }
+  .he-segments input:disabled + span { opacity: 0.55; cursor: default; }
+  .he-segments > [data-none] > input:not(:checked) + span { font-weight: 400; }
+
+  /* A link that stands alone: words with an arrow, in line with the text around them. */
+  .he-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+    max-width: 100%;
+    margin-inline: -9px;
+    padding: 5px 9px;
+    border-radius: 14px;
+    color: var(--color-text-primary);
+    font: 700 13px/18px var(--he-sans);
+    white-space: nowrap;
+  }
+  .he-go > span { overflow: hidden; text-overflow: ellipsis; }
+  .he-go:hover { background: var(--he-hover); }
+  .he-go:focus-visible { outline-offset: -2px; }
+  .he-go > .he-icon { color: var(--color-text-secondary); }
+  .he-go[data-back] > .he-icon { rotate: 180deg; }
+
+  @media (max-width: 800px) {
+    .he-button, .he-segments span { min-height: 36px; padding-block: 8px; }
+    .he-segments { border-radius: 21px; }
+    .he-segments span, .he-button { border-radius: 18px; }
+    .he-icon-button { padding: 12px; margin: -5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .he-icon[data-icon="running"] { animation: none; }
+  }
+}

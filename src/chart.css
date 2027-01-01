@@ -1,0 +1,45 @@
+@layer helium.components {
+  /* The scale stays at the left; only the points scroll where they do not fit. Everything is measured from the line at the top. */
+  .he-chart { --he-high: 160px; --he-above: 36px; position: relative; min-width: 0; padding-left: 48px; }
+  .he-chart::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--he-above) - 1px) 0 auto 48px;
+    height: calc(var(--he-high) + 2px);
+    background: repeating-linear-gradient(90deg, var(--color-border-default) 0 2px, transparent 2px 9px) 0 0 / 100% 50% repeat-y;
+    mask: linear-gradient(#000 0 2px, transparent 2px calc(50% - 1px), #000 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px) calc(100% - 2px), #000 calc(100% - 2px));
+  }
+  .he-chart-scale { position: absolute; top: var(--he-above); left: 0; display: flex; flex-direction: column; justify-content: space-between; width: 36px; height: var(--he-high); color: var(--color-text-secondary); font-size: 12px; line-height: 0; text-align: right; }
+  /* Reversed, so that it starts at the last point. */
+  .he-chart-scroll { display: flex; flex-direction: row-reverse; padding-bottom: 8px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--color-border-default) transparent; }
+  .he-chart-scroll > ol { --he-least: 58px; position: relative; display: grid; flex: none; grid-template-columns: repeat(var(--he-count), minmax(0, 1fr)); width: min(100%, var(--he-count) * 160px); min-width: calc(var(--he-count) * var(--he-least)); margin-right: auto; padding-top: var(--he-above); }
+  .he-chart-scroll > [data-dense] { --he-least: 34px; }
+  .he-chart-lines { position: absolute; inset: var(--he-above) 0 auto; height: var(--he-high); }
+  .he-chart-lines > svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 4; stroke-linecap: round; }
+  .he-chart-lines path { stroke: var(--he-line); vector-effect: non-scaling-stroke; }
+  .he-chart-point { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .he-chart-link { display: block; width: 100%; margin-top: calc(var(--he-above) * -1); padding-top: var(--he-above); border-radius: 14px; color: inherit; line-height: 17px; text-align: center; }
+  .he-chart-link:focus-visible { outline-offset: -2px; }
+  .he-chart-plot { position: relative; display: block; height: var(--he-high); margin-bottom: 15px; }
+  .he-chart-plot > * { position: absolute; left: 50%; translate: -50% -50%; }
+  .he-chart-plot > i { width: 12px; height: 12px; border-radius: 50%; background: var(--he-line); box-shadow: 0 0 0 4px var(--he-ground); }
+  a.he-chart-link:hover .he-chart-plot > i { box-shadow: 0 0 0 9px var(--he-hover); }
+  .he-chart-plot > b { margin-top: -19.5px; background: var(--he-ground); color: var(--he-text); font-size: 13px; line-height: 15px; }
+  .he-chart-plot > b[data-low] { margin-top: 21.5px; }
+  .he-chart-plot > b[data-last] { font-size: 15px; }
+  .he-chart-link > strong, .he-chart-note { display: block; overflow: hidden; padding-inline: 2px; text-overflow: ellipsis; white-space: nowrap; }
+  .he-chart-link > strong { font-size: 13px; }
+  a.he-chart-link:hover > strong { text-decoration: underline; }
+  .he-chart-note { color: var(--color-text-secondary); font-size: 12px; }
+  [data-dense] > .he-chart-point :is(.he-chart-link > strong, .he-chart-note) { margin-inline: -50%; }
+  [data-dense] > .he-chart-point:last-child :is(.he-chart-link > strong, .he-chart-note) { margin-inline: -100% 0; text-align: right; }
+  [data-unnamed] :is(.he-chart-link > strong, .he-chart-note) { visibility: hidden; }
+  .he-chart-point > .he-faces { margin-top: 12px; }
+
+  .he-sparkline { position: relative; display: block; min-width: 80px; height: 34px; margin-right: 6px; }
+  .he-sparkline[data-flat] { height: 20px; }
+  .he-sparkline > svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--he-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .he-sparkline[data-flat] > svg { stroke: var(--color-text-secondary); stroke-width: 2; }
+  .he-sparkline polyline { vector-effect: non-scaling-stroke; }
+  .he-sparkline > i { position: absolute; left: 100%; width: 10px; height: 10px; border-radius: 50%; background: var(--he-accent); translate: -50% -50%; }
+}
