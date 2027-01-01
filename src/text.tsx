@@ -50,6 +50,18 @@ export const Said = ({ tone, children }: { tone: Tone; children: ReactNode }) =>
   </strong>
 );
 
+/** What came of something one did, such as "Saved", beside its button. Let it stand there empty before, so that it is read out when it says something. */
+export const Outcome = ({ tone = "pass", children }: { tone?: Tone; children?: ReactNode }) => (
+  <span className="he-outcome" role="status" data-tone={tone}>
+    {children && (
+      <>
+        <Icon name={tone} />
+        {children}
+      </>
+    )}
+  </span>
+);
+
 /** What else is known of something, in a line below its name. */
 export const Facts = ({ children }: { children: ReactNode }) => <p className="he-facts">{children}</p>;
 

@@ -11,6 +11,7 @@
   .he-tag { padding: 1px 8px; border-radius: 9px; background: var(--he-hover); font: 700 11.5px/18px var(--he-sans); white-space: nowrap; }
   .he-said { color: var(--he-text); }
   .he-said[data-tone="soft"] { color: var(--color-text-primary); }
+  .he-outcome { display: inline-flex; align-items: center; gap: 6px; padding-left: 6px; color: var(--he-text); font-weight: 700; }
 
   .he-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; min-width: 0; color: var(--color-text-secondary); }
   .he-facts code { overflow-wrap: anywhere; }

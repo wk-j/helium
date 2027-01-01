@@ -1,6 +1,7 @@
 "use client";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { moveWithArrows } from "./arrows.ts";
+import { Button } from "./button.tsx";
 import { Icon } from "./icon.tsx";
 import { Link } from "./link.tsx";
 import type { Tone } from "./tone.ts";
@@ -84,6 +85,48 @@ const look = ({ title, face, name, sub, side, tone = "soft", children }: Omit<Ro
 export function Row({ to, onClick, current, ...shown }: RowProps) {
   const common = { ...look(shown), onClick };
   return <li>{to === undefined ? <button type="button" {...common} aria-current={current || undefined} /> : <Link {...common} to={to} aria-current={current ? "page" : undefined} />}</li>;
+}
+
+interface MoreProps {
+  /** Brings more of the list. Without it, this is the end, and only says why it is not all. */
+  onMore?: () => void;
+  /** It also brings more by itself, shortly before it comes into view. Leave it out after an error, so that it is not tried without end. */
+  auto?: boolean;
+  /** More is on its way. */
+  busy?: boolean;
+  /** "Show 20 more of 213", "Loading…", or "The newest 200 are shown". */
+  children: ReactNode;
+}
+
+/** The end of a list that goes on. In a List it goes into an li. */
+export function More({ onMore, auto, busy, children }: MoreProps) {
+  const end = useRef<HTMLDivElement>(null);
+  // Begins anew each time it is drawn: what came may have left room for more.
+  useEffect(() => {
+    if (!onMore || !auto || busy) return;
+    const near = "800px";
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        onMore();
+      },
+      { rootMargin: near, scrollMargin: near },
+    );
+    observer.observe(end.current!);
+    return () => observer.disconnect();
+  });
+  return (
+    <div ref={end} className="he-more">
+      {onMore ? (
+        <Button busy={busy} onClick={() => onMore()}>
+          {children}
+        </Button>
+      ) : (
+        children
+      )}
+    </div>
+  );
 }
 
 const foldRows = ".he-fold > .he-row";

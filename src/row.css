@@ -48,6 +48,8 @@
   .he-fold-in { padding-left: 14px; }
   .he-row[data-face] + .he-fold-in { padding-left: 40px; }
 
+  .he-more { padding: 10px 14px; color: var(--color-text-secondary); font-size: 13px; }
+
   /* On a page the open row and what is in it are one shape. */
   .he-folds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .he-folds > .he-fold { border-radius: 20px; }

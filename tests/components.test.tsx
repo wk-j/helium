@@ -1,9 +1,9 @@
 import { afterEach, expect, mock, test } from "bun:test";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, type SyntheticEvent, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ArrowLink, Block, Button, ButtonLink, Card, Checks, CopyButton, Dialog, Field, FileView, Fold, Folds, Helium, Highlight, Hit, Input, type LinkProps, List, Pager, ResultGroup, Row, RowGroup, SearchBox, SearchField, Segments, SummaryCard, TextArea, View } from "../src/index.ts";
+import { ArrowLink, Block, Button, ButtonLink, Card, Checks, CopyButton, Crumbs, Dialog, Field, FileView, Fold, Folds, Helium, Highlight, Hit, Input, type LinkProps, List, Log, More, Outcome, Pager, Picker, ResultGroup, Row, RowGroup, SearchBox, SearchField, Segments, SummaryCard, SystemMap, TextArea, View } from "../src/index.ts";
 
 const text = (element: Element) => element.textContent!.replace(/\s+/g, " ").trim();
 
@@ -21,9 +21,145 @@ test("everything that leads somewhere goes through the link of the router", () =
       <Pager label="Runs" previous={{ to: "/h" }} next={{ to: "/i" }}>
         2 of 3
       </Pager>
+      <Crumbs of={[{ name: "j", to: "/j" }, { name: "here" }]} />
+      <SystemMap label="Map" nodes={[{ key: "k", name: "k", to: "/k", checks: [{ key: "l", tone: "pass", name: "l", to: "/l" }] }]} edges={[]} />
     </Helium>,
   );
-  expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["a", "b", "c", "d", "e", "f", "g", "h", "i"].map((path) => `/app/${path}`));
+  expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"].map((path) => `/app/${path}`));
+});
+
+test("a busy button keeps the focus, and its form is not sent twice", async () => {
+  const user = userEvent.setup();
+  const onSubmit = mock((event: SyntheticEvent) => event.preventDefault());
+  const onClick = mock();
+  const form = (busy: boolean) => (
+    <form onSubmit={onSubmit}>
+      <input aria-label="Name" />
+      <Button type="submit" busy={busy} onClick={onClick}>
+        Save
+      </Button>
+      <Outcome>{!busy && "Saved"}</Outcome>
+    </form>
+  );
+  const { rerender } = render(form(true));
+  const said = screen.getByRole("status");
+  expect(said.textContent).toBe("");
+  const button = screen.getByRole("button", { name: "Save" });
+  await user.click(button);
+  await user.type(screen.getByLabelText("Name"), "x{Enter}");
+  button.focus();
+  expect([onSubmit.mock.calls.length, onClick.mock.calls.length, document.activeElement === button]).toEqual([0, 0, true]);
+  rerender(form(false));
+  expect([screen.getByRole("status") === said, said.textContent]).toEqual([true, "Saved"]); // the same element, or it is not read out
+  await user.click(button);
+  expect([onSubmit.mock.calls.length, onClick.mock.calls.length]).toEqual([1, 1]);
+});
+
+test("the end of a list asks for more when it comes near, again when that was not enough, and not while it waits", () => {
+  const real = globalThis.IntersectionObserver;
+  const watching = new Set<() => void>();
+  globalThis.IntersectionObserver = class {
+    come: () => void;
+    constructor(seen: (entries: { isIntersecting: boolean }[]) => void) {
+      this.come = () => seen([{ isIntersecting: true }]);
+    }
+    observe() {
+      watching.add(this.come);
+    }
+    disconnect() {
+      watching.delete(this.come);
+    }
+  } as unknown as typeof IntersectionObserver;
+  try {
+    const onMore = mock();
+    const more = (props: { busy?: boolean; auto?: boolean }) => (
+      <More onMore={onMore} {...props}>
+        Show more
+      </More>
+    );
+    const comes = () => [...watching].forEach((come) => come());
+    const { rerender } = render(more({ auto: true }));
+    comes();
+    comes();
+    expect(onMore).toHaveBeenCalledTimes(1);
+    rerender(more({ auto: true, busy: true }));
+    comes();
+    fireEvent.click(screen.getByRole("button"));
+    expect(onMore).toHaveBeenCalledTimes(1);
+    rerender(more({ auto: true }));
+    comes();
+    expect(onMore).toHaveBeenCalledTimes(2);
+    rerender(more({}));
+    comes();
+    expect(onMore).toHaveBeenCalledTimes(2);
+    fireEvent.click(screen.getByRole("button"));
+    expect(onMore).toHaveBeenCalledTimes(3);
+  } finally {
+    globalThis.IntersectionObserver = real;
+  }
+});
+
+test("a picker finds by every word in the name or below it, and Enter takes the first without sending the form", async () => {
+  const user = userEvent.setup();
+  const [onChange, onSubmit] = [mock(), mock((event: SyntheticEvent) => event.preventDefault())];
+  const hide = mock();
+  const options = [
+    { value: "77", name: "Totals with several discounts", sub: "15 Jan" },
+    { value: "75", name: "Refunds in parts", sub: "12 Jan" },
+    { value: "71", name: "Refunds by mail", sub: "9 Jan" },
+  ];
+  const { container } = render(
+    <form onSubmit={onSubmit}>
+      <Picker label="Before" value="77" onChange={onChange} options={options} none="No such run" />
+    </form>,
+  );
+  expect(text(screen.getByRole("button"))).toBe("Before Totals with several discounts");
+  const menu = container.querySelector<HTMLElement>("[popover]")!;
+  menu.hidePopover = hide;
+  // The browser opens it, which there is none of here.
+  for (const type of ["beforetoggle", "toggle"]) fireEvent(menu, Object.assign(new Event(type), { newState: "open" }));
+  const field = screen.getByRole("searchbox", { hidden: true });
+  expect(document.activeElement).toBe(field);
+  const found = () => [...menu.querySelectorAll(".he-menu-item")].map((item) => text(item.querySelector(".he-row-name")!));
+  await user.keyboard("{Enter}");
+  expect([onChange.mock.calls.length, found().length]).toEqual([0, 3]);
+  await user.type(field, "jan refunds");
+  expect(found()).toEqual(["Refunds in parts", "Refunds by mail"]);
+  await user.type(field, " zzz");
+  expect(text(menu.querySelector("p")!)).toBe("No such run");
+  await user.clear(field);
+  await user.type(field, "9 jan{Enter}");
+  expect([onChange.mock.calls, hide.mock.calls.length, onSubmit.mock.calls.length]).toEqual([[["71"]], 1, 0]);
+  // Only the menu closes, and not also the dialog it may be in.
+  expect([fireEvent.keyDown(field, { key: "Escape" }), hide.mock.calls.length]).toEqual([false, 2]);
+});
+
+test("a log stays at its end until one scrolls up, and then counts what came since", async () => {
+  const user = userEvent.setup();
+  const log = (from: number, to: number, live = true) => <Log title="Output" live={live} lines={Array.from({ length: to - from }, (_, i) => ({ key: from + i, text: `line ${from + i}` }))} />;
+  const { rerender } = render(log(0, 3));
+  const box = screen.getByRole("region", { name: "Output" });
+  let height = 300;
+  Object.defineProperties(box, { scrollHeight: { get: () => height }, clientHeight: { value: 100 } });
+  height = 400;
+  rerender(log(0, 4));
+  expect([box.scrollTop, screen.queryByRole("button")]).toEqual([400, null]);
+
+  box.scrollTop = 50;
+  fireEvent.scroll(box);
+  height = 600;
+  rerender(log(0, 6));
+  expect([box.scrollTop, screen.getByRole("button").textContent]).toEqual([50, "2 new lines"]);
+  rerender(log(5, 9)); // those seen last are no longer kept
+  expect(screen.getByRole("button").textContent).toBe("4 new lines");
+  await user.click(screen.getByRole("button"));
+  expect([box.scrollTop, document.activeElement === box, screen.queryByRole("button")]).toEqual([600, true, null]);
+
+  box.scrollTop = 50;
+  fireEvent.scroll(box);
+  expect(screen.getByRole("button").textContent).toBe("To the end");
+  rerender(log(5, 9, false));
+  expect(screen.queryByRole("button")).toBeNull();
 });
 
 test("segments are one stop for the Tab key, and the arrow keys choose", async () => {

@@ -1,5 +1,5 @@
 "use client";
-import { type ButtonHTMLAttributes, type ReactNode, useId } from "react";
+import { type ButtonHTMLAttributes, type MouseEvent, type ReactNode, useId } from "react";
 import { classes } from "./classes.ts";
 import { Icon, type IconName } from "./icon.tsx";
 import { Link } from "./link.tsx";
@@ -22,13 +22,19 @@ const look = ({ kind = "plain", tone, large }: ButtonLook, className?: string) =
   "data-large": large || undefined,
 });
 
-export type ButtonProps = ButtonLook & { pressed?: boolean } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "aria-pressed">;
+export type ButtonProps = ButtonLook & {
+  pressed?: boolean;
+  /** What it began is still under way. Pressing it does nothing, and neither does the Enter key in its form, but it keeps the focus. */
+  busy?: boolean;
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "aria-pressed" | "aria-busy">;
+
+const ignore = (event: MouseEvent) => event.preventDefault();
 
 /** A button. One with `pressed` stays down until it is pressed again. */
-export function Button({ kind, tone, icon, large, pressed, className, children, type = "button", ...rest }: ButtonProps) {
+export function Button({ kind, tone, icon, large, pressed, busy, className, children, type = "button", ...rest }: ButtonProps) {
   return (
-    <button {...rest} type={type} aria-pressed={pressed} {...look({ kind, tone, large }, className)}>
-      {icon && <Icon name={icon} />}
+    <button {...rest} {...(busy && { "aria-busy": true, "aria-disabled": true, onClick: ignore })} type={type} aria-pressed={pressed} {...look({ kind, tone, large }, className)}>
+      {busy ? <Icon name="running" /> : icon && <Icon name={icon} />}
       {children}
     </button>
   );

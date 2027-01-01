@@ -8,20 +8,20 @@ export { Command, CopyButton, HandOver, NothingToHandOver, useCopy } from "./cop
 export { Icon, type IconName, iconNames } from "./icon.tsx";
 
 // Words and numbers
-export { About, Caption, Facts, Lead, PageHead, Pill, Prose, Said, Stat, Stats, Tag } from "./text.tsx";
+export { About, Caption, Facts, Lead, Outcome, PageHead, Pill, Prose, Said, Stat, Stats, Tag } from "./text.tsx";
 
 // What they lie on
 export { Block, Card, Cards, Loading, Notice, Problem, SummaryCard, Well } from "./surface.tsx";
 
 // What can be filled in, and what opens over a page
 export { Checkbox, Field, Fields, Input, type InputProps, SearchField, Select, TextArea } from "./form.tsx";
-export { Dialog, Menu, MenuItem } from "./overlay.tsx";
+export { Dialog, Menu, MenuItem, type Option, Picker } from "./overlay.tsx";
 export { Highlight, Hit, ResultGroup, SearchBox } from "./search.tsx";
 
 // Lists, and the parts of a page
-export { Fold, Folds, List, Row, RowGroup } from "./row.tsx";
+export { Fold, Folds, List, More, Row, RowGroup } from "./row.tsx";
 export { Foot, ListAndPage, Pair, Part } from "./page.tsx";
-export { Brand, LiveStatus, Shell, Sidebar, View, Views } from "./shell.tsx";
+export { Brand, type Crumb, Crumbs, LiveStatus, Shell, Sidebar, View, Views } from "./shell.tsx";
 
 // Creatures
 export { Cast, castOf, type Creature, Face, type FaceProps, Faces, type Kind, kindNames, type Mood as FaceMood } from "./face.tsx";
@@ -32,10 +32,13 @@ export { Clock, type ClockRow } from "./clock.tsx";
 export type { ClockBead, ClockMark, ClockSpan, Moment } from "./place.ts";
 export { type ChartPoint, LineChart, Sparkline } from "./chart.tsx";
 export { Track, useNow } from "./track.tsx";
+export type { MapCheck, MapEdge, MapNode } from "./layout.ts";
+export { SystemMap } from "./map.tsx";
 
 // Evidence
 export { type Check, Checks, type Column, Diff, type DiffLine, Printed, Table } from "./evidence.tsx";
 export { type FileKind, FileView } from "./file.tsx";
+export { Log, type LogLine } from "./log.tsx";
 
 // Themes
 export { LookChoices, LookMenu, type Mode, modes, type Theme, themes, useLook } from "./look.tsx";

@@ -1,0 +1,39 @@
+@layer helium.components {
+  /* The sizes in it are the same as in layout.ts, which places everything. */
+  .he-map { min-width: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--color-border-default) transparent; }
+  .he-map:focus-visible { border-radius: 16px; outline-offset: -2px; }
+  .he-map > div { position: relative; margin-inline: auto; }
+  .he-map > div > svg { display: block; }
+
+  rect.he-map-group { fill: var(--he-well); }
+  text.he-map-group { fill: var(--color-text-secondary); stroke: var(--he-well); stroke-width: 6; stroke-linejoin: round; paint-order: stroke; font: 700 12px var(--he-sans); }
+  .he-map-edge { fill: none; stroke: color-mix(in oklab, var(--color-text-secondary) 80%, var(--he-ground)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .he-map-edge[data-kind="reply"] > :first-child { stroke-dasharray: 6 6; }
+  .he-map-edge[data-idle] { opacity: 0.5; }
+  .he-map-name { fill: var(--color-text-secondary); stroke: var(--he-ground); stroke-width: 6; stroke-linejoin: round; paint-order: stroke; font: 12px var(--he-sans); text-anchor: middle; dominant-baseline: central; }
+  .he-map-name[data-grouped] { stroke: var(--he-well); }
+
+  /* A node has the colour of what can be pressed on the surface it is on, so that it is seen on each of them. */
+  .he-map-node { position: absolute; isolation: isolate; display: flex; flex-direction: column; justify-content: center; padding: 10px 14px; text-align: center; }
+  .he-map-node[data-grouped] { --he-ground: var(--he-well); --he-control: var(--he-opened); }
+  .he-map-node[data-kind="gate"] { padding-inline: 26px; }
+  .he-map-node[data-kind="store"] { padding-block: 22px 16px; }
+  .he-map-node > svg { position: absolute; z-index: -1; inset: 0; overflow: visible; }
+  .he-map-node > svg > path { fill: var(--he-control); stroke: none; stroke-width: 2; stroke-linejoin: round; }
+  .he-map-node:is([data-kind="store"], [data-kind="actor"]) > svg > path { stroke: color-mix(in oklab, var(--color-text-secondary) 45%, var(--he-control)); }
+  .he-map-node[data-tone]:not([data-tone="soft"]) > svg > path { stroke: var(--he-line); }
+  .he-map-node[data-idle] > svg > path { fill: var(--he-ground); stroke: var(--color-text-secondary); stroke-dasharray: 0.1 6; stroke-linecap: round; }
+  .he-map-node > :is(strong, small) { overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+  .he-map-node > strong { font-size: 14px; line-height: 20px; }
+  .he-map-node > strong > a { color: inherit; }
+  .he-map-node > strong > a:hover { text-decoration: underline; }
+  .he-map-node > small { flex: none; color: var(--color-text-secondary); font-size: 12px; line-height: 16px; }
+  .he-map-node[data-idle] > strong { color: var(--color-text-secondary); font-weight: 400; }
+  .he-map-node > i { position: absolute; top: -8px; right: -6px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--he-line); box-shadow: 0 0 0 3px var(--he-ground); color: var(--he-control); }
+  .he-map-node > i > .he-icon { stroke-width: 2.6; }
+  .he-map-node > ul { display: grid; gap: 4px; margin-top: 6px; }
+  .he-map-node > ul > li > * { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 12px; background: var(--he-bg); color: var(--he-text); font-size: 12px; line-height: 16px; white-space: nowrap; }
+  .he-map-node > ul > li > a:hover { background: var(--he-hover); }
+  .he-map-node > ul > li > * > span { overflow: hidden; color: var(--color-text-primary); text-overflow: ellipsis; }
+  .he-map-node > ul > li > * > b { margin-left: auto; padding-left: 4px; }
+}

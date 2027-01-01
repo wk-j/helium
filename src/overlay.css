@@ -30,6 +30,20 @@
   .he-menu-item[data-danger] { color: var(--color-status-fail-text); }
   .he-menu-item[data-danger]:hover { background: var(--color-status-fail-bg); }
 
+  /* The field stays, and only what was found scrolls. It takes no more room than there is, and opens on the other side where there is too little to choose from. */
+  .he-menu:has(> .he-picker-find) { max-height: min(460px, 80vh); }
+  .he-menu:popover-open:has(> .he-picker-find) { display: flex; flex-direction: column; gap: 8px; padding: 10px; overflow: hidden; }
+  @supports (position-area: bottom) {
+    .he-menu:popover-open:has(> .he-picker-find) { min-height: 200px; max-height: min(460px, 100% - 24px); position-try-order: most-height; }
+  }
+  .he-picker-find { flex: none; }
+  .he-picker-found { --he-option: 49px; flex: 0 1 calc(var(--he-count) * var(--he-option)); min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--color-border-default) transparent; }
+  .he-picker-found[data-short] { --he-option: 34px; }
+  .he-picker-found > p { padding: 10px 14px; color: var(--color-text-secondary); }
+  .he-picker-found > .he-menu-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; }
+  .he-picker-found > .he-menu-item[aria-current] > .he-row-sub { font-weight: 400; }
+  .he-picker-label { margin-right: 4px; color: var(--color-text-secondary); font-weight: 400; }
+
   .he-dialog {
     --he-ground: var(--he-opened);
     --he-control: var(--he-well);
@@ -53,5 +67,10 @@
   @media (max-width: 800px) {
     .he-menu { margin-inline: 12px; }
     .he-menu-item { min-height: 44px; }
+    .he-picker-found[data-short] { --he-option: 44px; }
+    /* Beside its button there is no room for it, so it takes that of the whole window. */
+    @supports (position-area: bottom) {
+      .he-menu:has(> .he-picker-find) { inset: 0; position-area: bottom span-all; }
+    }
   }
 }

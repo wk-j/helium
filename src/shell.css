@@ -19,6 +19,14 @@
   .he-live:is([data-state="paused"], [data-state="offline"])::before { background: var(--color-status-quiet-line); }
   .he-live[aria-current] { background: var(--color-status-running-bg); color: var(--color-status-running-text); }
 
+  .he-crumbs { min-width: 0; }
+  .he-crumbs > ol { display: flex; flex-wrap: wrap; align-items: center; margin-inline: -8px; font-size: 13.5px; line-height: 20px; }
+  .he-crumbs li { display: flex; align-items: center; min-width: 0; color: var(--color-text-secondary); }
+  .he-crumbs li > :last-child { overflow: hidden; max-width: 260px; padding: 3px 8px; border-radius: 13px; color: inherit; text-overflow: ellipsis; white-space: nowrap; }
+  .he-crumbs a:hover { background: var(--he-hover); color: var(--color-text-primary); }
+  .he-crumbs a:focus-visible { outline-offset: -2px; }
+  .he-crumbs li > [aria-current] { color: var(--color-text-primary); font-weight: 700; }
+
   .he-bar, .he-view-row { --he-ground: var(--he-sheet); --he-control: var(--he-opened); }
   .he-bar { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; }
   .he-up { display: none; }

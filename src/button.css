@@ -30,6 +30,7 @@
   .he-button[data-kind="danger"]:hover { background: color-mix(in oklab, var(--color-status-fail-line) 16%, var(--color-status-fail-bg)); }
   .he-button:is([aria-pressed="true"], [aria-expanded="true"]) { background: var(--color-status-running-bg); color: var(--color-status-running-text); }
   .he-button:disabled { opacity: 0.55; cursor: default; }
+  .he-button[aria-busy="true"] { opacity: 0.75; cursor: progress; }
 
   .he-icon-button { display: inline-grid; flex: none; place-items: center; padding: 7px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
   .he-icon-button:hover { background: var(--he-hover); }

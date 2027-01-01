@@ -1,6 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 import { moveWithArrows } from "./arrows.ts";
+import { Icon } from "./icon.tsx";
 import { Link } from "./link.tsx";
 import { useCurrentInView } from "./row.tsx";
 import type { Tone } from "./tone.ts";
@@ -68,6 +69,29 @@ export const Brand = ({ to, name, icon }: { to: string; name: string; icon?: Rea
     {icon}
     {name}
   </Link>
+);
+
+export interface Crumb {
+  name: ReactNode;
+  /** Without it, it only says where one is. */
+  to?: string;
+}
+
+/** What the page lies in, from the outermost to itself. For an app without a Sidebar: beside the brand, as the status of Shell, or above a page. */
+export const Crumbs = ({ label = "Where this page is", of }: { label?: string; of: readonly Crumb[] }) => (
+  <nav className="he-crumbs" aria-label={label}>
+    <ol>
+      {of.map(({ name, to }, i) => {
+        const current = i === of.length - 1 ? "page" : undefined;
+        return (
+          <li key={i}>
+            {i > 0 && <Icon name="chevron" size={12} />}
+            {to === undefined ? <span aria-current={current}>{name}</span> : <Link to={to} aria-current={current}>{name}</Link>}
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
 );
 
 interface LiveStatusProps {
