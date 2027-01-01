@@ -1,18 +1,16 @@
 import { About, Actions, Button, Menu, MenuItem } from "@wk-j/helium";
-import { useState } from "react";
 
-export const about = { group: "overlays", title: "Menu", note: "Opens below its button and closes by itself: when something else is pressed, with Escape, or when a choice is made." };
+export const about = { group: "overlays", title: "Menu", note: "Opens below its button and closes by itself: when something else is pressed, with Escape, or when something in it is pressed. To choose one of many, take Select or Picker." };
 
 export default function Demo() {
-  const [blueprint, setBlueprint] = useState("All blueprints");
   return (
     <Actions>
-      <Menu label="Blueprint" button={blueprint} align="start">
-        {["All blueprints", "Release gate", "Nightly", "Security scan"].map((name) => (
-          <MenuItem key={name} current={name === blueprint} onClick={() => setBlueprint(name)}>
-            {name}
-          </MenuItem>
-        ))}
+      <Menu label="What to do with the run" button="Run 77" align="start">
+        <MenuItem to="#/overlays">Open the page before</MenuItem>
+        <MenuItem onClick={() => {}}>Start it again</MenuItem>
+        <MenuItem onClick={() => {}} danger>
+          Delete it
+        </MenuItem>
       </Menu>
       <Menu label="About this run" align="start" width={320}>
         <div className="demo-stack">

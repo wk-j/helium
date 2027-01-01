@@ -34,10 +34,6 @@
   textarea.he-input[data-code] { font: 13.5px/20px var(--he-mono); }
   textarea.he-input[rows="1"] { min-height: 36px; }
 
-  .he-select { position: relative; display: block; }
-  .he-select > select { appearance: none; padding-right: 36px; text-overflow: ellipsis; cursor: pointer; }
-  .he-select > .he-icon { position: absolute; top: calc(50% - 7px); right: 13px; color: var(--color-text-secondary); rotate: 90deg; pointer-events: none; }
-
   .he-checkbox { display: flex; align-items: flex-start; gap: 10px; width: fit-content; line-height: 20px; cursor: pointer; }
   .he-checkbox > input { appearance: none; display: grid; flex: none; place-items: center; width: 20px; height: 20px; margin: 0; border: 1.7px solid var(--color-text-secondary); border-radius: 6px; background: var(--he-control); cursor: inherit; }
   .he-checkbox > input:checked { border-color: var(--he-accent); background: var(--he-accent); }

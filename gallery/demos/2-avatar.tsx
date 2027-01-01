@@ -22,7 +22,7 @@ export default function Demo() {
     <>
       <AvatarChoices label="Your picture" name="Ada Lovelace" value={picture} onChange={setPicture} choices={choices} />
       <Actions>
-        <Picker label="Who does it" value={who} onChange={setWho} options={people} width={320} filter="Filter people" none="Nobody has this name." />
+        <Picker label="Who does it" value={who} onChange={setWho} options={people} width={320} />
       </Actions>
     </>
   );

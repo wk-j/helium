@@ -116,6 +116,7 @@ test("a picker finds by every word in the name or below it, and Enter takes the 
     { value: "77", name: "Totals with several discounts", sub: "15 Jan" },
     { value: "75", name: "Refunds in parts", sub: "12 Jan" },
     { value: "71", name: "Refunds by mail", sub: "9 Jan" },
+    ...["Cart", "Search", "Login", "Stock", "Coupons"].map((name, i) => ({ value: String(60 - i), name, sub: `${20 - i} Dec` })),
   ];
   const { container } = render(
     <form onSubmit={onSubmit}>
@@ -131,7 +132,7 @@ test("a picker finds by every word in the name or below it, and Enter takes the 
   expect(document.activeElement).toBe(field);
   const found = () => [...menu.querySelectorAll(".he-menu-item")].map((item) => text(item.querySelector(".he-row-name")!));
   await user.keyboard("{Enter}");
-  expect([onChange.mock.calls.length, found().length]).toEqual([0, 3]);
+  expect([onChange.mock.calls.length, found().length]).toEqual([0, 8]);
   await user.type(field, "jan refunds");
   expect(found()).toEqual(["Refunds in parts", "Refunds by mail"]);
   await user.type(field, " zzz");

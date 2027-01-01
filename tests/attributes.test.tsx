@@ -103,7 +103,7 @@ const components: Record<string, ReactElement> = {
   SearchBox: <h.SearchBox value="" onChange={nothing} />,
   SearchField: <h.SearchField label="x" value="" onChange={nothing} />,
   Segments: <h.Segments label="x" value="" onChange={nothing} choices={[]} />,
-  Select: <h.Select>{null}</h.Select>,
+  Select: <h.Select label="x" onChange={nothing} options={[]} />,
   Shell: <h.Shell brand="x">x</h.Shell>,
   Sidebar: <h.Sidebar label="x">{null}</h.Sidebar>,
   Slider: <h.Slider label="x" value={1} onChange={nothing} max={5} />,

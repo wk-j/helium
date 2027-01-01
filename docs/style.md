@@ -4,6 +4,7 @@
 |---|---|
 | Three surfaces, each lighter than the one below. Nothing needs a border. | `Shell`, `ListAndPage`, `Card`. A surface sets `--he-ground`, and what lies on it takes that up. |
 | What is chosen runs into what it opened. | `Row current` in a `List` or `Sidebar`, `Tabs` above the sheet, and `Fold`, which opens in place |
+| A few choices are never hidden. Many open a panel that shows what one decides by. | `Segments` for up to four short ones, `Select` in a form, `Picker` in a line of buttons |
 | A colour is an outcome: `pass`, `fail`, `blocked`, `quiet`, `running`, or `soft` for none yet. A word or an icon always says the same. | `tone`, in the page `data-tone` |
 | What needs a colour only to be told apart, such as projects, has one of six hues. None of them looks like an outcome. It never colours words, and the name always stands beside it. | `hue`, in the page `data-hue`: `Swatch`, `Tabs`, `Meter`, `ColumnChart` |
 | Lines mean something. How long one is says how long it took, and a dotted one says that nothing holds. | `Clock`, `Steps`, `Track`, `Change`, `Threads`, `SystemMap` |

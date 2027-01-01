@@ -17,10 +17,11 @@ export { Meter, type MeterMark, type Portion, Swatch } from "./meter.tsx";
 export { Block, Card, Cards, Loading, Notice, Problem, SummaryCard, Well } from "./surface.tsx";
 
 // What can be filled in, and what opens over a page
-export { Checkbox, Field, Fields, Input, type InputProps, SearchField, Select, Slider, TextArea } from "./form.tsx";
+export { Checkbox, Field, Fields, Input, type InputProps, SearchField, Slider, TextArea } from "./form.tsx";
+export { type Option, Picker, Select } from "./select.tsx";
 export { EditInPlace } from "./edit.tsx";
 export { type Attachment, Attachments, DropZone, FileButton } from "./drop.tsx";
-export { Dialog, Menu, MenuItem, type Option, Panel, Picker, Toast } from "./overlay.tsx";
+export { Dialog, Menu, MenuItem, Panel, Toast } from "./overlay.tsx";
 export { DatePicker, type DayMark } from "./date.tsx";
 export { Highlight, Hit, ResultGroup, SearchBox } from "./search.tsx";
 

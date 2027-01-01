@@ -10,7 +10,7 @@ interface InField {
   "aria-describedby"?: string;
   "aria-invalid"?: true;
 }
-const FieldContext = createContext<InField>({});
+export const FieldContext = createContext<InField>({});
 
 interface FieldProps extends Attributes {
   label: ReactNode;
@@ -23,7 +23,7 @@ interface FieldProps extends Attributes {
   children: ReactNode;
 }
 
-/** A label with a control, and what is said about it. Input, TextArea and Select in it need no id. */
+/** A label with a control, and what is said about it. Input, TextArea, Select and Segments in it need no id. */
 export function Field({ label, hint, error, beside, children, ...rest }: FieldProps) {
   const id = useId();
   const about = hint || error ? `${id}-about` : undefined;
@@ -61,17 +61,6 @@ export function Input({ large, className, ...rest }: InputProps) {
 /** Grows with what is typed in it. One for code has the font of code. */
 export function TextArea({ code, className, ...rest }: { code?: boolean } & ComponentPropsWithRef<"textarea">) {
   return <textarea rows={3} {...useContext(FieldContext)} {...rest} className={classes("he-input", className)} data-code={code || undefined} />;
-}
-
-export function Select({ large, className, children, ...rest }: { large?: boolean } & ComponentPropsWithRef<"select">) {
-  return (
-    <span className="he-select">
-      <select {...useContext(FieldContext)} {...rest} className={classes("he-input", className)} data-large={large || undefined}>
-        {children}
-      </select>
-      <Icon name="chevron" />
-    </span>
-  );
 }
 
 export function Checkbox({ children, className, ...rest }: Omit<ComponentPropsWithRef<"input">, "type">) {

@@ -1,10 +1,11 @@
-import { Actions, Button, Checkbox, Field, Fields, Input, Select, TextArea } from "@wk-j/helium";
+import { Actions, Button, Checkbox, Field, Fields, Input, Segments, TextArea } from "@wk-j/helium";
 import { useState } from "react";
 
 export const about = { group: "forms", title: "Field", note: "A label, a control and what is said about it. The control needs no id: the field ties them together, for a screen reader, too." };
 
 export default function Demo() {
   const [slug, setSlug] = useState("Shop API");
+  const [severity, setSeverity] = useState("blocker");
   const wrong = /[^a-z0-9-]/.test(slug);
   return (
     <>
@@ -16,10 +17,7 @@ export default function Demo() {
           <Input value={slug} onChange={(event) => setSlug(event.target.value)} />
         </Field>
         <Field label="Severity">
-          <Select defaultValue="blocker">
-            <option value="blocker">blocker, stops the gate</option>
-            <option value="warning">warning</option>
-          </Select>
+          <Segments label="Severity" value={severity} onChange={setSeverity} choices={[{ value: "blocker", label: "Stops the gate" }, { value: "warning", label: "Only warns" }]} />
         </Field>
         <Field label="Until">
           <Input type="date" defaultValue="2027-01-30" />

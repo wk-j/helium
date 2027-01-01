@@ -3,35 +3,81 @@ import { type CSSProperties, type Key, type MouseEvent, type ReactNode, useEffec
 import { moveWithArrows } from "./arrows.ts";
 import type { Attributes } from "./attributes.ts";
 import { Button, IconButton } from "./button.tsx";
-import { SearchField } from "./form.tsx";
 import { Icon, type IconName, type IconPath } from "./icon.tsx";
 import { Link } from "./link.tsx";
-import { Highlight } from "./search.tsx";
-import type { Tone } from "./tone.ts";
 
-interface MenuProps extends Attributes {
+interface OpenedProps {
+  /** Of the button that opens it, this is the popoverTarget. */
+  id: string;
+  label: string;
+  /** Which edge of the button it keeps to. */
+  align?: "start" | "end";
+  width?: number;
+  /** It is the panel of Select and Picker, which is at least as wide as its button, and on a phone a sheet at the bottom. */
+  choices?: boolean;
+  onOpen?: (open: boolean) => void;
+  /** A MenuItem closes it by itself. For anything else that is a choice, this can be a function: it is given what closes it. */
+  children: ReactNode | ((close: () => void) => ReactNode);
+}
+
+/** What a button opens below it. */
+export function Opened({ id, label, align = "end", width, choices, onOpen, children }: OpenedProps) {
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDivElement>(null);
+  const close = () => menu.current?.hidePopover();
+  const turn = (next: boolean) => {
+    setOpen(next);
+    onOpen?.(next);
+  };
+  const onClick = (event: MouseEvent) => {
+    if ((event.target as Element).closest(".he-menu-item")) close();
+  };
+  return (
+    <div
+      ref={menu}
+      id={id}
+      popover="auto"
+      className="he-menu"
+      data-align={align}
+      data-choices={choices || undefined}
+      style={choices ? ({ "--he-wide": width && `${width}px` } as CSSProperties) : { width }}
+      aria-label={label}
+      onClick={onClick}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          // A search field would keep it to itself. And a dialog that the menu is in stays.
+          event.preventDefault();
+          close();
+        } else moveWithArrows(event, ".he-choices-head input, .he-menu-item");
+      }}
+      onBeforeToggle={(event) => event.newState === "open" && turn(true)}
+      onToggle={(event) => {
+        if (event.newState === "closed") return turn(false);
+        const first = (selector: string) => menu.current?.querySelector<HTMLElement>(selector);
+        const current = first('.he-menu-item:is([aria-current], [aria-selected="true"]), .he-day[aria-pressed="true"]');
+        current?.scrollIntoView({ block: "nearest" });
+        // So that one can type, or go through the choices with the arrow keys, at once. On a phone the keyboard would cover them.
+        const field = matchMedia("(max-width: 800px)").matches ? undefined : first(".he-choices-head input");
+        (field ?? current ?? first(".he-menu-item, .he-day:enabled"))?.focus({ preventScroll: true });
+      }}
+    >
+      {open && (typeof children === "function" ? children(close) : children)}
+    </div>
+  );
+}
+
+interface MenuProps extends Attributes, Pick<OpenedProps, "align" | "width" | "children"> {
   /** What the button opens, for screen readers and for a pointer resting on it. */
   label: string;
   /** What the button shows, unless it has words. */
   icon?: IconName | IconPath;
   /** The words on the button. */
   button?: ReactNode;
-  /** Which edge of the button it keeps to. */
-  align?: "start" | "end";
-  width?: number;
-  /** A MenuItem closes it by itself. For anything else that is a choice, this can be a function: it is given what closes the menu. */
-  children: ReactNode | ((close: () => void) => ReactNode);
 }
 
-/** A button, and what it opens below it: choices, facts, or a few controls. What is in it is there only while it is open. */
-export function Menu({ icon = "more", label, button, align = "end", width, children, ...rest }: MenuProps) {
+/** A button, and what it opens below it: things to do, facts, or a few controls. What is in it is there only while it is open. To choose one of many, use Select or Picker. */
+export function Menu({ icon = "more", label, button, align, width, children, ...rest }: MenuProps) {
   const id = useId();
-  const [open, setOpen] = useState(false);
-  const menu = useRef<HTMLDivElement>(null);
-  const close = () => menu.current?.hidePopover();
-  const onClick = (event: MouseEvent) => {
-    if ((event.target as Element).closest(".he-menu-item")) close();
-  };
   return (
     <>
       {button === undefined ? (
@@ -42,34 +88,9 @@ export function Menu({ icon = "more", label, button, align = "end", width, child
           <Icon name="chevron" />
         </Button>
       )}
-      <div
-        ref={menu}
-        id={id}
-        popover="auto"
-        className="he-menu"
-        data-align={align}
-        style={{ width }}
-        aria-label={label}
-        onClick={onClick}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") {
-            // A search field would keep it to itself. And a dialog that the menu is in stays.
-            event.preventDefault();
-            close();
-          } else moveWithArrows(event, ".he-picker-find input, .he-menu-item");
-        }}
-        onBeforeToggle={(event) => event.newState === "open" && setOpen(true)}
-        onToggle={(event) => {
-          if (event.newState === "closed") return setOpen(false);
-          const first = (selector: string) => menu.current?.querySelector<HTMLElement>(selector);
-          const current = first('.he-menu-item[aria-current], .he-day[aria-pressed="true"]');
-          current?.scrollIntoView({ block: "nearest" });
-          // So that one can type, or go through the choices with the arrow keys, at once.
-          (first(".he-picker-find input") ?? current ?? first(".he-menu-item, .he-day:enabled"))?.focus({ preventScroll: true });
-        }}
-      >
-        {open && (typeof children === "function" ? children(close) : children)}
-      </div>
+      <Opened id={id} label={label} align={align} width={width}>
+        {children}
+      </Opened>
     </>
   );
 }
@@ -87,100 +108,6 @@ interface MenuItemProps extends Attributes {
 export function MenuItem({ to, onClick, current, danger, children, ...rest }: MenuItemProps) {
   const common = { ...rest, className: "he-menu-item", "data-danger": danger || undefined, "aria-current": current || undefined, onClick, children };
   return to === undefined ? <button type="button" {...common} /> : <Link to={to} {...common} />;
-}
-
-export interface Option<T extends string = string> extends Attributes {
-  value: T;
-  /** At the left: a Face, or an Avatar. */
-  face?: ReactNode;
-  name: string;
-  sub?: string;
-  /** At the right, in the colour of the tone. */
-  side?: ReactNode;
-  tone?: Tone;
-}
-
-interface OptionsProps<T extends string> {
-  value?: T;
-  onChange: (value: T) => void;
-  options: readonly Option<T>[];
-  /** What the field asks for. */
-  filter?: string;
-  /** Said when no option has what was typed. */
-  none?: ReactNode;
-}
-
-function Options<T extends string>({ value, onChange, options, filter = "Filter", none = "Nothing has this in its name." }: OptionsProps<T>) {
-  const [query, setQuery] = useState("");
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const found = options.filter(({ name, sub = "" }) => {
-    const text = `${name} ${sub}`.toLowerCase();
-    return words.every((word) => text.includes(word));
-  });
-  return (
-    <>
-      <div
-        className="he-picker-find"
-        onKeyDown={(event) => {
-          if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
-          event.preventDefault(); // of the form it may be in
-          if (words.length) event.currentTarget.parentElement!.querySelector<HTMLElement>(".he-menu-item")?.click();
-        }}
-      >
-        <SearchField label={filter} value={query} onChange={setQuery} />
-      </div>
-      {/* As high as all of them, so that nothing moves while one types. */}
-      <div className="he-picker-found" style={{ "--he-count": options.length } as CSSProperties} data-short={!options.some((option) => option.sub) || undefined}>
-        {found.map(({ value: own, face, name, sub, side, tone = "soft", ...rest }) => (
-          <MenuItem key={own} {...rest} data-face={face !== undefined || undefined} current={own === value} onClick={() => onChange(own)}>
-            {face}
-            <span className="he-row-name">
-              <Highlight text={name} query={query} />
-            </span>
-            {sub && (
-              <span className="he-row-sub">
-                <Highlight text={sub} query={query} />
-              </span>
-            )}
-            {side !== undefined && (
-              <span className="he-row-side" data-tone={tone}>
-                {side}
-              </span>
-            )}
-          </MenuItem>
-        ))}
-        {found.length === 0 && <p>{none}</p>}
-      </div>
-    </>
-  );
-}
-
-interface PickerProps<T extends string> extends OptionsProps<T>, Attributes {
-  /** What is chosen with it. It stands on the button, before what was chosen. */
-  label: string;
-  align?: "start" | "end";
-  width?: number;
-}
-
-/** Chooses one of many, such as a run to compare with. What is typed narrows them down, and Enter takes the first. For a few, use Segments or Select. */
-export function Picker<T extends string>({ label, align = "start", width = 420, value, onChange, options, filter, none, ...rest }: PickerProps<T>) {
-  const chosen = options.find((option) => option.value === value);
-  return (
-    <Menu
-      {...rest}
-      label={label}
-      align={align}
-      width={width}
-      button={
-        <>
-          <span className="he-picker-label">{label}</span> {chosen?.face !== undefined && <span className="he-picker-face">{chosen.face}</span>}
-          {chosen?.name}
-        </>
-      }
-    >
-      <Options value={value} onChange={onChange} options={options} filter={filter} none={none} />
-    </Menu>
-  );
 }
 
 interface DialogProps extends Attributes {

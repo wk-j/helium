@@ -1,7 +1,8 @@
 "use client";
-import { type ComponentPropsWithRef, type MouseEvent, type ReactNode, useId } from "react";
+import { type ComponentPropsWithRef, type MouseEvent, type ReactNode, useContext, useId } from "react";
 import type { Attributes } from "./attributes.ts";
 import { classes } from "./classes.ts";
+import { FieldContext } from "./form.tsx";
 import { Icon, type IconName, type IconPath } from "./icon.tsx";
 import { Link } from "./link.tsx";
 import type { Tone } from "./tone.ts";
@@ -143,7 +144,7 @@ interface SegmentsProps<T extends string> extends Attributes {
 export function Segments<T extends string>({ label, value, onChange, choices, wide, ...rest }: SegmentsProps<T>) {
   const name = useId();
   return (
-    <div {...rest} className="he-segments" role="radiogroup" aria-label={label} data-wide={wide || undefined}>
+    <div {...useContext(FieldContext)} {...rest} className="he-segments" role="radiogroup" aria-label={label} data-wide={wide || undefined}>
       {choices.map((choice) => (
         <label key={choice.value} data-none={choice.count === 0 || undefined}>
           <input type="radio" name={name} checked={choice.value === value} disabled={choice.disabled} onChange={() => onChange(choice.value)} />

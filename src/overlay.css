@@ -18,41 +18,20 @@
   }
   /* The button that opens it is its anchor. Where a browser knows no anchors, it stays in the middle of the window. */
   @supports (position-area: bottom) {
-    .he-menu { inset: 0 0 0 12px; margin: 6px 0; position-area: bottom span-left; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
+    .he-menu { inset: 0 0 0 12px; margin: 6px 0; position-area: bottom span-left; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --he-lower, --he-lower flip-block; } /* Chrome tries no more than five */
     .he-menu[data-align="start"] { inset: 0 12px 0 0; position-area: bottom span-right; }
   }
+  /* Where it fits neither below nor above its button, it gets lower and scrolls: on the first side that leaves enough of it. */
+  @position-try --he-lower { min-height: min(160px, 33vh); max-height: calc(100% - 12px); }
   .he-menu:has(> .he-menu-item) { padding: 8px; }
   .he-menu-button > .he-icon { color: var(--color-text-secondary); rotate: 90deg; }
   .he-menu-button > span { overflow: hidden; max-width: 260px; text-overflow: ellipsis; }
   .he-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 6px 14px; border: 0; border-radius: 14px; background: none; color: inherit; font: 14px/20px var(--he-sans); text-align: left; cursor: pointer; }
   .he-menu-item:hover { background: var(--he-hover); }
   .he-menu-item:focus-visible { outline-offset: -2px; }
-  .he-menu-item[aria-current] { background: var(--color-status-running-bg); color: var(--color-status-running-text); font-weight: 700; }
+  .he-menu-item:is([aria-current], [aria-selected="true"]) { background: var(--color-status-running-bg); color: var(--color-status-running-text); font-weight: 700; }
   .he-menu-item[data-danger] { color: var(--color-status-fail-text); }
   .he-menu-item[data-danger]:hover { background: var(--color-status-fail-bg); }
-
-  /* The field stays, and only what was found scrolls. It takes no more room than there is, and opens on the other side where there is too little to choose from. */
-  .he-menu:has(> .he-picker-find) { max-height: min(460px, 80vh); }
-  .he-menu:popover-open:has(> .he-picker-find) { display: flex; flex-direction: column; gap: 8px; padding: 10px; overflow: hidden; }
-  @supports (position-area: bottom) {
-    .he-menu:popover-open:has(> .he-picker-find) { min-height: 200px; max-height: min(460px, 100% - 24px); position-try-order: most-height; }
-  }
-  .he-picker-find { flex: none; }
-  .he-picker-found { --he-option: 49px; flex: 0 1 calc(var(--he-count) * var(--he-option)); min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--color-border-default) transparent; }
-  .he-picker-found[data-short] { --he-option: 34px; }
-  .he-picker-found > p { padding: 10px 14px; color: var(--color-text-secondary); }
-  .he-picker-found > .he-menu-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; }
-  .he-picker-found > .he-menu-item[aria-current] > .he-row-sub { font-weight: 400; }
-  .he-picker-label { margin-right: 4px; color: var(--color-text-secondary); font-weight: 400; }
-  .he-picker-found:has([data-face]) { --he-option: 50px; }
-  .he-picker-found[data-short]:has([data-face]) { --he-option: 40px; }
-  .he-picker-found > .he-menu-item[data-face] { grid-template-columns: 28px minmax(0, 1fr) auto; }
-  .he-menu-item[data-face] > :first-child { grid-row: 1 / span 2; justify-self: center; }
-  .he-menu-item[data-face] > .he-row-sub { grid-column: 2; }
-  .he-menu-item[data-face] > .he-row-side { grid-column: 3; }
-  .he-menu-item[data-face]:not(:has(> .he-row-sub)) > * { grid-row: 1; }
-  .he-picker-face { display: inline-block; margin-right: 6px; vertical-align: -5px; }
-  .he-picker-face > :is(.he-face, .he-avatar) { width: 20px; height: 20px; font-size: 10px; }
 
   .he-dialog {
     --he-ground: var(--he-opened);
@@ -114,11 +93,6 @@
   @media (max-width: 800px) {
     .he-menu { margin-inline: 12px; }
     .he-menu-item { min-height: 44px; }
-    .he-picker-found[data-short] { --he-option: 44px; }
-    /* Beside its button there is no room for it, so it takes that of the whole window. */
-    @supports (position-area: bottom) {
-      .he-menu:has(> .he-picker-find) { inset: 0; position-area: bottom span-all; }
-    }
     .he-panel { right: 8px; bottom: 8px; width: calc(100vw - 16px); max-height: 75dvh; }
     .he-panel > header { padding-left: 18px; }
     .he-panel-body, .he-panel > footer { padding-inline: 18px; }
