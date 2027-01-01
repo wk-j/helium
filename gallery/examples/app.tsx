@@ -202,7 +202,7 @@ const Projects = () => (
   <>
     <PageHead title="Projects">
       <Button icon="plus">New project</Button>
-      <ArrowLink to="#/">About helium</ArrowLink>
+      <ArrowLink to="#/">About Helium</ArrowLink>
     </PageHead>
     <Lead title="Something waits in 4 of 7 projects" as="h2" />
     <div style={{ margin: "14px 0 26px" }}>

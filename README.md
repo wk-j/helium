@@ -1,4 +1,4 @@
-# helium
+# Helium
 
 React components in the style of argon and attest: pages that say what was found, what is still open, and since when.
 
@@ -8,7 +8,7 @@ The gallery is at **https://wk-j.github.io/helium/**. It shows every component w
 
 ## Use it
 
-helium is not on npm. Make a package of it, and install that in the app:
+Helium is not on npm. Make a package of it, and install that in the app:
 
 ```sh
 npm pack                                     # in this folder; builds first
@@ -39,4 +39,4 @@ createRoot(document.getElementById("root")!).render(
 
 ## Licences
 
-helium is under the MIT licence. The fonts are under the SIL Open Font License, see `src/fonts/LICENSE.txt`.
+Helium is under the MIT licence. The fonts are under the SIL Open Font License, see `src/fonts/LICENSE.txt`.

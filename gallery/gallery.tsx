@@ -28,7 +28,7 @@ export function Gallery({ page }: { page: string }) {
   const group = groups.find((g) => g.key === page);
   return (
     <Shell
-      brand={<Brand to="#/" name="helium" icon={<img src={new URL("./icon.svg", import.meta.url).href} alt="" width="20" height="20" />} />}
+      brand={<Brand to="#/" name="Helium" icon={<img src={new URL("./icon.svg", import.meta.url).href} alt="" width="20" height="20" />} />}
       title={group?.name ?? "Not found"}
       up={
         page !== "start" && (

@@ -9,6 +9,6 @@ export default defineConfig({
   plugins: [react()],
   publicDir: at("../src/static"),
   resolve: { alias: { "@wk-j/helium": at("../src/index.ts") } },
-  // No page in the style of helium needs inline or data: resources, so the strictest policy can be used. The gallery shows that it holds.
+  // No page in the style of Helium needs inline or data: resources, so the strictest policy can be used. The gallery shows that it holds.
   build: { assetsInlineLimit: 0, modulePreload: { polyfill: false } },
 });
