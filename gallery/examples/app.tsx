@@ -95,6 +95,9 @@ export function ExampleApp({ address }: { address: string }) {
               <View to="#/example/releases" note="too old" tone="quiet">
                 Release
               </View>
+              <View to="#/example/run" not="It was the first run of this build">
+                Changes
+              </View>
             </Views>
           }
           actions={
