@@ -95,6 +95,8 @@
   .he-panel > header > h2 { min-width: 0; overflow: hidden; font-size: 16px; line-height: 24px; text-overflow: ellipsis; white-space: nowrap; }
   .he-panel > header > [role="status"] { flex: 1; min-width: 0; color: var(--color-text-secondary); font-size: 13px; }
   .he-panel-body { flex: 0 1 auto; min-height: 0; padding: 4px 22px 16px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--color-border-default) transparent; }
+  /* This one is part of the page, which goes on scrolling where the panel has no more to show. */
+  .he-panel[data-wide] > .he-panel-body { overscroll-behavior: auto; }
   .he-panel > footer { padding: 4px 22px 16px; }
 
   /* The place is always there and takes no presses; only what is said in it does. */
