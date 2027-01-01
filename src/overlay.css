@@ -17,6 +17,9 @@
     white-space: normal;
     box-shadow: 0 6px 28px var(--color-shadow-lift);
   }
+  /* While it is open the page behind it rests: nothing there answers to the pointer, and a press there only closes the menu. */
+  :root:has(.he-menu:popover-open) :is(body, :is(.he-row-tools, .he-foot, .he-clock-foot) > :not(.he-menu)) { pointer-events: none; }
+  .he-menu { pointer-events: auto; }
   /* The button that opens it is its anchor. Where a browser knows no anchors, it stays in the middle of the window. */
   @supports (position-area: bottom) {
     .he-menu { inset: 0 0 0 12px; margin: 6px 0; position-area: bottom span-left; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --he-lower, --he-lower flip-block; } /* Chrome tries no more than five */

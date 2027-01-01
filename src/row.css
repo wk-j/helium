@@ -41,8 +41,9 @@
    */
   .he-joined { position: relative; isolation: isolate; border-radius: 14px; background: none; color: var(--color-text-primary); text-decoration: none; }
   .he-joined:focus-visible { outline-offset: -2px; }
-  .he-joined:not([aria-current]):hover, [data-tools]:hover > .he-joined:not([aria-current]) { --he-ground: var(--he-hover); }
-  .he-joined:not([aria-current]):hover::before, [data-tools]:hover > .he-joined:not([aria-current])::before { content: ""; position: absolute; z-index: -1; inset: 1px 12px 1px 0; border-radius: inherit; background: var(--he-hover); }
+  /* As long as its menu is open it looks pointed at, wherever the pointer is. */
+  .he-joined:not([aria-current]):hover, [data-tools]:is(:hover, :has(:popover-open)) > .he-joined:not([aria-current]) { --he-ground: var(--he-hover); }
+  .he-joined:not([aria-current]):hover::before, [data-tools]:is(:hover, :has(:popover-open)) > .he-joined:not([aria-current])::before { content: ""; position: absolute; z-index: -1; inset: 1px 12px 1px 0; border-radius: inherit; background: var(--he-hover); }
   .he-joined[aria-current] { --he-ground: var(--he-into, var(--color-status-running-bg)); z-index: 1; border-radius: var(--he-corners, 14px); background: var(--he-ground); }
   .he-joined[aria-current] > .he-row-name { font-weight: 700; }
   .he-joined[aria-current]::before, .he-joined[aria-current]::after { content: var(--he-join, none); position: absolute; right: 0; width: var(--he-curve); height: var(--he-curve); }
