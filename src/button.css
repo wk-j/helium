@@ -55,6 +55,12 @@
 
   .he-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
+  .he-pager { display: flex; align-items: center; gap: 4px; width: fit-content; }
+  .he-pager > strong { min-width: 64px; font-size: 13px; line-height: 20px; text-align: center; }
+  .he-pager > :first-child > .he-icon { rotate: 180deg; }
+  .he-pager > [aria-disabled] { opacity: 0.35; cursor: default; }
+  .he-pager > [aria-disabled]:hover { background: none; }
+
   .he-segments { display: flex; flex-wrap: wrap; gap: 2px; width: fit-content; padding: 3px; border-radius: 17px; background: var(--he-well); }
   .he-segments[data-wide] { width: 100%; }
   .he-segments > label { position: relative; flex: 0 0 auto; cursor: pointer; }

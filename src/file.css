@@ -1,0 +1,18 @@
+@layer helium.components {
+  .he-file { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+  .he-file-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px; }
+  .he-file-head > :first-child { flex: 1 1 240px; min-width: 0; }
+  .he-file-head h2 { font-size: 20px; line-height: 27px; overflow-wrap: anywhere; }
+  .he-file-none { padding: 12px 18px; color: var(--color-text-secondary); }
+  .he-file-cut { color: var(--color-text-secondary); font-size: 13px; }
+
+  .he-file > :is(img, video) { justify-self: start; max-width: 100%; height: auto; border-radius: 16px; background: var(--he-well); }
+  /* A page that sets no colours expects black on white. */
+  .he-file > iframe { width: 100%; height: var(--he-tallest, 70vh); border: 0; border-radius: 16px; background: #fff; color-scheme: light; }
+
+  .he-file-lines { display: flex; max-height: var(--he-tallest, 60vh); padding: 12px 0; overflow: auto; }
+  .he-file-lines:focus-visible { border-radius: 16px; outline-offset: -2px; }
+  .he-file-lines > pre { flex: 1 0 auto; padding-right: 18px; font-size: 13px; line-height: 20px; tab-size: 4; }
+  .he-file-lines > pre:only-child { flex: 1; min-width: 0; padding-left: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .he-file-lines > .he-file-numbers { position: sticky; left: 0; flex: none; min-width: 52px; padding: 0 14px; background: var(--he-ground); color: var(--color-text-secondary); text-align: right; user-select: none; }
+}

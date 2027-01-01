@@ -71,6 +71,43 @@ export const PressMark = ({ icon = "pass", tone = "pass" }: { icon?: IconName; t
   </span>
 );
 
+/** Where an arrow of a Pager leads, or what it does. */
+export interface Way {
+  label?: string;
+  to?: string;
+  onClick?: () => void;
+}
+
+const Turn = ({ way, label }: { way?: Way; label: string }) => {
+  const says = way?.label ?? label;
+  // At the end it is not disabled, which would take the focus away from who is going through by keyboard.
+  if (way?.to === undefined) return <IconButton icon="chevron" label={says} onClick={way?.onClick} aria-disabled={!way?.onClick || undefined} />;
+  return (
+    <Link to={way.to} className="he-icon-button" aria-label={says} title={says} onClick={way.onClick}>
+      <Icon name="chevron" />
+    </Link>
+  );
+};
+
+interface PagerProps {
+  /** What it goes through, for screen readers. */
+  label: string;
+  /** Without it, or with a label alone, there is nothing before. */
+  previous?: Way;
+  next?: Way;
+  /** Where one is: "2 of 5", or the days of a week. It is read out when it changes. */
+  children: ReactNode;
+}
+
+/** Goes through things one by one, such as failures, runs or weeks. */
+export const Pager = ({ label, previous, next, children }: PagerProps) => (
+  <div className="he-pager" role="group" aria-label={label}>
+    <Turn way={previous} label="Previous" />
+    <strong aria-live="polite">{children}</strong>
+    <Turn way={next} label="Next" />
+  </div>
+);
+
 /** Buttons beside each other. */
 export const Actions = ({ children }: { children: ReactNode }) => <div className="he-actions">{children}</div>;
 

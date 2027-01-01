@@ -22,6 +22,9 @@ const icons = {
   previous: "M12 3L5 8l7 5zM3 3v10",
   pause: "M5.5 3.5v9M10.5 3.5v9",
   resume: "M5 3l7.5 5L5 13z",
+  file: "M4 2.5h5l3 3v8H4zM9 2.5v3h3",
+  download: "M8 2.5V10M4.700 6.900L8 10.200l3.300-3.300M3 13.500h10",
+  external: "M9.500 3H13v3.500M13 3L7.500 8.500M7 4H3v9h9V9",
 } satisfies Record<Tone, string> & Record<string, string>;
 
 export type IconName = keyof typeof icons;

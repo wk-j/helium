@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Report</title>
+    <style>
+      body { margin: 24px; font: 15px/1.5 system-ui, sans-serif; }
+      td, th { padding: 4px 24px 4px 0; text-align: left; }
+    </style>
+  </head>
+  <body>
+    <h1>Checkout, 3 tests</h1>
+    <table>
+      <tr><th>Test</th><th>Result</th></tr>
+      <tr><td>Total of an empty cart is zero</td><td>passed</td></tr>
+      <tr><td>Totals with several discounts</td><td>failed</td></tr>
+      <tr><td>Amounts keep their currency</td><td>passed</td></tr>
+    </table>
+    <p id="script">No script of this page has run.</p>
+    <script>document.getElementById("script").textContent = "A script of this page has run.";</script>
+  </body>
+</html>

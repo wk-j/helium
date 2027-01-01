@@ -39,8 +39,28 @@
   .he-joined[aria-current]::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--he-curve) - 0.5px), var(--he-into) var(--he-curve)); }
   .he-joined[aria-current]::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent calc(var(--he-curve) - 0.5px), var(--he-into) var(--he-curve)); }
 
+  /* A row that opens in place. In a list the rows in it stand a little to the right, and the chosen one still runs into its page. */
+  .he-fold > .he-row { grid-template-columns: minmax(0, 1fr) auto 14px; }
+  .he-fold > .he-row[data-face] { grid-template-columns: 28px minmax(0, 1fr) auto 14px; }
+  .he-fold > .he-row > .he-row-side { grid-column: -3; }
+  .he-fold > .he-row > .he-icon:last-child { grid-row: 1 / span 2; grid-column: -2; color: var(--color-text-secondary); }
+  .he-fold > .he-row[aria-expanded="true"] > .he-icon:last-child { rotate: 90deg; }
+  .he-fold-in { padding-left: 14px; }
+  .he-row[data-face] + .he-fold-in { padding-left: 40px; }
+
+  /* On a page the open row and what is in it are one shape. */
+  .he-folds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .he-folds > .he-fold { border-radius: 20px; }
+  .he-folds > .he-fold[data-open] { --he-ground: var(--he-opened); --he-control: var(--he-well); margin-block: 4px; background: var(--he-ground); }
+  .he-folds > .he-fold > .he-row { padding-right: 16px; border-radius: 20px; }
+  .he-folds > .he-fold > .he-joined:not([aria-current]):hover::before { inset: 0; }
+  .he-folds > .he-fold[data-open] > .he-row > .he-row-name { font-weight: 700; white-space: normal; overflow-wrap: anywhere; }
+  .he-folds > .he-fold > .he-fold-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 4px 14px 14px; }
+  .he-folds > .he-fold > .he-row[data-face] + .he-fold-in { padding-left: 54px; }
+
   @media (max-width: 800px) {
     .he-row { min-height: 52px; }
     .he-row[data-short] { min-height: 40px; }
+    .he-folds > .he-fold > .he-row[data-face] + .he-fold-in { padding-left: 14px; }
   }
 }

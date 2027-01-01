@@ -3,7 +3,7 @@ export { type Tone, worstOf } from "./tone.ts";
 
 // Going somewhere, and doing something
 export { ArrowLink, Link, type LinkProps } from "./link.tsx";
-export { Actions, Button, ButtonLink, type ButtonProps, type Choice, IconButton, Press, PressMark, Segments } from "./button.tsx";
+export { Actions, Button, ButtonLink, type ButtonProps, type Choice, IconButton, Pager, Press, PressMark, Segments, type Way } from "./button.tsx";
 export { Command, CopyButton, HandOver, NothingToHandOver, useCopy } from "./copy.tsx";
 export { Icon, type IconName, iconNames } from "./icon.tsx";
 
@@ -19,7 +19,7 @@ export { Dialog, Menu, MenuItem } from "./overlay.tsx";
 export { Highlight, Hit, ResultGroup, SearchBox } from "./search.tsx";
 
 // Lists, and the parts of a page
-export { List, Row, RowGroup } from "./row.tsx";
+export { Fold, Folds, List, Row, RowGroup } from "./row.tsx";
 export { Foot, ListAndPage, Pair, Part } from "./page.tsx";
 export { Brand, LiveStatus, Shell, Sidebar, View, Views } from "./shell.tsx";
 
@@ -35,6 +35,7 @@ export { Track, useNow } from "./track.tsx";
 
 // Evidence
 export { type Check, Checks, type Column, Diff, type DiffLine, Printed, Table } from "./evidence.tsx";
+export { type FileKind, FileView } from "./file.tsx";
 
 // Themes
 export { LookChoices, LookMenu, type Mode, modes, type Theme, themes, useLook } from "./look.tsx";
