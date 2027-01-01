@@ -65,7 +65,8 @@
   }
   .he-app[aria-busy] .he-sheet { opacity: 0.6; transition: opacity 0.2s 0.3s; }
 
-  .he-sidebar { --he-into: var(--he-sheet); --he-ground: var(--he-desk); min-width: 0; padding-block: 18px 32px; }
+  /* In light a row that is pointed at is halfway to the chosen one: the usual colour can hardly be told from the desk. */
+  .he-sidebar { --he-into: var(--he-sheet); --he-ground: var(--he-desk); --he-hover: light-dark(color-mix(in oklab, var(--he-desk), var(--he-sheet)), var(--color-bg-neutral)); min-width: 0; padding-block: 18px 32px; }
   .he-sidebar > h2 { padding: 6px 20px 12px 16px; overflow: hidden; font-size: 21px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
   .he-sidebar > h2 > a { color: inherit; }
   /* Two lines that divide their width each in its own way. */
