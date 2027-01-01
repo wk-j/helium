@@ -67,6 +67,7 @@
     .he-menu::backdrop { background: color-mix(in srgb, var(--color-bg-canvas) 72%, transparent); }
     .he-menu-head, .he-menu-head:not([data-many]) { display: flex; margin-bottom: 6px; }
     .he-menu-head > h3 { font-size: 17px; line-height: 24px; }
+    .he-menu:not(:has(.he-menu-item, .he-menu-group, .he-look), [data-choices]) > .he-menu-head { padding-left: 0; } /* above plain text, and not above rows with an edge of their own */
     .he-menu-item { min-height: 44px; }
   }
 

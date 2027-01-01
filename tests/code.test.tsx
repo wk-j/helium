@@ -71,6 +71,11 @@ test("without a language, and when it is very long, code is one text", () => {
   expect([parts("const a = 1;"), parts("const a = 1;", "ts"), parts("const a = 1;\n".repeat(5000), "ts")]).toEqual([0, 4, 0]);
 });
 
+test("a word can be drawn in another way, with its colour or without one", () => {
+  const { container } = render(<Code language="json" show={(text) => text.split(/(\$)/).map((part, i) => (i % 2 ? <b key={i}>hidden</b> : part))}>{'{"a": "$", $}'}</Code>);
+  expect([container.textContent, [...container.querySelectorAll("b")].map((b) => b.parentElement!.dataset.token)]).toEqual(['{"a": "hidden", hidden}', ["string", undefined]]);
+});
+
 test("a command and a file show their code in colours", () => {
   const found = (shown: React.ReactElement) => [...render(shown).container.querySelectorAll("[data-token]")].map((word) => word.textContent);
   expect(found(<Command language="sh">argon push --all</Command>)).toEqual(["argon", "--all"]);
