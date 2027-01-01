@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import type { Attributes } from "./attributes.ts";
+import { Code } from "./code.tsx";
 import { Icon } from "./icon.tsx";
 import { Block } from "./surface.tsx";
+import { languageOf } from "./syntax.ts";
 import { Facts } from "./text.tsx";
 
 interface AnyFile extends Attributes {
@@ -42,7 +44,9 @@ function Lines({ name, text }: { name: string; text: string }) {
             {numbers}
           </pre>
         )}
-        <pre>{text}</pre>
+        <pre>
+          <Code language={languageOf(name)}>{text}</Code>
+        </pre>
       </div>
     </Block>
   );
@@ -73,7 +77,7 @@ function shownOf(name: string, file: Content) {
   }
 }
 
-/** A file: its name, what it holds, and the ways to open and download it. These links are not for the app's router, so they do not go through it. */
+/** A file: its name, what it holds, and the ways to open and download it. Code has colours, by the end of its name. These links are not for the app's router, so they do not go through it. */
 export function FileView({ name, facts, actions, cut, children, ...file }: AnyFile & Content) {
   const { kind, text, src, ...rest } = file;
   return (

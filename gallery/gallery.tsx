@@ -1,4 +1,4 @@
-import { ArrowLink, Brand, Cards, Command, CopyButton, Face, hueOf, Lead, LookMenu, modes, Notice, Pill, Row, Shell, Sidebar, SummaryCard, Swatch, themes, type Tone } from "@wk-j/helium";
+import { ArrowLink, Brand, Cards, Command, Face, hueOf, Lead, LookMenu, modes, Notice, Pill, Row, Shell, Sidebar, SummaryCard, Swatch, themes, type Tone } from "@wk-j/helium";
 import type { ComponentType, ReactNode } from "react";
 
 interface Demo {
@@ -74,10 +74,7 @@ export function Gallery({ page }: { page: string }) {
                     </div>
                     <details className="he-part demo-code">
                       <summary>Code</summary>
-                      <div className="he-well he-command">
-                        <pre>{code}</pre>
-                        <CopyButton text={code} label="Copy the code" />
-                      </div>
+                      <Command language="tsx">{code}</Command>
                     </details>
                   </div>
                 </section>
@@ -101,7 +98,7 @@ const Say = ({ title, children }: { title: string; children: ReactNode }) => (
 const Start = () => (
   <div className="demos">
     <Say title="Put it around an app">
-      <Command title="main.tsx">{`import { Helium } from "@wk-j/helium";
+      <Command title="main.tsx" language="tsx">{`import { Helium } from "@wk-j/helium";
 import "@wk-j/helium/fonts.css";
 import "@wk-j/helium/styles.css";
 
@@ -110,7 +107,7 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </Helium>,
 );`}</Command>
-      <Command title="index.html, so that the chosen theme is there before the page is painted">{`<script src="/look.js" data-key="my-app"></script>`}</Command>
+      <Command title="index.html, so that the chosen theme is there before the page is painted" language="html">{`<script src="/look.js" data-key="my-app"></script>`}</Command>
     </Say>
     <Say title="What makes the style">
       <ul className="rules">

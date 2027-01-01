@@ -13,7 +13,7 @@ export default function Demo() {
         <Well tone="blocked" title="Evidence">
           Production still runs the version before the fix, so this can only be tried after the release.
         </Well>
-        <Command title="Command">shop release run checkout --build 60f871d6</Command>
+        <Command title="Command" language="sh">shop release run checkout --build 60f871d6</Command>
       </div>
     </Card>
   );

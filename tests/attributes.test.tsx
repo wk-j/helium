@@ -29,6 +29,7 @@ const components: Record<string, ReactElement> = {
   Clock: <h.Clock label="x" rows={[]} now={0} />,
   Coil: <h.Coil of={3} />,
   ColumnChart: <h.ColumnChart label="x" columns={[]} />,
+  Code: <h.Code>x</h.Code>,
   Command: <h.Command>x</h.Command>,
   CopyButton: <h.CopyButton text="x" />,
   Crumbs: <h.Crumbs of={[]} />,

@@ -30,6 +30,9 @@ function mix(a: Rgb, b: Rgb, share: number): Rgb {
   return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
 }
 
+/** How much of its hue a word of code has. */
+const share = Number(/--he-read: (\d+)%/.exec(await Bun.file(new URL("../src/code.css", import.meta.url)).text())![1]) / 100;
+
 const surfaces = ["bg-canvas", "bg-surface-low", "bg-surface", "bg-well", "bg-neutral"];
 const tones = ["pass", "fail", "blocked", "quiet", "running"];
 
@@ -48,6 +51,10 @@ describe.each([...themes])("%s", (theme) => {
     // A hue never colours words, so it has to be seen as a shape.
     const faint = [1, 2, 3, 4, 5, 6].flatMap((hue) => surfaces.map((on) => ({ hue, on, contrast: contrast(at(`hue-${hue}`), at(on)) }))).filter((p) => p.contrast < (theme === "contrast" ? 4.5 : 3));
     expect(faint).toEqual([]);
+
+    // Only in code it does, mixed with the colour of the text.
+    const unread = [1, 2, 3, 4, 6].flatMap((hue) => ["bg-well", "bg-surface", "bg-surface-low"].map((on) => ({ hue, on, contrast: contrast(mix(at(`hue-${hue}`), at("text-primary"), share), at(on)) }))).filter((p) => p.contrast < least);
+    expect(unread).toEqual([]);
 
     const press = mode === "light" ? at("status-running-text") : mix(at("status-running-line"), linear("#14003a"), 0.6);
     expect(contrast(press, [1, 1, 1])).toBeGreaterThanOrEqual(4.5);

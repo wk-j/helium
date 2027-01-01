@@ -341,7 +341,7 @@ const Releases = () => (
                 </li>
               ))}
             </ul>
-            <Command>{`ledger release run ${key} --build 60f871d6`}</Command>
+            <Command language="sh">{`ledger release run ${key} --build 60f871d6`}</Command>
           </Card>
         ))}
       </div>
@@ -444,7 +444,7 @@ function Run({ chosen }: { chosen?: string }) {
           <Printed title="Printed">{check.printed}</Printed>
         </Block>
       )}
-      <Command title="Command">{`npm test -- ${open}`}</Command>
+      <Command title="Command" language="sh">{`npm test -- ${open}`}</Command>
       <Facts>
         <span>62 ms</span>
         <span>15 Jan 09:12</span>

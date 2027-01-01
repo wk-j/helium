@@ -1,0 +1,10 @@
+@layer helium.components {
+  /* It has the font of what it stands in. The only words with a hue: it tells their kinds apart. Some text in it makes it dark enough to read. */
+  .he-code { --he-read: 85%; font: inherit; }
+  .he-code > [data-token="name"] { color: color-mix(in oklab, var(--color-hue-1) var(--he-read), var(--color-text-primary)); }
+  .he-code > [data-token="key"] { color: color-mix(in oklab, var(--color-hue-2) var(--he-read), var(--color-text-primary)); }
+  .he-code > [data-token="string"] { color: color-mix(in oklab, var(--color-hue-3) var(--he-read), var(--color-text-primary)); }
+  .he-code > [data-token="keyword"] { color: color-mix(in oklab, var(--color-hue-4) var(--he-read), var(--color-text-primary)); }
+  .he-code > [data-token="value"] { color: color-mix(in oklab, var(--color-hue-6) var(--he-read), var(--color-text-primary)); }
+  .he-code > :is([data-token="comment"], [data-token="mark"]) { color: var(--color-text-secondary); }
+}

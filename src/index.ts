@@ -47,7 +47,9 @@ export { SystemMap } from "./map.tsx";
 
 // Evidence
 export { type Check, Checks, type Column, Diff, type DiffLine, Printed, Table } from "./evidence.tsx";
+export { Code } from "./code.tsx";
 export { type FileKind, FileView } from "./file.tsx";
+export type { Language } from "./syntax.ts";
 export { Log, type LogLine } from "./log.tsx";
 
 // Themes

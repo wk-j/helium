@@ -9,6 +9,7 @@ How to install helium and load its styles is in the [README](../README.md#use-it
 - **Your own styles win** over those of helium without `!important`, because all of helium lies in cascade layers.
 - **`id` and `data-*`** can be given to every component that draws something, for tests or your own styles: `<Row data-testid="run-77" … />`. They go to its outermost element; of a `Row`, a `SummaryCard` and a `Menu` to what one presses. What is given as data, such as an `Option` of a `Picker`, can have them, too. Buttons and fields also take a `ref` and all other attributes of theirs.
 - **A strict Content-Security-Policy works** for the styles: nothing is inline, and nothing is a `data:` address. A few components set sizes with the `style` property, which React does by script, and that is allowed.
+- **`Code`** gives each kind of word its colour, in `css`, `html`, `js`, `json`, `sh`, `toml`, `ts`, `tsx` and `yaml`, without another package. `Command` takes the same `language`, and `FileView` knows it by the end of the name. Text over 50,000 characters stays as it is.
 - **`FileView`** shows files that others made, so a page (HTML) is shown without its scripts and apart from the app. A PDF cannot be shown that way: have the server send it as `application/pdf`, with `X-Content-Type-Options: nosniff`. The Content-Security-Policy has to allow where the files come from, in `img-src`, `media-src` and `frame-src`.
 
 ## Without React

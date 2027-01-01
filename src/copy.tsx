@@ -2,7 +2,9 @@
 import { type ReactNode, useEffect, useState } from "react";
 import type { Attributes } from "./attributes.ts";
 import { Button, IconButton, Press, PressMark } from "./button.tsx";
+import { Code } from "./code.tsx";
 import type { IconName, IconPath } from "./icon.tsx";
+import type { Language } from "./syntax.ts";
 import { Caption } from "./text.tsx";
 import type { Tone } from "./tone.ts";
 
@@ -46,12 +48,21 @@ export function CopyButton({ text, label = "Copy", children, ...rest }: { text: 
   );
 }
 
-/** A command, and the button that copies it. */
-export const Command = ({ title, children, ...rest }: { title?: string; children: string } & Attributes) => (
+interface CommandProps extends Attributes {
+  title?: string;
+  /** Gives each kind of word its colour, such as "sh" for a command. */
+  language?: Language;
+  children: string;
+}
+
+/** A command, or any other code, and the button that copies it. */
+export const Command = ({ title, language, children, ...rest }: CommandProps) => (
   <div {...rest} className="he-well he-command">
     {title && <h3>{title}</h3>}
-    <pre>{children}</pre>
-    <CopyButton text={children} label="Copy the command" />
+    <pre>
+      <Code language={language}>{children}</Code>
+    </pre>
+    <CopyButton text={children} label={language === undefined || language === "sh" ? "Copy the command" : "Copy the code"} />
   </div>
 );
 
