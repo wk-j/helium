@@ -2,6 +2,7 @@
   .he-menu {
     --he-ground: var(--he-opened);
     --he-control: var(--he-well);
+    --he-hover: var(--color-bg-neutral); /* its button may lie on the desk, which has another */
     max-width: calc(100vw - 32px);
     max-height: min(560px, 80vh);
     padding: 12px;

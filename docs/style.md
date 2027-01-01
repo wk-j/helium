@@ -3,9 +3,9 @@
 | Rule | In the code |
 |---|---|
 | Three surfaces, each lighter than the one below. Nothing needs a border. | `Shell`, `ListAndPage`, `Card`. A surface sets `--he-ground`, and what lies on it takes that up. |
-| A chosen row runs into what it opened. | `Row current` in a `List` or `Sidebar`, and `Fold`, which opens in place |
+| What is chosen runs into what it opened. | `Row current` in a `List` or `Sidebar`, `Tabs` above the sheet, and `Fold`, which opens in place |
 | A colour is an outcome: `pass`, `fail`, `blocked`, `quiet`, `running`, or `soft` for none yet. A word or an icon always says the same. | `tone`, in the page `data-tone` |
-| What needs a colour only to be told apart, such as projects, has one of six hues. None of them looks like an outcome. It never colours words, and the name always stands beside it. | `hue`, in the page `data-hue`: `Swatch`, `Meter`, `ColumnChart` |
+| What needs a colour only to be told apart, such as projects, has one of six hues. None of them looks like an outcome. It never colours words, and the name always stands beside it. | `hue`, in the page `data-hue`: `Swatch`, `Tabs`, `Meter`, `ColumnChart` |
 | Lines mean something. How long one is says how long it took, and a dotted one says that nothing holds. | `Clock`, `Steps`, `Track`, `Change`, `Threads`, `SystemMap` |
 | What comes up again has a creature, so one is found without reading. Its face says how it is. | `Face`, and `Cast` around a page, so that no two look alike |
 | A person has the picture they chose. | `Avatar` |

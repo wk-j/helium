@@ -29,6 +29,7 @@ export { Fold, Folds, List, More, Row, RowGroup } from "./row.tsx";
 export { moved } from "./move.tsx";
 export { Foot, ListAndPage, Pair, Part } from "./page.tsx";
 export { Brand, type Crumb, Crumbs, LiveStatus, Shell, Sidebar, View, Views } from "./shell.tsx";
+export { Tab, type TabProps, Tabs } from "./tabs.tsx";
 
 // Creatures, and people
 export { Avatar, type AvatarChoice, AvatarChoices } from "./avatar.tsx";

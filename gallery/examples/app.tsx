@@ -16,6 +16,7 @@ import {
   Highlight,
   Hit,
   Icon,
+  IconButton,
   Lead,
   LineChart,
   ListAndPage,
@@ -34,8 +35,11 @@ import {
   Shell,
   Sidebar,
   SummaryCard,
+  Tab,
+  Tabs,
   View,
   Views,
+  hueOf,
 } from "@wk-j/helium";
 import { useState } from "react";
 import { checks, day, done, now, passed, projects, runs } from "./data.ts";
@@ -45,7 +49,7 @@ const brief = (what: string) => `Close what is left: ${what}. Fix the cause, run
 /** A small app in the style: projects, one of them, and a run of it. */
 export function ExampleApp({ address }: { address: string }) {
   const [path, search] = address.split("?");
-  const page = path!.split("/")[2] ?? "";
+  const [, , page = "", place, view] = path!.split("/");
   const [live, setLive] = useState(true);
   const [query, setQuery] = useState("");
   const common = {
@@ -101,6 +105,42 @@ export function ExampleApp({ address }: { address: string }) {
           }
         >
           <Run chosen={new URLSearchParams(search).get("check") ?? undefined} />
+        </Shell>
+      ) : page === "tabs" ? (
+        // The same for people who go from one project to another all day: these are in the bar, and there is no list at the side.
+        <Shell
+          {...common}
+          tabs={
+            <Tabs label="Projects" of={[{ to: "#/example/tabs", name: "All projects", current: !place }, ...[...projects, ...done].map(({ name }, i) => ({ to: `#/example/tabs/${name}`, name, hue: hueOf(i + 1), current: name === place }))]}>
+              <IconButton icon="plus" label="New project" size={16} />
+            </Tabs>
+          }
+          title={place && place !== "help" ? place : undefined}
+          tools={
+            <>
+              <Tab to="#/example/tabs/help" name="Help" current={place === "help"} />
+              <LookMenu />
+            </>
+          }
+          views={
+            place &&
+            place !== "help" && (
+              <Views label={`Views of ${place}`}>
+                <View to={`#/example/tabs/${place}`} current={!view}>
+                  Issues
+                </View>
+                <View to={`#/example/tabs/${place}/releases`} current={view === "releases"} note="blocked" tone="blocked">
+                  Releases
+                </View>
+                <View to={`#/example/tabs/${place}/trends`} current={view === "trends"}>
+                  Trends
+                </View>
+              </Views>
+            )
+          }
+          actions={place && place !== "help" && <Button>People</Button>}
+        >
+          {place === "help" ? <PageHead title="Help" /> : !place ? <Projects /> : view === "releases" ? <Releases /> : view === "trends" ? <Trends /> : <Issues />}
         </Shell>
       ) : (
         <Shell

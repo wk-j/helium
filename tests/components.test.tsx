@@ -3,7 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { type ReactNode, type SyntheticEvent, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ArrowLink, Block, Button, ButtonLink, Card, Checks, CopyButton, Crumbs, Dialog, Field, FileView, Fold, Folds, Helium, Highlight, Hit, Input, type LinkProps, List, LiveStatus, Log, More, Outcome, Pager, Picker, ResultGroup, Row, RowGroup, SearchBox, SearchField, Segments, SummaryCard, SystemMap, TextArea, View } from "../src/index.ts";
+import { ArrowLink, Block, Button, ButtonLink, Card, Checks, CopyButton, Crumbs, Dialog, Field, FileView, Fold, Folds, Helium, Highlight, Hit, Input, type LinkProps, List, LiveStatus, Log, More, Outcome, Pager, Picker, ResultGroup, Row, RowGroup, SearchBox, SearchField, Segments, SummaryCard, SystemMap, Tab, TextArea, View } from "../src/index.ts";
 
 const text = (element: Element) => element.textContent!.replace(/\s+/g, " ").trim();
 
@@ -23,9 +23,10 @@ test("everything that leads somewhere goes through the link of the router", () =
       </Pager>
       <Crumbs of={[{ name: "j", to: "/j" }, { name: "here" }]} />
       <SystemMap label="Map" nodes={[{ key: "k", name: "k", to: "/k", checks: [{ key: "l", tone: "pass", name: "l", to: "/l" }] }]} edges={[]} />
+      <Tab to="/m" name="m" />
     </Helium>,
   );
-  expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"].map((path) => `/app/${path}`));
+  expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m"].map((path) => `/app/${path}`));
 });
 
 test("the status that leads to the open page says so", () => {

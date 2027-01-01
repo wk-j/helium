@@ -11,7 +11,9 @@ interface ShellProps extends Attributes {
   brand: ReactNode;
   /** Beside the brand, such as LiveStatus. */
   status?: ReactNode;
-  /** The name of what is open. A page without one says its name on the sheet, with PageHead. */
+  /** Tabs, for an app whose projects have their own views. The bar then lies on the desk, and the sheet begins with the views and the actions. */
+  tabs?: ReactNode;
+  /** The name of what is open. A page without one says its name on the sheet, with PageHead. With tabs it is only read out, as the open one shows it. */
   title?: ReactNode;
   /** The title is a sentence, so it may take two lines. */
   long?: boolean;
@@ -33,36 +35,44 @@ interface ShellProps extends Attributes {
 }
 
 /** What stays while pages change: the bar at the top, the list at the side, and the sheet with the page. */
-export const Shell = ({ brand, status, title, long, up, search, tools, views, actions, sidebar, sidebarBelow, busy, children, ...rest }: ShellProps) => (
-  <div {...rest} className="he-app" data-sidebar={sidebar ? (sidebarBelow ? "below" : "beside") : undefined} data-views={views || actions ? "" : undefined} aria-busy={busy || undefined}>
-    <header className="he-top">
-      <div className="he-places">
-        {brand}
-        {status}
-      </div>
-      <div className="he-bar">
-        {up && <div className="he-up">{up}</div>}
-        {title && (
-          <h1 className="he-title" data-long={long || undefined} title={typeof title === "string" ? title : undefined}>
-            {title}
-          </h1>
-        )}
-        {search}
-        {tools && <div className="he-tools">{tools}</div>}
-      </div>
-      {(views || actions) && (
-        <div className="he-view-row">
-          {views}
-          {actions && <div className="he-view-actions">{actions}</div>}
-        </div>
+export const Shell = ({ brand, status, tabs, title, long, up, search, tools, views, actions, sidebar, sidebarBelow, busy, children, ...rest }: ShellProps) => {
+  const name = (
+    <>
+      {up && <div className="he-up">{up}</div>}
+      {title && (
+        <h1 className={tabs ? "he-only-read" : "he-title"} data-long={long || undefined} title={typeof title === "string" ? title : undefined}>
+          {title}
+        </h1>
       )}
-    </header>
-    <div className="he-layout">
-      {sidebar}
-      <main className="he-sheet">{children}</main>
+    </>
+  );
+  return (
+    <div {...rest} className="he-app" data-tabs={tabs ? "" : undefined} data-sidebar={sidebar ? (sidebarBelow ? "below" : "beside") : undefined} data-views={views || actions ? "" : undefined} aria-busy={busy || undefined}>
+      <header className="he-top">
+        <div className="he-places">
+          {brand}
+          {status}
+        </div>
+        <div className="he-bar">
+          {tabs ?? name}
+          {search}
+          {tools && <div className="he-tools">{tools}</div>}
+        </div>
+        {(tabs || views || actions) && (
+          <div className="he-view-row">
+            {tabs && name}
+            {views}
+            {actions && <div className="he-view-actions">{actions}</div>}
+          </div>
+        )}
+      </header>
+      <div className="he-layout">
+        {sidebar}
+        <main className="he-sheet">{children}</main>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 /** The name of the app, and its sign. */
 export const Brand = ({ to, name, icon, ...rest }: { to: string; name: string; icon?: ReactNode } & Attributes) => (

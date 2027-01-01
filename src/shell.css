@@ -3,11 +3,12 @@
   .he-app[data-views] { --he-top: 118px; }
   /*
    * The top is the top of the page's sheet, and stays when the rest scrolls. .he-sheet is the rest of it. Each goes 24px
-   * behind the other, so that the shadow at their sides has no gap where they meet.
+   * behind the other, so that the shadow at their sides has no gap where they meet. The top is cut 1px below its end: that may
+   * lie between two pixels, and a line of the desk would show there.
    */
   .he-top { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; height: var(--he-top); padding: 8px 44px 0 40px; background: var(--he-desk); }
   .he-app[data-views] .he-top { grid-template-rows: calc(var(--he-bar) - 8px) auto; }
-  .he-top::before { content: ""; position: absolute; z-index: -1; inset: 8px 20px -24px 16px; border-radius: 24px 24px 0 0; background: var(--he-sheet); box-shadow: 0 3px 14px var(--color-shadow-lift); clip-path: inset(-16px -16px 24px); }
+  .he-top::before { content: ""; position: absolute; z-index: -1; inset: 8px 20px -24px 16px; border-radius: 24px 24px 0 0; background: var(--he-sheet); box-shadow: 0 3px 14px var(--color-shadow-lift); clip-path: inset(-16px -16px 23px); }
   .he-places { --he-ground: var(--he-sheet); display: flex; align-items: center; justify-self: start; gap: 10px; }
   .he-brand { display: flex; align-items: center; gap: 8px; color: var(--color-text-primary); font-weight: 700; }
   .he-live { display: flex; align-items: center; gap: 7px; padding: 5px 11px; border: 0; border-radius: 14px; background: none; color: var(--color-text-primary); font: 700 13px/18px var(--he-sans); white-space: nowrap; }
@@ -77,6 +78,21 @@
   .he-sidebar .he-row-sub { flex: 1 1 0; min-width: 0; }
   .he-sidebar .he-faces { --he-rim: 2px; }
 
+  /* With tabs the bar lies on the desk. The row with the views is the top of the sheet, and is there also when it is empty. */
+  .he-app[data-tabs] { --he-bar: 56px; --he-top: 76px; }
+  .he-app[data-tabs][data-views] { --he-top: 112px; }
+  .he-app[data-tabs] .he-top { grid-template-rows: calc(var(--he-bar) - 8px) minmax(0, 1fr); padding-bottom: 0; }
+  .he-app[data-tabs] .he-top::before { content: none; }
+  .he-app[data-tabs] :is(.he-places, .he-bar) { --he-ground: var(--he-desk); --he-control: var(--he-sheet); --he-hover: light-dark(color-mix(in oklab, var(--he-desk), var(--he-sheet)), var(--color-bg-neutral)); height: 48px; }
+  .he-app[data-tabs] .he-bar { padding-left: 20px; }
+  .he-app[data-tabs] .he-tabs { flex: 1; }
+  .he-app[data-tabs] .he-bar > :is(.he-search, .he-search-box) { flex-basis: 220px; }
+  .he-app[data-tabs] .he-tools { gap: 12px; height: 48px; margin-right: -12px; }
+  .he-app[data-tabs] .he-view-row { position: relative; align-self: stretch; }
+  .he-app[data-tabs][data-views] .he-view-row { padding-top: 6px; }
+  .he-app[data-tabs] .he-view-row::before { content: ""; position: absolute; z-index: -1; inset: 0 -24px -24px; border-radius: 24px 24px 0 0; background: var(--he-sheet); box-shadow: 0 3px 14px var(--color-shadow-lift); clip-path: inset(-3px -16px 23px); }
+  .he-app[data-tabs] .he-sheet { --he-pad-top: 33px; }
+
   @media (min-width: 801px) {
     /* The list lies on the desk beside the sheet, so that the chosen row can run into it. The brand is above it. */
     .he-app[data-sidebar] .he-top { grid-template-columns: 240px minmax(0, 1fr); padding-left: 32px; }
@@ -85,6 +101,11 @@
     .he-app[data-sidebar] .he-view-row { grid-column: 2; padding-left: 32px; }
     .he-app[data-sidebar] .he-layout { display: grid; grid-template-columns: 256px minmax(0, 1fr); align-items: start; }
     .he-app[data-sidebar] .he-sheet { --he-pad-left: 32px; }
+    .he-app[data-tabs][data-sidebar] .he-bar { padding-left: 0; }
+    .he-app[data-tabs][data-sidebar] .he-view-row::before { left: 0; }
+    /* Here the tabs begin where the sheet does, so the first one goes straight down into it. */
+    .he-app[data-sidebar] .he-tabs[data-first] > [aria-current]::before { content: none; }
+    .he-app[data-sidebar]:has(.he-tabs[data-first]) .he-view-row::before { border-top-left-radius: 0; }
     .he-sidebar {
       --he-join: "";
       --he-corners: 14px 0 0 14px;
@@ -103,7 +124,7 @@
     .he-title[data-long] { font-size: 18px; line-height: 27px; }
   }
   @media (max-width: 800px) {
-    .he-app, .he-app[data-views] { --he-top: 0px; }
+    .he-app, .he-app[data-views], .he-app[data-tabs], .he-app[data-tabs][data-views] { --he-top: 0px; }
     .he-top, .he-app[data-views] .he-top { position: relative; display: flex; flex-wrap: wrap; gap: 8px 12px; height: auto; padding: 16px 28px 4px; }
     .he-top::before { inset-inline: 12px; }
     .he-bar, .he-view-row { display: contents; }
@@ -124,7 +145,26 @@
     .he-sidebar > h2 { padding-top: 12px; }
     /* What a search found takes the place of the page. */
     .he-search-results { position: static; width: auto; max-height: none; margin: 4px -12px 0; padding-inline: 0; background: none; box-shadow: none; }
-    .he-app:has(.he-search-results) :is(.he-title, .he-up, .he-views, .he-view-actions, .he-layout) { display: none; }
+    .he-app:has(.he-search-results) :is(.he-title, .he-up, .he-views, .he-view-actions, .he-layout, .he-tabs) { display: none; }
+    .he-app[data-tabs]:has(.he-search-results) .he-view-row { display: none; }
+
+    /* The tabs have a line of their own, from one edge of the sheet to the other. */
+    .he-app[data-tabs] .he-top { gap: 0 12px; padding: 8px 12px 0; }
+    .he-app[data-tabs] .he-top::after { content: none; }
+    .he-app[data-tabs] .he-places { padding-left: 16px; }
+    .he-app[data-tabs] .he-tools { margin: 0 8px 0 auto; }
+    /* Apart from the tabs, it is a shape of its own. */
+    .he-app[data-tabs] .he-tools > .he-tab { height: 40px; margin-bottom: 4px; padding-bottom: 0; border-radius: 14px; }
+    .he-app[data-tabs] .he-tools > .he-tab::before, .he-app[data-tabs] .he-tools > .he-tab::after { content: none; }
+    .he-app[data-tabs] .he-bar > :is(.he-search, .he-search-box) { flex-basis: 100%; margin: 4px 0; }
+    .he-app[data-tabs] .he-tabs { order: 4; flex: 1 0 100%; margin-top: 2px; }
+    .he-tabs[data-first] > [aria-current]::before { content: none; }
+    .he-app:has(.he-tabs[data-first]) .he-view-row::before { border-top-left-radius: 0; }
+    .he-app[data-tabs] .he-view-row { display: flex; flex: 1 0 100%; flex-wrap: wrap; order: 5; gap: 8px 16px; min-height: 20px; }
+    .he-app[data-tabs][data-views] .he-view-row { padding: 12px 16px 8px; }
+    .he-app[data-tabs] .he-view-row::before { inset-inline: 0; }
+    .he-app[data-tabs] .he-view-row > * { order: 0; margin-bottom: 0; }
+    .he-app[data-tabs] .he-views { flex: 0 1 auto; }
   }
   @media (prefers-reduced-motion: reduce) {
     .he-app[aria-busy] .he-sheet { transition: none; }

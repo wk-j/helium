@@ -140,6 +140,7 @@ createRoot(document.getElementById("root")!).render(
         <SummaryCard to="#/example/issues" name="Issues" latest="A dense clock with beads" />
         <SummaryCard to="#/example/releases" name="Releases" latest="A clock with cards" />
         <SummaryCard to="#/example/run" name="A run" latest="A list and its page" />
+        <SummaryCard to="#/example/tabs/Shop" name="Tabs" latest="Projects in the bar at the top" />
       </Cards>
     </Say>
   </div>

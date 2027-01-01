@@ -1,0 +1,24 @@
+@layer helium.components {
+  /*
+   * Tabs lie on the desk, right above a sheet. The chosen one has the colour of the sheet, reaches it, and curves into it at
+   * both sides, as a chosen row of a Sidebar does beside it.
+   */
+  .he-tabs { position: relative; display: flex; align-items: center; gap: 4px; min-width: 0; height: 48px; }
+  .he-tab { position: relative; display: flex; flex: none; align-items: center; align-self: flex-end; gap: 8px; height: 40px; margin-bottom: 4px; padding: 0 14px; border-radius: 14px; color: var(--color-text-secondary); font-size: 14.5px; line-height: 20px; white-space: nowrap; }
+  .he-tab > span { overflow: hidden; max-width: 200px; text-overflow: ellipsis; }
+  /* Each is as wide as when it is chosen, so that the others stay where they are. */
+  .he-tab > span::after { content: attr(data-name); display: block; height: 0; overflow: hidden; font-weight: 700; visibility: hidden; }
+  .he-tab:hover { background: var(--he-hover); color: var(--color-text-primary); }
+  .he-tab:focus-visible { outline-offset: -2px; }
+  /* It goes 1px into the sheet, so that no line is left between them. */
+  .he-tab[aria-current] { height: 45px; margin-bottom: -1px; padding-bottom: 5px; border-radius: 14px 14px 0 0; background: var(--he-sheet); color: var(--color-text-primary); font-weight: 700; }
+  .he-tab[aria-current]::before, .he-tab[aria-current]::after { content: ""; position: absolute; bottom: 1px; width: var(--he-curve); height: var(--he-curve); }
+  .he-tab[aria-current]::before { right: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--he-curve) - 0.5px), var(--he-sheet) var(--he-curve)); }
+  .he-tab[aria-current]::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--he-curve) - 0.5px), var(--he-sheet) var(--he-curve)); }
+  /* There is no room for any other, and maybe not for all of this one. */
+  .he-tabs[data-tight] > .he-tab[aria-current] { flex-shrink: 1; min-width: 0; }
+  .he-tabs > [data-out] { position: absolute; left: 0; width: max-content; visibility: hidden; }
+  .he-tabs > .he-menu-button { --he-control: transparent; flex: none; color: var(--color-text-secondary); font: 14.5px/20px var(--he-sans); }
+  /* Also when it is empty: this far the last tab stays from the round corner of the sheet. */
+  .he-tabs-end { display: flex; flex: none; align-items: center; min-width: 38px; }
+}
