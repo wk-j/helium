@@ -19,14 +19,20 @@ export const Avatar = ({ name, src, size = 28, ...rest }: AvatarProps) => (
   </span>
 );
 
+export interface AvatarChoice extends Attributes {
+  value: string;
+  label: string;
+  /** Without it, it is the letter of the name. */
+  src?: string;
+}
+
 interface AvatarChoicesProps extends Attributes {
   label: string;
   /** Whose picture it will be. */
   name: string;
   value: string;
   onChange: (value: string) => void;
-  /** One without src is the letter of the name. */
-  choices: readonly { value: string; label: string; src?: string }[];
+  choices: readonly AvatarChoice[];
   size?: number;
 }
 
@@ -35,10 +41,10 @@ export function AvatarChoices({ label, name, value, onChange, choices, size = 40
   const group = useId();
   return (
     <div {...rest} className="he-avatar-choices" role="radiogroup" aria-label={label}>
-      {choices.map((choice) => (
-        <label key={choice.value} title={choice.label}>
-          <input type="radio" name={group} aria-label={choice.label} checked={choice.value === value} onChange={() => onChange(choice.value)} />
-          <Avatar name={name} src={choice.src} size={size} />
+      {choices.map(({ value: own, label: says, src, ...attributes }) => (
+        <label key={own} {...attributes} title={says}>
+          <input type="radio" name={group} aria-label={says} checked={own === value} onChange={() => onChange(own)} />
+          <Avatar name={name} src={src} size={size} />
         </label>
       ))}
     </div>

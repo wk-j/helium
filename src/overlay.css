@@ -99,10 +99,15 @@
 
   /* The place is always there and takes no presses; only what is said in it does. */
   .he-toast-place { position: fixed; z-index: 8; inset: auto 16px 20px; display: grid; justify-items: center; pointer-events: none; }
+  /* Beside a panel in the corner. Where there is no room for that, it is at the top. */
+  :root:has(.he-panel:not([data-wide])) .he-toast-place { right: 516px; }
   .he-toast { --he-ground: var(--he-opened); --he-control: var(--he-well); display: flex; align-items: center; gap: 8px; max-width: 100%; padding: 8px 8px 8px 20px; border-radius: 22px; background: var(--he-ground); box-shadow: 0 6px 28px var(--color-shadow-lift); pointer-events: auto; animation: he-rise 0.24s ease-out; }
   .he-toast > p { min-width: 0; margin-right: 8px; overflow-wrap: anywhere; }
   @keyframes he-rise { from { opacity: 0; translate: 0 10px; } }
 
+  @media (max-width: 1100px) {
+    :root:has(.he-panel:not([data-wide])) .he-toast-place { inset: 16px 16px auto; }
+  }
   @media (max-width: 800px) {
     .he-menu { margin-inline: 12px; }
     .he-menu-item { min-height: 44px; }

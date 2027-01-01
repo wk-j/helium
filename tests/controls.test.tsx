@@ -2,7 +2,7 @@ import { afterEach, describe, expect, jest, mock, test } from "bun:test";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { type ReactNode, useState } from "react";
-import { Attachments, Avatar, Button, ColumnChart, DatePicker, Dialog, DropZone, EditInPlace, Fold, Folds, hueOf, Icon, List, Log, Menu, Meter, moved, Panel, Row, Slider, Toast } from "../src/index.ts";
+import { Attachments, Avatar, AvatarChoices, Button, ColumnChart, DatePicker, Dialog, DropZone, EditInPlace, Fold, Folds, hueOf, Icon, List, Log, Menu, Meter, moved, Panel, Row, Slider, Toast } from "../src/index.ts";
 
 const text = (element: Element) => element.textContent!.replace(/\s+/g, " ").trim();
 
@@ -256,6 +256,28 @@ describe("Toast", () => {
     wait(1000);
     expect(onClose).toHaveBeenCalledTimes(1);
   });
+});
+
+test("the focus also goes back when a panel is taken off the page as it is", async () => {
+  const user = userEvent.setup();
+  function Example() {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Edit</Button>
+        {open && (
+          <Panel open onClose={() => setOpen(false)} title="The task">
+            <input aria-label="Name" autoFocus />
+          </Panel>
+        )}
+      </>
+    );
+  }
+  render(<Example />);
+  await user.click(screen.getByText("Edit"));
+  expect(document.activeElement).toBe(screen.getByLabelText("Name"));
+  await user.keyboard("{Escape}");
+  expect([screen.queryByRole("region"), document.activeElement === screen.getByText("Edit")]).toEqual([null, true]);
 });
 
 test("Escape closes a panel unless something in it took the key, and the focus goes back to where it came from", async () => {
@@ -531,6 +553,17 @@ describe("DropZone", () => {
     expect(carry("drop", document.body, { files: [picture] })).toBe(false);
     expect(onFiles).toHaveBeenCalledTimes(1);
   });
+});
+
+test("what is given as data keeps its own data-*", () => {
+  const { container } = render(
+    <>
+      <Attachments of={[{ key: 1, name: "a.png", "data-testid": "file" }]} />
+      <AvatarChoices label="Picture" name="Ada" value="" onChange={() => {}} choices={[{ value: "", label: "Letter", "data-testid": "letter" }]} />
+      <ColumnChart label="Weeks" columns={[{ key: "1", label: "1", of: 1, "data-testid": "week" }]} />
+    </>,
+  );
+  expect([...container.querySelectorAll<HTMLElement>("[data-testid]")].map((it) => `${it.tagName} ${it.dataset.testid}`)).toEqual(["LI file", "LABEL letter", "LI week"]);
 });
 
 test("an attachment is taken away by its own button", async () => {

@@ -31,7 +31,7 @@ export { Foot, ListAndPage, Pair, Part } from "./page.tsx";
 export { Brand, type Crumb, Crumbs, LiveStatus, Shell, Sidebar, View, Views } from "./shell.tsx";
 
 // Creatures, and people
-export { Avatar, AvatarChoices } from "./avatar.tsx";
+export { Avatar, type AvatarChoice, AvatarChoices } from "./avatar.tsx";
 export { Cast, castOf, type Creature, Face, type FaceProps, Faces, type Kind, kindNames, type Mood as FaceMood } from "./face.tsx";
 
 // Lines, and time

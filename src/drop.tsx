@@ -139,7 +139,7 @@ export function FileButton({ onFiles, accept, single, ...rest }: FileButtonProps
   );
 }
 
-export interface Attachment {
+export interface Attachment extends Attributes {
   key: Key;
   name: string;
   /** Where its picture is, when it has one. */
@@ -161,8 +161,8 @@ interface AttachmentsProps extends Attributes {
 export const Attachments = ({ label = "Files", of, onRemove, ...rest }: AttachmentsProps) =>
   of.length > 0 && (
     <ul {...rest} className="he-attachments" aria-label={label}>
-      {of.map(({ key, name, src, note, busy }) => (
-        <li key={key} title={name} aria-busy={busy || undefined}>
+      {of.map(({ key, name, src, note, busy, ...own }) => (
+        <li key={key} {...own} title={name} aria-busy={busy || undefined}>
           {src && !busy ? <img src={src} alt="" /> : <Icon name={busy ? "running" : "file"} size={16} />}
           <span>
             <strong>{name}</strong>

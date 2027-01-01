@@ -270,12 +270,13 @@ interface PanelProps extends Attributes {
 export function Panel({ open, onClose, title, status, tools, foot, wide, children, ...rest }: PanelProps) {
   const id = useId();
   /** Where the focus last came from. */
-  const from = useRef<HTMLElement | null>(null);
+  const from = useRef<HTMLElement>(undefined);
   useEffect(() => {
-    if (open) return;
-    // It went away with the panel. When it is somewhere else, it stays there.
-    if (document.activeElement === document.body) from.current?.focus({ preventScroll: true });
-    from.current = null;
+    if (!open) return;
+    return () => {
+      // It went away with the panel. When it is somewhere else, it stays there.
+      if (document.activeElement === document.body) from.current?.focus({ preventScroll: true });
+    };
   }, [open]);
   if (!open) return null;
   return (
