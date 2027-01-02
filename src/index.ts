@@ -33,8 +33,15 @@ export { Brand, type Crumb, Crumbs, LiveStatus, Shell, Sidebar, View, Views } fr
 export { Tab, type TabProps, Tabs } from "./tabs.tsx";
 
 // Creatures, and people
-export { Avatar, type AvatarChoice, AvatarChoices, Avatars } from "./avatar.tsx";
-export { Cast, castOf, type Creature, Face, type FaceProps, Faces, type Kind, kindNames, type Mood as FaceMood } from "./face.tsx";
+export { Avatar, type AvatarChoice, type AvatarChoiceGroup, AvatarChoices, Avatars, type AvatarSet, choicesOf } from "./avatar.tsx";
+export { patterns } from "./patterns.tsx";
+export { scenes } from "./scenes.tsx";
+export { Cast, castOf, type Creature, Face, type FaceProps, Faces } from "./face.tsx";
+export type { CreatureSet, Mood as FaceMood } from "./creature.tsx";
+export { animals } from "./animals.tsx";
+export { monsters } from "./monsters.tsx";
+export { plants } from "./plants.tsx";
+export { robots } from "./robots.tsx";
 
 // Lines, and time
 export { Beads, Change, Coil, History, type Past, type Side, Step, Steps, Thread, Threads, toRail, TrendBars } from "./line.tsx";

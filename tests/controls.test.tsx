@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, jest, mock, test } from "bun:test";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { type ReactNode, useState } from "react";
-import { Attachments, Avatar, AvatarChoices, Button, ColumnChart, DatePicker, Dialog, DropZone, EditInPlace, Fold, Folds, hueOf, Icon, List, Log, Menu, Meter, moved, Panel, Row, Slider, Toast } from "../src/index.ts";
+import { Attachments, Avatar, AvatarChoices, Button, choicesOf, ColumnChart, DatePicker, Dialog, DropZone, EditInPlace, Fold, Folds, hueOf, Icon, List, Log, Menu, Meter, moved, Panel, patterns, Row, scenes, Slider, Toast } from "../src/index.ts";
 
 const text = (element: Element) => element.textContent!.replace(/\s+/g, " ").trim();
 
@@ -45,6 +45,20 @@ test("hues come again after six", () => {
 test("the letter of a name is one that it is spoken with first", () => {
   const letter = (name: string) => render(<Avatar name={name} />).container.textContent;
   expect(["ada", "เอก", "ใจดี", "(Bob)", "7up", "", "!"].map(letter)).toEqual(["A", "อ", "จ", "B", "7", "", "!"]);
+});
+
+test("a picture is chosen among all sets, and its name finds it again", async () => {
+  const onChange = mock();
+  const groups = [{ name: "Scenes", choices: choicesOf(scenes) }, { name: "Patterns", choices: choicesOf(patterns) }];
+  render(<AvatarChoices label="Picture" name="Ada" value="moon" onChange={onChange} choices={groups} />);
+  const radios = screen.getAllByRole<HTMLInputElement>("radio");
+  expect([new Set(radios.map((radio) => radio.name)).size, radios.filter((radio) => radio.checked).map((radio) => radio.getAttribute("aria-label"))]).toEqual([1, ["moon"]]);
+  await userEvent.click(within(screen.getByRole("group", { name: "Patterns" })).getByRole("radio", { name: "waves" }));
+  expect(onChange.mock.calls).toEqual([["waves"]]);
+  const pictures = { ...scenes, ...patterns };
+  expect(Object.keys(pictures).length).toBe(radios.length);
+  const shown = (chosen: string) => render(<Avatar name="Ada" src={pictures[chosen]} />).container;
+  expect([shown("waves").querySelectorAll("svg").length, shown("gone").textContent]).toEqual([1, "A"]);
 });
 
 describe("Slider", () => {

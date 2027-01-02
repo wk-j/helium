@@ -15,7 +15,10 @@
     "./styles.css": "./dist/styles.css",
     "./fonts.css": "./dist/fonts.css",
     "./look.js": "./dist/static/look.js",
-    "./creatures.svg": "./dist/creatures.svg"
+    "./creatures.svg": "./dist/creatures.svg",
+    "./monsters.svg": "./dist/monsters.svg",
+    "./plants.svg": "./dist/plants.svg",
+    "./robots.svg": "./dist/robots.svg"
   },
   "scripts": {
     "dev": "vite gallery",

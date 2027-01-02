@@ -1,11 +1,14 @@
 "use client";
-import { type CSSProperties, useId } from "react";
+import { type CSSProperties, type ReactElement, useId } from "react";
 import type { Attributes } from "./attributes.ts";
+
+/** Pictures that go together, each by a name to keep it by. No other set has one of the same name. */
+export type AvatarSet = Readonly<Record<string, ReactElement>>;
 
 interface AvatarProps extends Attributes {
   name: string;
-  /** Where their picture is. Without one, it is the first letter of the name. */
-  src?: string;
+  /** Where their picture is, or one from a set, such as scenes.moon. Without one, it is the first letter of the name. */
+  src?: string | ReactElement;
   size?: number;
 }
 
@@ -15,7 +18,7 @@ const firstLetter = /(?![เ-ไ])[\p{L}\p{N}]/u;
 /** A person, by the picture they chose. What is not a person, and chooses nothing, has a Face. Their name stands beside it. */
 export const Avatar = ({ name, src, size = 28, ...rest }: AvatarProps) => (
   <span {...rest} className="he-avatar" style={{ "--he-size": `${size}px` } as CSSProperties} title={name} aria-hidden="true">
-    {src ? <img src={src} alt="" draggable={false} /> : (firstLetter.exec(name)?.[0] ?? name.slice(0, 1)).toUpperCase()}
+    {!src ? (firstLetter.exec(name)?.[0] ?? name.slice(0, 1)).toUpperCase() : typeof src === "string" ? <img src={src} alt="" draggable={false} /> : src}
   </span>
 );
 
@@ -36,8 +39,16 @@ export interface AvatarChoice extends Attributes {
   value: string;
   label: string;
   /** Without it, it is the letter of the name. */
-  src?: string;
+  src?: string | ReactElement;
 }
+
+export interface AvatarChoiceGroup {
+  name: string;
+  choices: readonly AvatarChoice[];
+}
+
+/** The pictures of a set, to choose from. What is chosen is the name of one. */
+export const choicesOf = (set: AvatarSet): AvatarChoice[] => Object.entries(set).map(([value, src]) => ({ value, label: value, src }));
 
 interface AvatarChoicesProps extends Attributes {
   label: string;
@@ -45,21 +56,33 @@ interface AvatarChoicesProps extends Attributes {
   name: string;
   value: string;
   onChange: (value: string) => void;
-  choices: readonly AvatarChoice[];
+  /** Or groups of them, which stand below each other. */
+  choices: readonly AvatarChoice[] | readonly AvatarChoiceGroup[];
   size?: number;
 }
 
-/** Lets one choose a picture. They are radio buttons, so the arrow keys go through them. */
+const isGrouped = (choices: AvatarChoicesProps["choices"]): choices is readonly AvatarChoiceGroup[] => choices[0] !== undefined && "choices" in choices[0];
+
+/** Lets one choose a picture. They are radio buttons, so the arrow keys go through them, from one group into the next. */
 export function AvatarChoices({ label, name, value, onChange, choices, size = 40, ...rest }: AvatarChoicesProps) {
-  const group = useId();
+  const id = useId();
+  const draw = ({ value: own, label: says, src, ...attributes }: AvatarChoice) => (
+    <label key={own} {...attributes} title={says}>
+      <input type="radio" name={id} aria-label={says} checked={own === value} onChange={() => onChange(own)} />
+      <Avatar name={name} src={src} size={size} />
+    </label>
+  );
+  const isGroups = isGrouped(choices);
   return (
-    <div {...rest} className="he-avatar-choices" role="radiogroup" aria-label={label}>
-      {choices.map(({ value: own, label: says, src, ...attributes }) => (
-        <label key={own} {...attributes} title={says}>
-          <input type="radio" name={group} aria-label={says} checked={own === value} onChange={() => onChange(own)} />
-          <Avatar name={name} src={src} size={size} />
-        </label>
-      ))}
+    <div {...rest} className="he-avatar-choices" role="radiogroup" aria-label={label} data-groups={isGroups || undefined}>
+      {isGroups
+        ? choices.map((group, i) => (
+            <div key={group.name} role="group" aria-labelledby={`${id}-${i}`}>
+              <span id={`${id}-${i}`}>{group.name}</span>
+              {group.choices.map(draw)}
+            </div>
+          ))
+        : choices.map(draw)}
     </div>
   );
 }

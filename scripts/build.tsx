@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { $ } from "bun";
 import { renderToStaticMarkup } from "react-dom/server";
 import { CreatureShapes } from "../src/face.tsx";
+import { animals, monsters, plants, robots } from "../src/index.ts";
 
 const root = join(import.meta.dir, "..");
 const [src, dist] = [join(root, "src"), join(root, "dist")];
@@ -22,4 +23,7 @@ const parts = await Promise.all(styles.split("\n").map(async (line) => {
 await Bun.write(join(dist, "styles.css"), parts.join("\n"));
 
 for (const file of ["fonts.css", "fonts", "static"]) await cp(join(src, file), join(dist, file), { recursive: true });
-await Bun.write(join(dist, "creatures.svg"), renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg"><CreatureShapes /></svg>));
+// A file for each set, so that a page loads only the one it uses.
+for (const [file, set] of Object.entries({ creatures: animals, monsters, plants, robots })) {
+  await Bun.write(join(dist, `${file}.svg`), renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg"><CreatureShapes sets={[set]} /></svg>));
+}

@@ -1,22 +1,23 @@
-import { Actions, Avatar, AvatarChoices, type Option, Picker } from "@wk-j/helium";
+import { Actions, Avatar, AvatarChoices, choicesOf, type Option, patterns, Picker, scenes } from "@wk-j/helium";
 import { useState } from "react";
 
-export const about = { group: "creatures", title: "Avatar", note: "A person, by the picture they chose, or else by the first letter of their name. It also stands before a name in a Picker." };
+export const about = { group: "creatures", title: "Avatar", note: "A person, by the picture they chose, or else by the first letter of their name. It is one of their own, such as Grace has here, or from a set. It also stands before a name in a Picker." };
 
-const pictures: Record<string, string> = {
-  sun: new URL("../files/sun.svg", import.meta.url).href,
-  hill: new URL("../files/hill.svg", import.meta.url).href,
-  boat: new URL("../files/boat.svg", import.meta.url).href,
-};
-const choices = [{ value: "", label: "Letter" }, ...Object.entries(pictures).map(([value, src]) => ({ value, label: value, src }))];
+const pictures = { ...scenes, ...patterns };
+const choices = [
+  { name: "Letter", choices: [{ value: "", label: "Letter" }] },
+  { name: "Scenes", choices: choicesOf(scenes) },
+  { name: "Patterns", choices: choicesOf(patterns) },
+];
+const boat = new URL("../files/boat.svg", import.meta.url).href;
 
 export default function Demo() {
-  const [picture, setPicture] = useState("sun");
+  const [picture, setPicture] = useState("moon");
   const [who, setWho] = useState("ada");
   const people: Option[] = [
     { value: "ada", name: "Ada Lovelace", side: "12 h free", face: <Avatar name="Ada Lovelace" src={pictures[picture]} /> },
     { value: "somchai", name: "สมชาย ใจดี", side: "4 h free", face: <Avatar name="สมชาย ใจดี" /> },
-    { value: "grace", name: "Grace Hopper", side: "6 h too many", tone: "fail", face: <Avatar name="Grace Hopper" src={pictures.boat} /> },
+    { value: "grace", name: "Grace Hopper", side: "6 h too many", tone: "fail", face: <Avatar name="Grace Hopper" src={boat} /> },
   ];
   return (
     <>

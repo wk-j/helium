@@ -11,8 +11,8 @@
 | A colour is an outcome: `pass`, `fail`, `blocked`, `quiet`, `running`, or `soft` for none yet. A word or an icon always says the same. | `tone`, in the page `data-tone` |
 | What needs a colour only to be told apart, such as projects, has one of six hues. None of them looks like an outcome. It never colours words, and the name always stands beside it. Only in code it tells the kinds of words apart. | `hue`, in the page `data-hue`: `Swatch`, `Tabs`, `Meter`, `ColumnChart`; for code `language` of `Code` and `Command` |
 | Lines mean something. How long one is says how long it took, and a dotted one says that nothing holds. | `Clock`, `Steps`, `Track`, `Change`, `Threads`, `SystemMap` |
-| What comes up again has a creature, so one is found without reading. Its face says how it is. | `Face`, and `Cast` around a page, so that no two look alike |
-| A person has the picture they chose. | `Avatar` |
+| What comes up again has a creature, so one is found without reading. Its face says how it is. | `Face`, and `Cast` around a page, so that no two look alike. An app keeps to one set: `animals`, `monsters`, `plants` or `robots`. |
+| A person has the picture they chose. It has no face, so that nobody is taken for a creature. | `Avatar`, and `AvatarChoices` with the sets `scenes` and `patterns` |
 | One large button is the main thing to do. What is open leads to it. | `Press`, `HandOver` |
 | A page begins with what was found, as a sentence. | `Lead` |
 | What failed is told in full, what passed is counted. | `Checks` |
